@@ -1,0 +1,16 @@
+{
+  "_description": "Sitios de trabajo autorizados para el campo Control Postoperatorio en AutoText v12.",
+  "updated_at": "2026-11-29",
+  "sitios": [
+    {
+      "id": "edificio_vida_cali",
+      "short_label": "Edificio Vida — Cali (Cons. 1122)",
+      "full_text": "Centro Profesional Edificio Vida (Edificio de Colores), torre 1, consultorio 1122; dirección calle # 5D 38A-35, Santiago de Cali, Valle del Cauca."
+    },
+    {
+      "id": "clinica_palmar_palmira",
+      "short_label": "Clínica Nuestra Señora del Palmar — Palmira (Cons. 104)",
+      "full_text": "Clínica Nuestra Señora del Palmar, consultorio 104; dirección calle 31 # 31-63, Palmira, Valle del Cauca."
+    }
+  ]
+}

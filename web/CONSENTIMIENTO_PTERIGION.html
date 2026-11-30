@@ -1063,10 +1063,33 @@ Análisis
             });
         }
 
+        function isPersonalDataVar(v) {
+            if (!v) return false;
+            if (v.ephemeral === true) return true;
+            const hay = `${v.id || ''} ${v.label || ''}`;
+            return /(^|[\s_\-])(nombres?|apellidos?|paciente|documento|c[eé]dula|identificaci[oó]n|fecha_actual|fecha_consulta|tel[eé]fono|celular|correo|direcci[oó]n|historia|\bhc\b)($|[\s_\-])/i.test(hay);
+        }
+
+        function formatDateTimeToSpanishText(isoLocalStr) {
+            if (!isoLocalStr || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(isoLocalStr)) return '';
+            const [datePart, timePart] = isoLocalStr.split('T');
+            const [y, m, d] = datePart.split('-').map(Number);
+            const [hh, mm] = timePart.split(':').map(Number);
+            const dt = new Date(y, m - 1, d, hh, mm);
+            if (isNaN(dt.getTime())) return '';
+            const dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+            const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+            const ampm = hh >= 12 ? 'p. m.' : 'a. m.';
+            const h12 = (hh % 12) || 12;
+            const mmStr = String(mm).padStart(2, '0');
+            return `${dias[dt.getDay()]} ${d} de ${meses[m - 1]} de ${y} a las ${h12}:${mmStr} ${ampm}`;
+        }
+
         function encodeStateToHash() {
             const delta = {};
             let hasChanges = false;
             variables.forEach(v => {
+                if (isPersonalDataVar(v)) return; // Nunca persistir datos personales en la URL
                 const defVal = getInitialValueForVar(v);
                 const curVal = variableValues[v.id];
                 if (curVal !== undefined && curVal !== defVal) {
@@ -1336,7 +1359,7 @@ Análisis
         }
 
         function getVariableEyeSide(v) {
-            if (!v || v.type === 'textarea') return 'both';
+            if (!v || v.type === 'textarea' || v.type === 'datetime_text') return 'both';
             const id = String(v.id || '');
             const label = String(v.label || '');
             const odRegex = /(^|[\s_\-\(\/])(od|ojo\s+derecho)($|[\s_\-\)\/\.,:])/i;
@@ -1503,6 +1526,7 @@ Análisis
                 group.appendChild(label);
 
                 let field;
+                let pickerEl = null;
                 if (v.type === 'textarea') {
                     field = document.createElement('textarea');
                     field.rows = 2;
@@ -1514,6 +1538,15 @@ Análisis
                         option.textContent = opt;
                         field.appendChild(option);
                     });
+                } else if (v.type === 'datetime_text') {
+                    pickerEl = document.createElement('input');
+                    pickerEl.type = 'datetime-local';
+                    pickerEl.className = 'form-control';
+                    pickerEl.style.marginBottom = '4px';
+                    pickerEl.title = 'Selecciona fecha y hora para convertir automáticamente a texto en español';
+                    field = document.createElement('input');
+                    field.type = 'text';
+                    field.placeholder = 'Se completa automáticamente al elegir fecha y hora (editable)';
                 } else {
                     field = document.createElement('input');
                     field.type = v.type;
@@ -1521,11 +1554,27 @@ Análisis
 
                 field.className = 'form-control';
                 field.dataset.id = v.id;
+                if (isPersonalDataVar(v)) {
+                    field.autocomplete = 'off';
+                }
                 
                 if (variableValues[v.id] === undefined || (v.type === 'select' && Array.isArray(v.options) && !v.options.includes(variableValues[v.id]))) {
                     variableValues[v.id] = getInitialValueForVar(v);
                 }
                 field.value = variableValues[v.id];
+
+                if (pickerEl) {
+                    pickerEl.addEventListener('change', (e) => {
+                        const formatted = formatDateTimeToSpanishText(e.target.value);
+                        if (formatted) {
+                            field.value = formatted;
+                            variableValues[v.id] = formatted;
+                            generateResult();
+                            encodeStateToHash();
+                        }
+                    });
+                    group.appendChild(pickerEl);
+                }
 
                 field.addEventListener('input', (e) => {
                     variableValues[v.id] = e.target.value;

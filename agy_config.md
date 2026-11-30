@@ -5,10 +5,10 @@ description: Generador de Plantillas de Texto HTML Autocontenidas para documenta
 
 ## Estado Actual (snapshot)
 - **Fase**: produccion
-- **Ultimo cambio**: 2026-11-26
-- **Proximo paso**: Tutorial paso a paso para interactuar con template-agent (-local) en LEGION para crear y editar plantillas
+- **Ultimo cambio**: 2026-11-29
+- **Proximo paso**: Ejecutar construccion real con template_agent.py --select (CLI o OpenClaw WebUI) usando TUTORIAL_TEMPLATE_AGENT.md y publicar con checkpoint
 - **Bloqueadores**: ninguno
-- **Conversacion activa**: [3aa52be1](conversation://3aa52be1-3610-48d8-9942-e5b73c1b3870)
+- **Conversacion activa**: [4311d118](conversation://4311d118-f4f5-47d4-bf36-0fcafccb5e00)
 
 ## Flujo de Trabajo
 1. Usuario aporta borrador en `.txt` o edita en `Autotext_Final.html`.

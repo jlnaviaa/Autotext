@@ -17,6 +17,25 @@ ROOT = Path(__file__).parent
 WEB_DIR = ROOT / "web"
 BASE_EDITOR = ROOT / "Autotext_Final.html"
 BASE_WEB = WEB_DIR / "Autotext_Final.html"
+WORK_SITES_JSON = WEB_DIR / "sitios_trabajo.json"
+
+DEFAULT_WORK_SITES = [
+    "Centro Profesional Edificio Vida (Edificio de Colores), torre 1, consultorio 1122; dirección calle # 5D 38A-35, Santiago de Cali, Valle del Cauca.",
+    "Clínica Nuestra Señora del Palmar, consultorio 104; dirección calle 31 # 31-63, Palmira, Valle del Cauca.",
+]
+
+
+def load_work_sites() -> list[str]:
+    """Carga los sitios de trabajo autorizados desde web/sitios_trabajo.json."""
+    try:
+        if WORK_SITES_JSON.exists():
+            data = json.loads(WORK_SITES_JSON.read_text(encoding="utf-8"))
+            sites = [str(s.get("full_text", "")).strip() for s in data.get("sitios", []) if s.get("full_text")]
+            if sites:
+                return sites
+    except Exception:
+        pass
+    return list(DEFAULT_WORK_SITES)
 
 # Diccionario clínico oftalmológico estándar (valores fisiológicos por defecto)
 STANDARD_OPHTHALMO_VARS = {
@@ -240,6 +259,21 @@ def normalize_template_data(stem: str, title: str, variables: list, template_tex
         template_text = template_text.replace(bad, good)
 
     # 6. Normalizar variables y valores por defecto
+    work_sites = load_work_sites()
+
+    # Categoria A: Consentimientos informados sin variables de datos personales
+    if "CONSENTIMIENTO" in stem.upper():
+        variables = [
+            v for v in variables
+            if v.get("id") not in {"nombre_paciente", "documento_paciente", "nombres_apellidos", "cedula_paciente"}
+        ]
+        template_text = re.sub(
+            r"\{\{\s*(nombre_paciente|documento_paciente|nombres_apellidos|cedula_paciente)\s*\}\}",
+            "____________________________",
+            template_text,
+            flags=re.IGNORECASE,
+        )
+
     existing_ids = {v.get("id") for v in variables}
     for v in variables:
         vid = v.get("id", "")
@@ -254,13 +288,20 @@ def normalize_template_data(stem: str, title: str, variables: list, template_tex
         if stem == "RECOMENDACIONES_CATARATA":
             if vid == "ojo_intervenido":
                 v["defaultValue"] = "ojo derecho"
-            elif vid == "fecha_control":
-                v["type"] = "text"
-                v["defaultValue"] = "en 24 a 48 horas"
             elif vid == "hora_control":
-                v["defaultValue"] = "por confirmar"
-            elif vid == "ubicacion_control":
-                v["defaultValue"] = "Edificio de Colores consultorio 1122 en Cali"
+                v["defaultValue"] = "según cita"
+
+        # Categoria C: Control Postoperatorio (fecha/hora -> texto automatico + sitios de trabajo)
+        if vid in ("fecha_control", "fecha_control_postop"):
+            v["type"] = "datetime_text"
+            v["label"] = "Control Postoperatorio — Fecha y hora"
+            if not v.get("defaultValue"):
+                v["defaultValue"] = "en 24 a 48 horas"
+        elif vid in ("ubicacion_control", "ubicacion_control_postop"):
+            v["type"] = "select"
+            v["label"] = "Control Postoperatorio — Ubicación (Sede)"
+            v["options"] = work_sites
+            v["defaultValue"] = work_sites[0]
 
         if stem == "Descripcion_Recomendaciones_Formula":
             defaults_map = {
@@ -289,27 +330,24 @@ def normalize_template_data(stem: str, title: str, variables: list, template_tex
         extra_vars = [
             {
                 "id": "ubicacion_control",
-                "label": "Lugar del control",
+                "label": "Control Postoperatorio — Ubicación (Sede)",
                 "type": "select",
-                "options": [
-                    "Edificio de Colores consultorio 1122 en Cali",
-                    "Clínica Nuestra Señora del Palmar consultorio 104 en Palmira",
-                ],
-                "defaultValue": "Edificio de Colores consultorio 1122 en Cali",
+                "options": work_sites,
+                "defaultValue": work_sites[0],
             },
             {
                 "id": "fecha_control",
-                "label": "Fecha del control",
-                "type": "text",
+                "label": "Control Postoperatorio — Fecha y hora",
+                "type": "datetime_text",
                 "options": [],
                 "defaultValue": "en 24 a 48 horas",
             },
             {
                 "id": "hora_control",
-                "label": "Hora del control",
+                "label": "Hora del control (opcional)",
                 "type": "text",
                 "options": [],
-                "defaultValue": "por confirmar",
+                "defaultValue": "según cita",
             },
         ]
         for ev in extra_vars:
@@ -462,26 +500,34 @@ def sync_all_templates() -> list:
     return templates_info
 
 
-def classify_template(stem: str) -> str:
+def classify_template(stem: str) -> dict:
+    """Clasifica cada plantilla en Grupos A (Sin datos personales) o B (Datos personales basicos sin almacenar)."""
     s = stem.upper()
     if "CONSENTIMIENTO" in s:
-        return "Consentimientos"
-    if "NEONATO" in s or "LACTANTE" in s or "PEDIATRICO" in s or "NINO" in s:
-        return "Pediátrico / Neonato"
-    if "CIRUGIA" in s or "PREQUIRURGICO" in s:
-        return "Quirúrgico"
-    if "CATARATA" in s and "RECOMENDACIONES" not in s and "POSTOPERATORIO" not in s:
-        return "Catarata / Faco"
-    if "FORMULA" in s or "RECOMENDACIONES" in s or "POSTOPERATORIO" in s:
-        return "Fórmulas y Postoperatorio"
+        return {"group": "A", "groupLabel": "A · Sin datos personales", "subcategory": "Consentimiento informado"}
+    if any(k in s for k in ("BLEFARITIS", "OJO_SECO", "VITREO", "MIODESOPSIA", "CONDUCTA")):
+        return {"group": "A", "groupLabel": "A · Sin datos personales", "subcategory": "Conducta / Recomendaciones"}
+    if "PREQUIRURGIC" in s:
+        return {"group": "B", "groupLabel": "B · Datos básicos (sin almacenar)", "subcategory": "Recomendaciones Prequirúrgicas"}
+    if "FORMULA" in s or "PRESCRIPCION" in s or "RECETA" in s:
+        return {"group": "B", "groupLabel": "B · Datos básicos (sin almacenar)", "subcategory": "Prescripción médica"}
+    if "POSTOPERATORIO" in s or "RECOMENDACIONES_CATARATA" in s or "RECOMENDACIONES_POST" in s:
+        return {"group": "B", "groupLabel": "B · Datos básicos (sin almacenar)", "subcategory": "Recomendaciones Postquirúrgicas"}
     if "AUTOTEXT_FINAL" in s:
-        return "Lienzo Base"
-    return "Consulta General"
+        return {"group": "A", "groupLabel": "A · Sin datos personales", "subcategory": "Lienzo Base"}
+    return {"group": "A", "groupLabel": "A · Sin datos personales", "subcategory": "Examen físico"}
+
+
+def has_control_postoperatorio(variables: list, template_text: str) -> bool:
+    vids = {str(v.get("id", "")).lower() for v in variables}
+    if vids.intersection({"fecha_control", "fecha_control_postop", "ubicacion_control", "ubicacion_control_postop"}):
+        return True
+    return bool(re.search(r"control\s+postoperatorio", template_text, re.IGNORECASE))
 
 
 def classify_workflow_badge(stem: str) -> str:
     s = stem.upper()
-    if "FORMULA" in s or "RECOMENDACIONES" in s or "CIRUGIA" in s:
+    if "FORMULA" in s or "RECOMENDACIONES" in s or "CIRUGIA" in s or "PREQUIRURGIC" in s:
         return "📋 HC + 🖨️ Impresión Verum"
     return "📋 Historia Clínica + 🖨️ Verum"
 
@@ -491,11 +537,16 @@ def generate_portal_index(templates_info: list) -> Path:
     for t in templates_info:
         if t["filename"] == "Autotext_Final.html":
             continue
+        cls = classify_template(t["stem"])
+        has_postop = has_control_postoperatorio(t["variables"], t["template_text"])
         preview = re.sub(r"\s+", " ", t["template_text"])[:165]
         cards_data.append({
             "filename": t["filename"],
             "title": t["title"],
-            "category": classify_template(t["stem"]),
+            "group": cls["group"],
+            "groupLabel": cls["groupLabel"],
+            "category": cls["subcategory"],
+            "hasControlPostop": has_postop,
             "workflow": classify_workflow_badge(t["stem"]),
             "varCount": len(t["variables"]),
             "preview": preview + ("..." if len(t["template_text"]) > 165 else ""),
@@ -503,6 +554,9 @@ def generate_portal_index(templates_info: list) -> Path:
             "editorUrl": t["filename"],
         })
 
+    count_a = sum(1 for c in cards_data if c["group"] == "A")
+    count_b = sum(1 for c in cards_data if c["group"] == "B")
+    count_c = sum(1 for c in cards_data if c["hasControlPostop"])
     cards_json = json.dumps(cards_data, ensure_ascii=False, indent=2)
     today = date.today().isoformat()
 
@@ -702,13 +756,19 @@ def generate_portal_index(templates_info: list) -> Path:
 
   <div class="toolbar">
     <input type="text" id="q" class="search-input" placeholder="🔍 Buscar plantilla por nombre, categoría o contenido clínico..." oninput="render()">
-    <button class="filter-btn active" onclick="setCat('ALL', this)">Todas ({len(cards_data)})</button>
-    <button class="filter-btn" onclick="setCat('Consulta General', this)">Consulta</button>
-    <button class="filter-btn" onclick="setCat('Pediátrico / Neonato', this)">👶 Pediátrico / Neonato</button>
-    <button class="filter-btn" onclick="setCat('Catarata / Faco', this)">Catarata</button>
-    <button class="filter-btn" onclick="setCat('Quirúrgico', this)">Quirúrgico</button>
-    <button class="filter-btn" onclick="setCat('Consentimientos', this)">✍️ Consentimientos</button>
-    <button class="filter-btn" onclick="setCat('Fórmulas y Postoperatorio', this)">Fórmulas / Postop</button>
+    <button class="filter-btn active" data-group="ALL" onclick="setGroup('ALL', this)">Todas ({len(cards_data)})</button>
+    <button class="filter-btn" data-group="A" onclick="setGroup('A', this)">🔒 A · Sin datos personales ({count_a})</button>
+    <button class="filter-btn" data-group="B" onclick="setGroup('B', this)">👤 B · Datos básicos sin almacenar ({count_b})</button>
+    <button class="filter-btn" data-group="C" onclick="setGroup('C', this)">🗓️ C · Con Control Postoperatorio ({count_c})</button>
+  </div>
+  <div class="toolbar" style="margin-top:-0.55rem; margin-bottom:1.1rem;">
+    <button class="filter-btn sub-btn active" onclick="setSub('ALL', this)">Todas las subcategorías</button>
+    <button class="filter-btn sub-btn" onclick="setSub('Examen físico', this)">🩺 Examen físico</button>
+    <button class="filter-btn sub-btn" onclick="setSub('Conducta / Recomendaciones', this)">💡 Conducta / Recomendaciones</button>
+    <button class="filter-btn sub-btn" onclick="setSub('Consentimiento informado', this)">✍️ Consentimiento informado</button>
+    <button class="filter-btn sub-btn" onclick="setSub('Recomendaciones Prequirúrgicas', this)">📋 Rec. Prequirúrgicas</button>
+    <button class="filter-btn sub-btn" onclick="setSub('Recomendaciones Postquirúrgicas', this)">🛡️ Rec. Postquirúrgicas</button>
+    <button class="filter-btn sub-btn" onclick="setSub('Prescripción médica', this)">💊 Prescripción médica</button>
   </div>
 
   <div id="grid" class="grid"></div>
@@ -723,11 +783,19 @@ def generate_portal_index(templates_info: list) -> Path:
 </script>
 <script>
   const items = JSON.parse(document.getElementById('catalog-data').textContent);
-  let activeCat = 'ALL';
+  let activeGroup = 'ALL';
+  let activeSub = 'ALL';
 
-  function setCat(cat, btn) {{
-    activeCat = cat;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  function setGroup(grp, btn) {{
+    activeGroup = grp;
+    document.querySelectorAll('.filter-btn:not(.sub-btn)').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  }}
+
+  function setSub(sub, btn) {{
+    activeSub = sub;
+    document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     render();
   }}
@@ -736,20 +804,39 @@ def generate_portal_index(templates_info: list) -> Path:
     const q = (document.getElementById('q').value || '').toLowerCase();
     const grid = document.getElementById('grid');
     grid.innerHTML = '';
-    items.filter(it => {{
-      const matchCat = activeCat === 'ALL' || it.category === activeCat;
+    const filtered = items.filter(it => {{
+      const matchGroup =
+        activeGroup === 'ALL' ||
+        (activeGroup === 'C' ? !!it.hasControlPostop : it.group === activeGroup);
+      const matchSub = activeSub === 'ALL' || it.category === activeSub;
       const matchQ = it.title.toLowerCase().includes(q) ||
                      it.filename.toLowerCase().includes(q) ||
+                     it.category.toLowerCase().includes(q) ||
                      it.preview.toLowerCase().includes(q);
-      return matchCat && matchQ;
-    }}).forEach(it => {{
+      return matchGroup && matchSub && matchQ;
+    }});
+    if (filtered.length === 0) {{
+      grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">No hay plantillas en esta combinación de filtros todavía. Usa <strong>template-agent</strong> para crearlas.</div>';
+      return;
+    }}
+    filtered.forEach(it => {{
       const card = document.createElement('div');
       card.className = 'card';
+      const groupBadge = it.group === 'B'
+        ? '<span class="badge" style="background:#fef3c7;color:#92400e;">👤 B · Datos básicos (sin almacenar)</span>'
+        : '<span class="badge" style="background:#dcfce7;color:#166534;">🔒 A · Sin datos personales</span>';
+      const postopBadge = it.hasControlPostop
+        ? '<span class="badge" style="background:#e0f2fe;color:#075985;">🗓️ Control Postop</span>'
+        : '';
       card.innerHTML = `
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.35rem;">
             <span class="badge">${{it.category}}</span>
-            <span style="font-size:0.73rem; color:var(--muted); font-weight:600;">${{it.workflow}} · ⚙️ ${{it.varCount}} vars</span>
+            <span style="font-size:0.73rem; color:var(--muted); font-weight:600;">⚙️ ${{it.varCount}} vars</span>
+          </div>
+          <div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-bottom:0.35rem;">
+            ${{groupBadge}}
+            ${{postopBadge}}
           </div>
           <h2>${{it.title}}</h2>
           <div style="font-size:0.74rem; color:var(--muted); margin-bottom:0.5rem;">📄 ${{it.filename}}</div>

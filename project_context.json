@@ -3,8 +3,8 @@
   "context_language": "en",
   "project_name": "Autotext",
   "phase": "production",
-  "updated_at": "2026-11-26",
-  "active_conversation_id": "3aa52be1-3610-48d8-9942-e5b73c1b3870",
+  "updated_at": "2026-11-29",
+  "active_conversation_id": "c32d08b5-232e-4e77-8e95-0533cbadfe93",
   "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
   "purpose": "Self-contained HTML clinical template generator for ophthalmology (v12 engine, 17 active templates) with automated CLI compiler (build_autotext.py), self-learning local agent (template_assistant.py -> LEGION Ollama + OpenClaw), interactive template-agent (CLI + OpenClaw WebUI, personal-data policy), rich print formatting toolbar preserving 100% plain text on EHR copy, and index.html catalog for GitHub Pages.",
   "key_files": {
@@ -31,6 +31,6 @@
     "STRAT-08: Offline Parity & GitHub Pages Dual Push"
   ],
   "next_steps": [
-    "Step-by-step tutorial to interact with template-agent (-local) in LEGION to create and edit templates"
+    "Complete a real template build using template_agent.py --select (CLI or OpenClaw WebUI) following TUTORIAL_TEMPLATE_AGENT.md and publish via checkpoint skill"
   ]
 }
