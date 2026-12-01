@@ -1,0 +1,320 @@
+[
+  {
+    "id": "postop_catarata",
+    "group": "Posoperatorios",
+    "label": "Esquema Posoperatorio — Catarata",
+    "text": "Si las gotas coinciden en horario aplicarlas con 10 minutos de diferencia.\nNo requiere levantarse en la noche para aplicar la medicacion.\nOftamox - d solucion oftalmica. Aplicar 1 gota en el ojo operado en el siguiente horario 7:00 - 10:00 - 13:00 - 16:00 - 19:00 - 22:00 durante quince (15) dias.\nNepaoftal suspension oftalmica iniciar este medicamento diez (10) dias despues del procedimiento aplicando 1 gota en el ojo operado en el siguiente horario 6:00 - 18:00 hasta terminar el frasco.\nSi las gotas coinciden en horario aplicarlas con 10 minutos de diferencia.\nNo requiere levantarse en la noche para aplicar la medicacion.\nOftamox solucion oftalmica. Aplicar 1 gota en el ojo operado en el siguiente horario 7:00 - 10:00 - 13:00 - 16:00 - 19:00 - 22:00 durante quince (15) dias.\nCortioftalsuspension oftalmica aplicar 1 gota en el ojo operado en el siguiente horario 6:30 - 9:30 - 12:30 - 15:30 - 18:30 - 21:30 hasta terminar el frasco.\nSi las gotas coinciden en horario aplicarlas con 10 minutos de diferencia.\nNo requiere levantarse en la noche para aplicar la medicacion.\nVigadexa solucion oftalmica. Aplicar 1 gota en el ojo operado en el siguiente horario 7:00 - 10:00 - 13:00 - 16:00 - 19:00 - 22:00 durante quince (15) dias.\nNevanac suspension oftalmica iniciar este medicamento diez (10) dias despues del procedimiento aplicando 1 gota en el ojo operado en el siguiente horario 6:00 - 18:00 hasta terminar el frasco."
+  },
+  {
+    "id": "postop_pterigion",
+    "group": "Posoperatorios",
+    "label": "Esquema Posoperatorio — Pterigion",
+    "text": "Si las gotas coinciden en horario aplicarlas con 10 minutos de diferencia.\nNo requiere levantarse en la noche para aplicar la medicacion.\nTobraoftal - d solucion oftalmica. Aplicar 1 gota en el ojo operado en el siguiente horario 7:00 - 10:00 - 13:00 - 16:00 - 19:00 - 22:00 durante quince (15) dias.\nCarmelub solucion oftalmica aplicar 1 gota en el ojo operado en el siguiente horario 7:30 - 11:30 - 15:30 - 19:30 durante 3 meses."
+  },
+  {
+    "id": "postop_blefaroplastia_y_o_parpados",
+    "group": "Posoperatorios",
+    "label": "Esquema Posoperatorio — Blefaroplastia Y/O Parpados",
+    "text": "Si las gotas coinciden en horario aplicarlas con 10 minutos de diferencia.\nNo requiere levantarse en la noche para aplicar la medicacion.\nTobradex unguento oftalmico. Aplicar en area de piel de parados en el ojo operado en el siguiente horario 7:00 - 10:00 - 13:00 - 16:00 - 19:00 - 22:00 durante veinte (20) dias.\nGlicolub ultra solucion oftalmica aplicar 1 gota en el ojo operado en el siguiente horario 7:30 - 11:30 - 15:30 - 19:30 durante 3 meses."
+  },
+  {
+    "id": "gentamicina_0",
+    "group": "Ungüentos",
+    "label": "GENTAMICINA 0",
+    "text": "Gentamicina 0.3% + dexametasona 0.1% ungüento oftalmico (trazidex). Aplicar en la noche via topica en parpados y pestañas ambos ojos. Cantidad un (1) tubo"
+  },
+  {
+    "id": "ciprofloxacina_0",
+    "group": "Ungüentos",
+    "label": "CIPROFLOXACINA 0",
+    "text": "Ciprofloxacina 0.3% + dexametasona 0.1% ungüento oftalmico (sophixin-dx). Aplicar en la noche via topica en parpados y pestañas ambos ojos. Cantidad un (1) frasco."
+  },
+  {
+    "id": "dexametasona_0",
+    "group": "Antibioticos",
+    "label": "DEXAMETASONA 0",
+    "text": "Dexametasona 0.1% + neomicina 0.35% + polimixina b 6.000 UI solucion oftalmica. Aplicar 1 gota cada 4 horas en ambos ojos por 1 semana. Cantidad un (1) frasco."
+  },
+  {
+    "id": "tobramicina_0_3_solucion_oftalmica",
+    "group": "Antibioticos",
+    "label": "TOBRAMICINA 0,3% SOLUCION OFTALMICA",
+    "text": "Tobramicina 0,3% solucion oftalmica. Aplicar 1 gota cada 3 horas en ambos ojos durante siete (7) dias. Cantidad un (1) frasco"
+  },
+  {
+    "id": "tobramicina_0_3_dexametasona_0_1_solucion_oftalm",
+    "group": "Antibioticos",
+    "label": "TOBRAMICINA 0,3% + DEXAMETASONA 0,1% SOLUCION OFTALMICA",
+    "text": "Tobramicina 0,3% + dexametasona 0,1% solucion oftalmica. Aplicar 1 gota cada 3 horas en ambos ojos durante siete (7) dias. Cantidad un (1) frasco"
+  },
+  {
+    "id": "ciprofloxacina_0_3_dexametasona_0_1_solucion_oft",
+    "group": "Antibioticos",
+    "label": "CIPROFLOXACINA 0,3% + DEXAMETASONA 0,1% SOLUCION OFTALMICA",
+    "text": "Ciprofloxacina 0,3% + dexametasona 0,1% solucion oftalmica. Aplicar 1 gota cada 3 horas en ambos ojos durante siete (7) dias. Cantidad un (1) frasco"
+  },
+  {
+    "id": "moxifloxacina_0_5_solucion_oftalmica",
+    "group": "Antibioticos",
+    "label": "MOXIFLOXACINA 0,5% SOLUCION OFTALMICA",
+    "text": "Moxifloxacina 0,5% solucion oftalmica. Aplicar 1 gota cada 3 horas en ambos ojos durante siete (7) dias. Cantidad un (1) frasco"
+  },
+  {
+    "id": "moxifloxacina_0_5_dexametasona_0_1_solucion_ofta",
+    "group": "Antibioticos",
+    "label": "MOXIFLOXACINA 0,5% + DEXAMETASONA 0,1% SOLUCION OFTALMICA",
+    "text": "Moxifloxacina 0,5% + dexametasona 0,1% solucion oftalmica. Aplicar 1 gota cada 3 horas en ambos ojos durante siete (7) dias. Cantidad un (1) frasco"
+  },
+  {
+    "id": "gatifloxacina_0_5_solucion_oftalmica",
+    "group": "Antibioticos",
+    "label": "GATIFLOXACINA 0,5% SOLUCION OFTALMICA",
+    "text": "Gatifloxacina 0,5% solucion oftalmica. Aplicar 1 gota cada 3 horas en ambos ojos durante siete (7) dias. Cantidad un (1) frasco"
+  },
+  {
+    "id": "gatifloxacina_0_5_prednisolona_1_solucion_oftalm",
+    "group": "Antibioticos",
+    "label": "GATIFLOXACINA 0,5% + PREDNISOLONA 1% SOLUCION OFTALMICA",
+    "text": "Gatifloxacina 0,5% + prednisolona 1% solucion oftalmica. Aplicar 1 gota cada 3 horas en ambos ojos durante siete (7) dias. Cantidad un (1) frasco"
+  },
+  {
+    "id": "frex_clean_espuma",
+    "group": "Limpiadores",
+    "label": "FREX-CLEAN ESPUMA",
+    "text": "Frex-clean espuma. Lavar parpados y pestañas dos o tres veces a la semana"
+  },
+  {
+    "id": "blephagel_gel_oftalmico",
+    "group": "Limpiadores",
+    "label": "BLEPHAGEL, GEL OFTALMICO",
+    "text": "Blephagel, gel oftalmico. Lavar parpados y pestañas de ambos ojos dos o tres veces a la semana. Cantidad un (1) tubo."
+  },
+  {
+    "id": "sprainer_espuma",
+    "group": "Limpiadores",
+    "label": "SPRAINER, ESPUMA",
+    "text": "Sprainer, espuma. Lavar parpados y pestañas de ambos ojos dos o tres veces a la semana."
+  },
+  {
+    "id": "carboximetilcelulosa_0",
+    "group": "Lubricantes",
+    "label": "CARBOXIMETILCELULOSA 0",
+    "text": "Carboximetilcelulosa 0.5%, solucion oftalmica. Aplicar 1 gota cada 6 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "carboximetilcelulosa_1_solucion_oftalmica",
+    "group": "Lubricantes",
+    "label": "CARBOXIMETILCELULOSA 1%, SOLUCION OFTALMICA",
+    "text": "Carboximetilcelulosa 1%, solucion oftalmica. Aplicar 1 gota cada 6 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "carboximetilcelulosa_0",
+    "group": "Lubricantes",
+    "label": "CARBOXIMETILCELULOSA 0",
+    "text": "Carboximetilcelulosa 0.5%+ glicerina 0.9%. Solucion oftalmica. Aplicar 1 gota cada 6 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "hidroxipropilmetilcelulosa_0",
+    "group": "Lubricantes",
+    "label": "HIDROXIPROPILMETILCELULOSA 0",
+    "text": "Hidroxipropilmetilcelulosa 0.3%, solucion oftalmica. Aplicar 1 gota cada 6 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "hialuronato_de_sodio_0",
+    "group": "Lubricantes",
+    "label": "HIALURONATO DE SODIO 0",
+    "text": "Hialuronato de sodio 0.4%, solucion oftalmica. Aplicar 1 gota cada 6 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "hialuronato_0",
+    "group": "Lubricantes",
+    "label": "HIALURONATO 0",
+    "text": "Hialuronato 0.1% + condroitin sulfato 0.18%, solucion oftalmica. Aplicar 1 gota cada 6 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "carbomero_974p_2",
+    "group": "Lubricantes",
+    "label": "CARBOMERO 974P 2",
+    "text": "Carbomero 974p 2.5g/10g, gel oftalmico. Aplicar 1 gota cada 6 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "acido_poliacrilico_0",
+    "group": "Lubricantes",
+    "label": "ACIDO POLIACRILICO 0",
+    "text": "Acido poliacrilico 0.2%, gel oftalmico. Aplicar 1 gota cada 6 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "cromoglicato_2_solucion_oftalmica",
+    "group": "Antialergicos",
+    "label": "CROMOGLICATO 2% SOLUCION OFTALMICA",
+    "text": "Cromoglicato 2% solucion oftalmica. Aplicar 1 gota cada 8 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos"
+  },
+  {
+    "id": "cromoglicato_4_solucion_oftalmica",
+    "group": "Antialergicos",
+    "label": "CROMOGLICATO 4% SOLUCION OFTALMICA",
+    "text": "Cromoglicato 4% solucion oftalmica. Aplicar 1 gota cada 8 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos"
+  },
+  {
+    "id": "olopatadina_0_2_solucion_oftalmica",
+    "group": "Antialergicos",
+    "label": "OLOPATADINA 0,2% SOLUCION OFTALMICA",
+    "text": "Olopatadina 0,2% solucion oftalmica. Aplicar 1 gota cada 12 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos"
+  },
+  {
+    "id": "epinastina_0_05_solucion_oftalmica",
+    "group": "Antialergicos",
+    "label": "EPINASTINA 0,05% SOLUCION OFTALMICA",
+    "text": "Epinastina 0,05% solucion oftalmica. Aplicar 1 gota cada 12 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos"
+  },
+  {
+    "id": "bepotastina_besilato_0_15_solucion_oftalmica",
+    "group": "Antialergicos",
+    "label": "BEPOTASTINA BESILATO 0,15% SOLUCION OFTALMICA",
+    "text": "Bepotastina besilato 0,15% solucion oftalmica. Aplicar 1 gota cada 12 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos"
+  },
+  {
+    "id": "alcaftadina_0_25_solucion_oftalmica",
+    "group": "Antialergicos",
+    "label": "ALCAFTADINA 0,25% SOLUCION OFTALMICA",
+    "text": "Alcaftadina 0,25% solucion oftalmica. Aplicar 1 gota cada 12 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos"
+  },
+  {
+    "id": "ciclosporina_0_1_solucion_oftalmica",
+    "group": "Antialergicos",
+    "label": "CICLOSPORINA 0,1% SOLUCION OFTALMICA",
+    "text": "Ciclosporina 0,1% solucion oftalmica. Aplicar 1 gota cada 8 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos"
+  },
+  {
+    "id": "tacrolimus_2_solucion_oftalmica",
+    "group": "Antialergicos",
+    "label": "TACROLIMUS 2% SOLUCION OFTALMICA",
+    "text": "Tacrolimus 2% solucion oftalmica. Aplicar 1 gota cada 8 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos"
+  },
+  {
+    "id": "acetazolamida_tabletas_250_mg",
+    "group": "Antiglaucomatosos",
+    "label": "ACETAZOLAMIDA TABLETAS 250 MG",
+    "text": "Acetazolamida tabletas 250 mg. Tomar 1 tableta cada 12 horas durante cinco (5) dias. Cantidad diez (10) tabletas"
+  },
+  {
+    "id": "timolol_0_5_solucion_oftalmica",
+    "group": "Antiglaucomatosos",
+    "label": "TIMOLOL 0,5% SOLUCION OFTALMICA",
+    "text": "Timolol 0,5% solucion oftalmica. Aplicar 1 gota cada 12 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "dorzolamida_2_solucion_oftalmica",
+    "group": "Antiglaucomatosos",
+    "label": "DORZOLAMIDA 2% SOLUCION OFTALMICA",
+    "text": "Dorzolamida 2% solucion oftalmica. Aplicar 1 gota cada 8 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "brimonidina_0_2_solucion_oftalmica",
+    "group": "Antiglaucomatosos",
+    "label": "BRIMONIDINA 0,2% SOLUCION OFTALMICA",
+    "text": "Brimonidina 0,2% solucion oftalmica. Aplicar 1 gota cada 12 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "brimonidina_0_2_timolol_0_5_solucion_oftalmica",
+    "group": "Antiglaucomatosos",
+    "label": "BRIMONIDINA 0,2% + TIMOLOL 0,5% SOLUCION OFTALMICA",
+    "text": "Brimonidina 0,2% + timolol 0,5% solucion oftalmica. Aplicar 1 gota cada 12 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "brimonidina_0_15_solucion_oftalmica",
+    "group": "Antiglaucomatosos",
+    "label": "BRIMONIDINA 0,15% SOLUCION OFTALMICA",
+    "text": "Brimonidina 0,15% solucion oftalmica. Aplicar 1 gota cada 12 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "latanoprost_0_005_solucion_oftalmica",
+    "group": "Antiglaucomatosos",
+    "label": "LATANOPROST 0,005% SOLUCION OFTALMICA",
+    "text": "Latanoprost 0,005% solucion oftalmica. Aplicar 1 gota cada 24 horas (en la noche) en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "dorzolamida_2_timolol_0_5_solucion_oftalmica",
+    "group": "Antiglaucomatosos",
+    "label": "DORZOLAMIDA 2% + TIMOLOL 0,5% SOLUCION OFTALMICA",
+    "text": "Dorzolamida 2% + timolol 0,5% solucion oftalmica. Aplicar 1 gota cada 8 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos"
+  },
+  {
+    "id": "dorzolamida_2_brimonidina_0_2_timolol_0_5_soluci",
+    "group": "Antiglaucomatosos",
+    "label": "DORZOLAMIDA 2% + BRIMONIDINA 0,2% + TIMOLOL 0,5% SOLUCION OFTALMICA",
+    "text": "Dorzolamida 2% + brimonidina 0,2% + timolol 0,5% solucion oftalmica. Aplicar 1 gota cada 12 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "travoprost_0_004_solucion_oftalmica",
+    "group": "Antiglaucomatosos",
+    "label": "TRAVOPROST 0,004% SOLUCION OFTALMICA",
+    "text": "Travoprost 0,004% solucion oftalmica. Aplicar 1 gota cada 24 horas (en la noche) en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "bimatoprost_0_01_solucion_oftalmica",
+    "group": "Antiglaucomatosos",
+    "label": "BIMATOPROST 0,01% SOLUCION OFTALMICA",
+    "text": "Bimatoprost 0,01% solucion oftalmica. Aplicar 1 gota cada 24 horas (en la noche) en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "bimatoprost_0_03_timolol_0_5_solucion_oftalmica",
+    "group": "Antiglaucomatosos",
+    "label": "BIMATOPROST 0,03% + TIMOLOL 0,5% SOLUCION OFTALMICA",
+    "text": "Bimatoprost 0,03% + timolol 0,5% solucion oftalmica. Aplicar 1 gota cada 24 horas (en la noche) en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "bimatoprost_0_01_brimonidina_0_15_timolol_0_5_so",
+    "group": "Antiglaucomatosos",
+    "label": "BIMATOPROST 0,01% + BRIMONIDINA 0,15% + TIMOLOL 0,5% SOLUCION OFTALM",
+    "text": "Bimatoprost 0,01% + brimonidina 0,15% + timolol 0,5% solucion oftalmica. Aplicar 1 gota cada 24 horas (en la noche) en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "brinzolamida_1_solucion_oftalmica",
+    "group": "Antiglaucomatosos",
+    "label": "BRINZOLAMIDA 1% SOLUCION OFTALMICA",
+    "text": "Brinzolamida 1% solucion oftalmica. Aplicar 1 gota cada 12 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos."
+  },
+  {
+    "id": "brinzolamida_1_timolol_0_5_solucion_oftalmica",
+    "group": "Antiglaucomatosos",
+    "label": "BRINZOLAMIDA 1% + TIMOLOL 0,5% SOLUCION OFTALMICA",
+    "text": "Brinzolamida 1% + timolol 0,5% solucion oftalmica. Aplicar 1 gota cada 12 horas en ambos ojos durante seis (6) meses. Cantidad seis (6) frascos"
+  },
+  {
+    "id": "prednisolona_1_fenilefrina_0",
+    "group": "Corticoides",
+    "label": "PREDNISOLONA 1% + FENILEFRINA 0",
+    "text": "Prednisolona 1% + fenilefrina 0.12% suspension oftalmica. Aplicar 1 gota cada 8 horas en ojo operado durante dos (2) meses. Cantidad dos (2) frascos."
+  },
+  {
+    "id": "prednisolona_1_suspension_oftalmica",
+    "group": "Corticoides",
+    "label": "PREDNISOLONA 1% SUSPENSION OFTALMICA",
+    "text": "Prednisolona 1% suspension oftalmica. Aplicar 1 gota cada 8 horas en ojo operado durante dos (2) meses. Cantidad dos (2) frascos."
+  },
+  {
+    "id": "fluorometolona_0_1_suspension_oftalmica",
+    "group": "Corticoides",
+    "label": "FLUOROMETOLONA 0,1% SUSPENSION OFTALMICA",
+    "text": "Fluorometolona 0,1% suspension oftalmica. Aplicar 1 gota cada 8 horas en ambos ojos durante dos (2) semanas. Cantidad un (1) frasco."
+  },
+  {
+    "id": "loteprednol_etabonato_0",
+    "group": "Corticoides",
+    "label": "LOTEPREDNOL ETABONATO 0",
+    "text": "Loteprednol etabonato 0.5% suspension oftalmica. Aplicar 1 gota cada 8 horas en ambos ojos durante dos (2) semanas. Cantidad un (1) frasco."
+  },
+  {
+    "id": "atropina_1_solucion_oftalmica",
+    "group": "Midriaticos",
+    "label": "ATROPINA 1% SOLUCION OFTALMICA",
+    "text": "Atropina 1% solucion oftalmica. Aplicar 1 gota cada 8 horas en ojo ciego durante tres (3) meses. Cantidad tres (3) frascos."
+  },
+  {
+    "id": "tropicamida_1_solucion_oftalmica",
+    "group": "Midriaticos",
+    "label": "TROPICAMIDA 1% SOLUCION OFTALMICA",
+    "text": "Tropicamida 1% solucion oftalmica. Aplicar 1 gota cada 8 horas en ojo durante dos (2) semanas. Cantidad un (1) frasco."
+  }
+]

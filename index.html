@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AutoText v12 — Portal Clínico & Quirúrgico</title>
+<title>AutoText v13 — Portal Clínico & Compositor Modular</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -12,6 +12,9 @@
     --muted: #64748b;
     --primary: #4f46e5;
     --primary-hover: #4338ca;
+    --accent-ehr: #0ea5e9;
+    --accent-ext: #10b981;
+    --accent-surg: #8b5cf6;
     --border: #e2e8f0;
     --badge-bg: #eef2ff;
     --badge-txt: #4338ca;
@@ -39,32 +42,33 @@
     line-height: 1.5;
     padding: 1.5rem;
   }
-  .wrap { max-width: 1280px; margin: 0 auto; }
+  .wrap { max-width: 1320px; margin: 0 auto; }
   header {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    padding: 1.3rem 1.6rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
-    margin-bottom: 0.9rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
-  .brand h1 { font-size: 1.35rem; font-weight: 800; }
-  .brand p { font-size: 0.85rem; color: var(--muted); }
+  .brand h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em; }
+  .brand p { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
   .shortcuts-bar {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 0.6rem 1rem;
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.4rem;
     font-size: 0.8rem;
     color: var(--muted);
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.9rem;
     align-items: center;
   }
   kbd {
@@ -77,31 +81,82 @@
     color: var(--text);
     font-weight: 700;
   }
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.2rem 0 0.85rem;
+  }
+  .section-heading h2 { font-size: 1.1rem; font-weight: 800; }
+  .section-heading span { font-size: 0.82rem; color: var(--muted); }
+
+  /* HERO: 3 FLUJOS MODULARES v13 */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.1rem;
+    margin-bottom: 1.8rem;
+  }
+  .hero-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 14px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .hero-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.12);
+  }
+  .hero-card.ehr { border-top-color: var(--accent-ehr); }
+  .hero-card.ext { border-top-color: var(--accent-ext); }
+  .hero-card.surg { border-top-color: var(--accent-surg); }
+  .hero-card h3 { font-size: 1.05rem; font-weight: 800; margin: 0.35rem 0; }
+  .hero-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.55rem; }
+  .pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: var(--badge-bg);
+    color: var(--badge-txt);
+  }
+
+  /* CATALOGO CLASICO */
   .toolbar {
     display: flex;
-    gap: 0.75rem;
+    gap: 0.65rem;
     flex-wrap: wrap;
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.85rem;
   }
   .search-input {
     flex: 1;
     min-width: 260px;
-    padding: 0.65rem 1rem;
+    padding: 0.62rem 1rem;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--card);
     color: var(--text);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
   }
   .filter-btn {
-    padding: 0.55rem 0.95rem;
+    padding: 0.5rem 0.88rem;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--card);
     color: var(--muted);
     cursor: pointer;
     font-weight: 600;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
   }
   .filter-btn.active, .filter-btn:hover {
     background: var(--primary);
@@ -110,51 +165,55 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 1rem;
   }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 1.15rem;
+    padding: 1.1rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.85rem;
-    transition: transform 0.15s, border-color 0.15s;
+    gap: 0.8rem;
   }
-  .card:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .card h2 { font-size: 0.98rem; font-weight: 700; margin: 0.25rem 0; }
   .badge {
     display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
     background: var(--badge-bg);
     color: var(--badge-txt);
-    font-size: 0.74rem;
-    font-weight: 700;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
   }
-  .card h2 { font-size: 1.05rem; margin-top: 0.35rem; }
   .preview {
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     color: var(--muted);
     background: var(--bg);
-    padding: 0.6rem;
-    border-radius: 8px;
     border: 1px solid var(--border);
-    min-height: 60px;
+    border-radius: 8px;
+    padding: 0.55rem 0.7rem;
+    max-height: 74px;
+    overflow: hidden;
   }
-  .actions { display: flex; gap: 0.5rem; }
+  .actions { display: flex; gap: 0.5rem; margin-top: 0.2rem; }
   .btn {
     flex: 1;
-    text-align: center;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem;
     text-decoration: none;
-    padding: 0.55rem 0.75rem;
-    border-radius: 8px;
-    font-size: 0.82rem;
-    font-weight: 700;
+    padding: 0.55rem 0.9rem;
+    border-radius: 9px;
     border: 1px solid var(--border);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
     color: var(--text);
+    background: var(--card);
   }
   .btn-primary {
     background: var(--primary);
@@ -165,7 +224,7 @@
   footer {
     margin-top: 2rem;
     text-align: center;
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     color: var(--muted);
   }
 </style>
@@ -174,45 +233,116 @@
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1>🩺 AutoText v12 — Portal de Plantillas Clínicas y Quirúrgicas</h1>
-      <p>Dr. José Luis Navia Ávila · Texto Plano para Historia Clínica + Impresión con Marca de Agua Verum · Actualizado: 2026-11-30</p>
+      <h1>🩺 AutoText v13 — Portal Clínico & Compositor Modular</h1>
+      <p>Dr. José Luis Navia Ávila · Componentes Vivos (.md -> JSON) + Plantilla Universal + Impresión Membretada (Margen 3 cm) · Actualizado: 2026-11-30</p>
     </div>
-    <div style="display:flex; gap:0.6rem;">
-      <a class="btn btn-primary" href="Autotext_Final.html" style="flex:initial; padding:0.6rem 1.1rem;">✏️ Editor de Plantillas (AutoText)</a>
+    <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+      <a class="btn btn-primary" href="web/viewer.html?tpl=ADULTO_PLANTILLA" style="flex:initial; padding:0.58rem 1.05rem;">🧩 Abrir Compositor v13</a>
+      <a class="btn" href="Autotext_Final.html" style="flex:initial; padding:0.58rem 1rem;">✏️ Editor Maestro</a>
     </div>
   </header>
 
   <div class="shortcuts-bar">
-    <span>⚡ <strong>Atajos rápidos dentro de cada plantilla:</strong></span>
+    <span>⚡ <strong>Atajos dentro de cada plantilla:</strong></span>
     <span><kbd>Alt+C</kbd> Copiar minúscula</span>
     <span><kbd>Alt+M</kbd> Copiar MAYÚSCULA</span>
-    <span><kbd>Alt+P</kbd> Imprimir Documento</span>
-    <span><kbd>Alt+R</kbd> Botón Restablecer</span>
-    <span><kbd>Alt+L</kbd> 📲 Enlace Híbrido (Móvil → Portátil/PC)</span>
-    <span><kbd>Ctrl+S</kbd> Guardar (sólo en Editor AutoText)</span>
+    <span><kbd>Alt+P</kbd> Imprimir (3 cm libre)</span>
+    <span><kbd>Alt+R</kbd> Restablecer</span>
+    <span><kbd>Alt+L</kbd> Enlace Híbrido</span>
+  </div>
+
+  <!-- SECCIÓN 1: COMPOSITOR MODULAR v13 (3 FLUJOS) -->
+  <div class="section-heading">
+    <h2>🧩 Compositor Modular AutoText v13 (3 Flujos Clínicos)</h2>
+    <span>Motor universal <code>web/viewer.html</code> · Variables sincronizadas · Catálogos Google Sites (0 tokens)</span>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-card ehr">
+      <div>
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+          <span class="badge" style="background:#dcfce7;color:#166534;">🔒 Categoría A · Sin datos personales</span>
+          <span class="badge">Flujo 1 · EHR</span>
+        </div>
+        <h3>🩺 Examen Físico Adulto + Inyector Clínico</h3>
+        <p>Examen oftalmológico completo (8 componentes vivos con Epitelio, Endotelio, Cámara en texto y Mácula) + inyector al vuelo de <strong>Análisis/Patologías</strong>, <strong>Info Procedimientos</strong> y <strong>Convenios/Referencia</strong>.</p>
+        <div class="pill-row">
+          <span class="pill">53 vars base</span>
+          <span class="pill">24 patologías CIE-10</span>
+          <span class="pill">16 convenios</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="web/viewer.html?tpl=ADULTO_PLANTILLA">🚀 Abrir Flujo EHR</a>
+        <a class="btn" href="web/ADULTO_PLANTILLA.html" style="flex:0.65;">💾 Offline</a>
+      </div>
+    </div>
+
+    <div class="hero-card ext">
+      <div>
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+          <span class="badge" style="background:#fef3c7;color:#92400e;">👤 Categoría B+C · Efímero</span>
+          <span class="badge">Flujo 2 · Externa</span>
+        </div>
+        <h3>💊 Entrega al Paciente (Fórmula + Recomendaciones)</h3>
+        <p>Compositor para institución externa: datos efímeros del paciente + <strong>Prescripción Médica</strong> + selector de <strong>Recomendaciones Pre/Post-procedimiento</strong> + selector por <strong>Patología</strong> + <strong>Control Postoperatorio</strong>.</p>
+        <div class="pill-row">
+          <span class="pill">53 medicamentos</span>
+          <span class="pill">Rec. Pre/Post</span>
+          <span class="pill">Rec. Patologías</span>
+          <span class="pill">🖨️ 3 cm libre</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="web/viewer.html?tpl=ENTREGA_PACIENTE">🚀 Abrir Entrega Externa</a>
+      </div>
+    </div>
+
+    <div class="hero-card surg">
+      <div>
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+          <span class="badge" style="background:#dcfce7;color:#166534;">🔒 Categoría A · Sin datos personales</span>
+          <span class="badge">Flujo 3 · Quirúrgico</span>
+        </div>
+        <h3>🔪 Solo Descripción Quirúrgica y Láser</h3>
+        <p>Copiado rápido directo al software médico sin repetir datos profesionales ni personales. Sincroniza <code>{{ojo_intervenido}}</code> entre Catarata, Pterigión, Láser YAG/Iridotomía, Glaucoma, Párpados y Estrabismo.</p>
+        <div class="pill-row">
+          <span class="pill">6 procedimientos</span>
+          <span class="pill">Texto plano EHR</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="web/viewer.html?tpl=DESCRIPCION_QUIRURGICA">🚀 Abrir Desc. Quirúrgica</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2: CATÁLOGO REORGANIZADO DE PLANTILLAS CLÁSICAS -->
+  <div class="section-heading">
+    <h2>📚 Catálogo Clásico Reorganizado (17 Plantillas Autocontenidas)</h2>
+    <span>Compatibles 100% offline (<code>file://</code>) · Categorías alineadas a política de datos personales</span>
   </div>
 
   <div class="toolbar">
     <input type="text" id="q" class="search-input" placeholder="🔍 Buscar plantilla por nombre, categoría o contenido clínico..." oninput="render()">
     <button class="filter-btn active" data-group="ALL" onclick="setGroup('ALL', this)">Todas (17)</button>
-    <button class="filter-btn" data-group="A" onclick="setGroup('A', this)">🔒 A · Sin datos personales (12)</button>
-    <button class="filter-btn" data-group="B" onclick="setGroup('B', this)">👤 B · Datos básicos sin almacenar (5)</button>
-    <button class="filter-btn" data-group="C" onclick="setGroup('C', this)">🗓️ C · Con Control Postoperatorio (3)</button>
+    <button class="filter-btn" data-group="A" onclick="setGroup('A', this)">🔒 A · Sin datos personales (14)</button>
+    <button class="filter-btn" data-group="B" onclick="setGroup('B', this)">👤 B · Datos efímeros (3)</button>
+    <button class="filter-btn" data-group="C" onclick="setGroup('C', this)">🗓️ C · Control Postop (3)</button>
   </div>
-  <div class="toolbar" style="margin-top:-0.55rem; margin-bottom:1.1rem;">
+  <div class="toolbar" style="margin-top:-0.4rem; margin-bottom:1.1rem;">
     <button class="filter-btn sub-btn active" onclick="setSub('ALL', this)">Todas las subcategorías</button>
-    <button class="filter-btn sub-btn" onclick="setSub('Examen físico', this)">🩺 Examen físico</button>
-    <button class="filter-btn sub-btn" onclick="setSub('Conducta / Recomendaciones', this)">💡 Conducta / Recomendaciones</button>
-    <button class="filter-btn sub-btn" onclick="setSub('Consentimiento informado', this)">✍️ Consentimiento informado</button>
-    <button class="filter-btn sub-btn" onclick="setSub('Recomendaciones Prequirúrgicas', this)">📋 Rec. Prequirúrgicas</button>
-    <button class="filter-btn sub-btn" onclick="setSub('Recomendaciones Postquirúrgicas', this)">🛡️ Rec. Postquirúrgicas</button>
-    <button class="filter-btn sub-btn" onclick="setSub('Prescripción médica', this)">💊 Prescripción médica</button>
+    <button class="filter-btn sub-btn" onclick="setSub('Examen físico', this)">🩺 Examen físico y Control</button>
+    <button class="filter-btn sub-btn" onclick="setSub('Consulta quirúrgica', this)">📋 Consulta quirúrgica</button>
+    <button class="filter-btn sub-btn" onclick="setSub('Procedimientos / Quirúrgico', this)">🔪 Procedimientos</button>
+    <button class="filter-btn sub-btn" onclick="setSub('Consentimiento informado', this)">✍️ Consentimientos</button>
+    <button class="filter-btn sub-btn" onclick="setSub('Entrega al paciente / Fórmula', this)">💊 Entrega / Fórmula</button>
   </div>
 
   <div id="grid" class="grid"></div>
 
   <footer>
-    AutoText v12 · 100% Offline & Autocontenido · Impresión Membretada Verum · Sincronizado con NAS-760025 y GitHub Pages
+    AutoText v13 · Compositor Modular (.md -> JSON) + Autocontenido Offline · Impresión Membretada (3 cm) · NAS-760025 & GitHub Pages
   </footer>
 </div>
 
@@ -220,224 +350,173 @@
 [
   {
     "filename": "ADULTO_PLANTILLA.html",
-    "title": "Examen Clínico de Adulto",
+    "title": "Examen Clínico de Adulto (Sincronizado v13)",
     "group": "A",
-    "groupLabel": "A · Sin datos personales",
     "category": "Examen físico",
     "hasControlPostop": false,
-    "workflow": "📋 Historia Clínica + 🖨️ Verum",
-    "varCount": 47,
-    "preview": "Agudeza visual lejos Sin corrección Ojo derecho {{od_av_sc_lejos}} Ojo izquierdo {{oi_av_sc_lejos}} Con corrección Ojo derecho {{od_av_cc_lejos}} Ojo izquierdo {{oi_...",
-    "webUrl": "web/ADULTO_PLANTILLA.html",
-    "editorUrl": "ADULTO_PLANTILLA.html"
-  },
-  {
-    "filename": "CIRUGIA.html",
-    "title": "Descripción Quirúrgica y Fórmula de Facoemulsificación",
-    "group": "A",
-    "groupLabel": "A · Sin datos personales",
-    "category": "Examen físico",
-    "hasControlPostop": false,
-    "workflow": "📋 HC + 🖨️ Impresión Verum",
-    "varCount": 4,
-    "preview": "Facoemulsificación de cristalino con implante de lente intraocular ojo {{ojo}} Descripción quirúrgica Lavado de manos Bloqueo anestésico Asepsia y antisepsia tópicas...",
-    "webUrl": "web/CIRUGIA.html",
-    "editorUrl": "CIRUGIA.html"
-  },
-  {
-    "filename": "CIRUGIA_PTERIGION.html",
-    "title": "Descripción Quirúrgica y Fórmula de Pterigión con Autoinjerto",
-    "group": "A",
-    "groupLabel": "A · Sin datos personales",
-    "category": "Examen físico",
-    "hasControlPostop": true,
-    "workflow": "📋 HC + 🖨️ Impresión Verum",
-    "varCount": 7,
-    "preview": "Descripción quirúrgica Resección de pterigión con injerto de conjuntiva {{ojo_intervenido}} Lavado de manos Colocación de campos estériles Blefaróstato {{ojo_interve...",
-    "webUrl": "web/CIRUGIA_PTERIGION.html",
-    "editorUrl": "CIRUGIA_PTERIGION.html"
-  },
-  {
-    "filename": "CONSENTIMIENTO_CATARATA.html",
-    "title": "Consentimiento Informado Cirugía de Catarata",
-    "group": "A",
-    "groupLabel": "A · Sin datos personales",
-    "category": "Consentimiento informado",
-    "hasControlPostop": false,
-    "workflow": "📋 Historia Clínica + 🖨️ Verum",
-    "varCount": 3,
-    "preview": "Información sobre la intervención Yo, he acudido a consulta de oftalmología con el Doctor JOSÉ LUIS NAVIA ÁVILA, habiendo sido atendido, interrogado sobre antecedent...",
-    "webUrl": "web/CONSENTIMIENTO_CATARATA.html",
-    "editorUrl": "CONSENTIMIENTO_CATARATA.html"
-  },
-  {
-    "filename": "CONSENTIMIENTO_CHALAZION.html",
-    "title": "Consentimiento Informado Drenaje y Resección de Chalazión",
-    "group": "A",
-    "groupLabel": "A · Sin datos personales",
-    "category": "Consentimiento informado",
-    "hasControlPostop": false,
-    "workflow": "📋 Historia Clínica + 🖨️ Verum",
-    "varCount": 2,
-    "preview": "Información sobre la intervención Paciente con cuadro de chalazión persistente en {{ojo_intervenido}}. Se indica realización de drenaje y curetaje / resección de cha...",
-    "webUrl": "web/CONSENTIMIENTO_CHALAZION.html",
-    "editorUrl": "CONSENTIMIENTO_CHALAZION.html"
-  },
-  {
-    "filename": "CONSENTIMIENTO_PTERIGION.html",
-    "title": "Consentimiento Informado Cirugía de Pterigión con Autoinjerto",
-    "group": "A",
-    "groupLabel": "A · Sin datos personales",
-    "category": "Consentimiento informado",
-    "hasControlPostop": false,
-    "workflow": "📋 Historia Clínica + 🖨️ Verum",
-    "varCount": 3,
-    "preview": "Información sobre la intervención Yo, he acudido a consulta de oftalmología con el Doctor JOSÉ LUIS NAVIA ÁVILA, habiendo sido atendido y examinado con diagnóstico d...",
-    "webUrl": "web/CONSENTIMIENTO_PTERIGION.html",
-    "editorUrl": "CONSENTIMIENTO_PTERIGION.html"
-  },
-  {
-    "filename": "CONSULTA_CATARATA.html",
-    "title": "Consulta de Catarata",
-    "group": "A",
-    "groupLabel": "A · Sin datos personales",
-    "category": "Examen físico",
-    "hasControlPostop": false,
-    "workflow": "📋 Historia Clínica + 🖨️ Verum",
-    "varCount": 8,
-    "preview": "Catarata y lente intraocular en el {{ojo_intervenir}} No veo bien Disminución progresiva de la visión por el {{ojo_intervenir}}. Agudeza visual lejos sin corrección:...",
-    "webUrl": "web/CONSULTA_CATARATA.html",
-    "editorUrl": "CONSULTA_CATARATA.html"
-  },
-  {
-    "filename": "CONSULTA_CATARATA_INSUMOS.html",
-    "title": "Consulta de Catarata con Insumos",
-    "group": "A",
-    "groupLabel": "A · Sin datos personales",
-    "category": "Examen físico",
-    "hasControlPostop": false,
-    "workflow": "📋 Historia Clínica + 🖨️ Verum",
-    "varCount": 10,
-    "preview": "Catarata, vitrectomía anterior y lente intraocular con insumos en el {{ojo_intervenir}} No veo bien Disminución progresiva de la visión por el {{ojo_intervenir}}. {{...",
-    "webUrl": "web/CONSULTA_CATARATA_INSUMOS.html",
-    "editorUrl": "CONSULTA_CATARATA_INSUMOS.html"
-  },
-  {
-    "filename": "CONSULTA_CATARATA_PREMIUM.html",
-    "title": "Consulta de Catarata Premium",
-    "group": "A",
-    "groupLabel": "A · Sin datos personales",
-    "category": "Examen físico",
-    "hasControlPostop": false,
-    "workflow": "📋 Historia Clínica + 🖨️ Verum",
-    "varCount": 14,
-    "preview": "1. Historia Clínica Motivo de consulta Tiene pendiente cirugía de catarata. Enfermedad actual Paciente interesado en más información acerca de lentes intraoculares p...",
-    "webUrl": "web/CONSULTA_CATARATA_PREMIUM.html",
-    "editorUrl": "CONSULTA_CATARATA_PREMIUM.html"
-  },
-  {
-    "filename": "Descripcion_Recomendaciones_Formula.html",
-    "title": "Descripción Quirúrgica, Recomendaciones y Fórmula Tórica",
-    "group": "B",
-    "groupLabel": "B · Datos básicos (sin almacenar)",
-    "category": "Prescripción médica",
-    "hasControlPostop": true,
-    "workflow": "📋 HC + 🖨️ Impresión Verum",
-    "varCount": 14,
-    "preview": "Facoemulsificación de cristalino con implante de lente intraocular {{ojo_intervenido}} Descripción quirúrgica Lavado de manos Bloqueo anestésico Asepsia y antisepsia...",
-    "webUrl": "web/Descripcion_Recomendaciones_Formula.html",
-    "editorUrl": "Descripcion_Recomendaciones_Formula.html"
-  },
-  {
-    "filename": "EXAMEN_LACTANTE.html",
-    "title": "Examen Oftalmológico de Lactante",
-    "group": "A",
-    "groupLabel": "A · Sin datos personales",
-    "category": "Examen físico",
-    "hasControlPostop": false,
-    "workflow": "📋 Historia Clínica + 🖨️ Verum",
-    "varCount": 12,
-    "preview": "Antecedentes {{antecedentes_lactante}} Examen Oftalmológico Agudeza visual lejos Sin corrección ambos ojos: {{agudeza_visual_ao}} Examen externo Ojo derecho. {{parpa...",
-    "webUrl": "web/EXAMEN_LACTANTE.html",
-    "editorUrl": "EXAMEN_LACTANTE.html"
+    "varCount": 53,
+    "preview": "Agudeza visual, autorrefracción, queratometría, examen externo, polo anterior (epitelio, endotelio, cámara texto), polo posterior (mácula, excavación) y PIO.",
+    "webUrl": "web/ADULTO_PLANTILLA.html"
   },
   {
     "filename": "EXAMEN_NEONATO.html",
     "title": "Examen Oftalmológico de Neonato",
     "group": "A",
-    "groupLabel": "A · Sin datos personales",
     "category": "Examen físico",
     "hasControlPostop": false,
-    "workflow": "📋 Historia Clínica + 🖨️ Verum",
     "varCount": 12,
-    "preview": "Antecedentes {{antecedentes_neonato}} Examen Oftalmológico Agudeza visual Ambos ojos: {{agudeza_visual_ao}} Examen externo Ojo derecho. {{parpado_od}} Ojo izquierdo....",
-    "webUrl": "web/EXAMEN_NEONATO.html",
-    "editorUrl": "EXAMEN_NEONATO.html"
+    "preview": "Antecedentes perinatales y examen oftalmológico neonatal para Historia Clínica.",
+    "webUrl": "web/EXAMEN_NEONATO.html"
+  },
+  {
+    "filename": "EXAMEN_LACTANTE.html",
+    "title": "Examen Oftalmológico de Lactante",
+    "group": "A",
+    "category": "Examen físico",
+    "hasControlPostop": false,
+    "varCount": 12,
+    "preview": "Antecedentes y examen oftalmológico de lactante para Historia Clínica.",
+    "webUrl": "web/EXAMEN_LACTANTE.html"
   },
   {
     "filename": "EXAMEN_PEDIATRICO_NINO.html",
     "title": "Examen Oftalmológico Pediátrico (Niño)",
     "group": "A",
-    "groupLabel": "A · Sin datos personales",
     "category": "Examen físico",
     "hasControlPostop": false,
-    "workflow": "📋 Historia Clínica + 🖨️ Verum",
     "varCount": 17,
-    "preview": "Antecedentes {{antecedentes_nino}} Examen Oftalmológico Agudeza visual lejos Sin corrección Ojo derecho {{od_av_sc_lejos}} Ojo izquierdo {{oi_av_sc_lejos}} Con corre...",
-    "webUrl": "web/EXAMEN_PEDIATRICO_NINO.html",
-    "editorUrl": "EXAMEN_PEDIATRICO_NINO.html"
+    "preview": "Antecedentes, agudeza visual y examen oftalmológico pediátrico escolar.",
+    "webUrl": "web/EXAMEN_PEDIATRICO_NINO.html"
   },
   {
     "filename": "POSTOPERATORIO_CATARATA.html",
-    "title": "Control Postoperatorio de Cirugía de Catarata",
-    "group": "B",
-    "groupLabel": "B · Datos básicos (sin almacenar)",
-    "category": "Recomendaciones Postquirúrgicas",
+    "title": "Control Postoperatorio de Cirugía de Catarata (Nota HC)",
+    "group": "A",
+    "category": "Examen físico",
     "hasControlPostop": false,
-    "workflow": "📋 Historia Clínica + 🖨️ Verum",
     "varCount": 7,
-    "preview": "Motivo de consulta Postoperatorio cirugía de catarata con implante de lente intraocular {{ojo_intervenido}} Enfermedad actual {{evolucion_subjetiva}} Examen Oftalmol...",
-    "webUrl": "web/POSTOPERATORIO_CATARATA.html",
-    "editorUrl": "POSTOPERATORIO_CATARATA.html"
+    "preview": "Motivo de consulta, evolución subjetiva y examen oftalmológico postoperatorio de facoemulsificación + LIO.",
+    "webUrl": "web/POSTOPERATORIO_CATARATA.html"
   },
   {
     "filename": "POSTOPERATORIO_PTERIGION.html",
-    "title": "Control Postoperatorio de Resección de Pterigión",
-    "group": "B",
-    "groupLabel": "B · Datos básicos (sin almacenar)",
-    "category": "Recomendaciones Postquirúrgicas",
+    "title": "Control Postoperatorio de Resección de Pterigión (Nota HC)",
+    "group": "A",
+    "category": "Examen físico",
     "hasControlPostop": false,
-    "workflow": "📋 Historia Clínica + 🖨️ Verum",
     "varCount": 5,
-    "preview": "Motivo de consulta Postoperatorio resección de pterigión con injerto de conjuntiva {{ojo_intervenido}} Enfermedad actual {{evolucion_subjetiva}} Examen Oftalmológico...",
-    "webUrl": "web/POSTOPERATORIO_PTERIGION.html",
-    "editorUrl": "POSTOPERATORIO_PTERIGION.html"
+    "preview": "Motivo de consulta, evolución subjetiva y examen postoperatorio de pterigión con autoinjerto.",
+    "webUrl": "web/POSTOPERATORIO_PTERIGION.html"
   },
   {
-    "filename": "Prequirurgico.html",
-    "title": "Consentimiento Prequirúrgico de Catarata",
-    "group": "B",
-    "groupLabel": "B · Datos básicos (sin almacenar)",
-    "category": "Recomendaciones Prequirúrgicas",
+    "filename": "CONSULTA_CATARATA.html",
+    "title": "Consulta de Catarata",
+    "group": "A",
+    "category": "Consulta quirúrgica",
     "hasControlPostop": false,
-    "workflow": "📋 HC + 🖨️ Impresión Verum",
+    "varCount": 8,
+    "preview": "Nota clínica prequirúrgica de catarata e implante de lente intraocular.",
+    "webUrl": "web/CONSULTA_CATARATA.html"
+  },
+  {
+    "filename": "CONSULTA_CATARATA_INSUMOS.html",
+    "title": "Consulta de Catarata con Insumos",
+    "group": "A",
+    "category": "Consulta quirúrgica",
+    "hasControlPostop": false,
+    "varCount": 10,
+    "preview": "Nota clínica de catarata compleja, vitrectomía anterior y justificación de insumos.",
+    "webUrl": "web/CONSULTA_CATARATA_INSUMOS.html"
+  },
+  {
+    "filename": "CONSULTA_CATARATA_PREMIUM.html",
+    "title": "Consulta de Catarata Premium",
+    "group": "A",
+    "category": "Consulta quirúrgica",
+    "hasControlPostop": false,
     "varCount": 14,
-    "preview": "1. Historia Clínica Motivo de consulta El/la paciente tiene pendiente una cirugía de catarata. Enfermedad actual Paciente interesado en más información acerca de len...",
-    "webUrl": "web/Prequirurgico.html",
-    "editorUrl": "Prequirurgico.html"
+    "preview": "Historia clínica y orientación de lentes intraoculares premium (tóricos/multifocales/EDOF).",
+    "webUrl": "web/CONSULTA_CATARATA_PREMIUM.html"
+  },
+  {
+    "filename": "CIRUGIA.html",
+    "title": "Descripción Quirúrgica de Facoemulsificación",
+    "group": "A",
+    "category": "Procedimientos / Quirúrgico",
+    "hasControlPostop": false,
+    "varCount": 4,
+    "preview": "Descripción quirúrgica completa de facoemulsificación de cristalino con implante de LIO.",
+    "webUrl": "web/CIRUGIA.html"
+  },
+  {
+    "filename": "CIRUGIA_PTERIGION.html",
+    "title": "Descripción Quirúrgica de Pterigión con Autoinjerto",
+    "group": "A",
+    "category": "Procedimientos / Quirúrgico",
+    "hasControlPostop": true,
+    "varCount": 7,
+    "preview": "Descripción quirúrgica de resección de pterigión con autoinjerto conjuntival.",
+    "webUrl": "web/CIRUGIA_PTERIGION.html"
+  },
+  {
+    "filename": "CONSENTIMIENTO_CATARATA.html",
+    "title": "Consentimiento Informado Cirugía de Catarata",
+    "group": "A",
+    "category": "Consentimiento informado",
+    "hasControlPostop": false,
+    "varCount": 3,
+    "preview": "Información sobre beneficios, riesgos y alternativas de cirugía de catarata.",
+    "webUrl": "web/CONSENTIMIENTO_CATARATA.html"
+  },
+  {
+    "filename": "CONSENTIMIENTO_PTERIGION.html",
+    "title": "Consentimiento Informado Cirugía de Pterigión",
+    "group": "A",
+    "category": "Consentimiento informado",
+    "hasControlPostop": false,
+    "varCount": 3,
+    "preview": "Información sobre resección de pterigión con autoinjerto conjuntival.",
+    "webUrl": "web/CONSENTIMIENTO_PTERIGION.html"
+  },
+  {
+    "filename": "CONSENTIMIENTO_CHALAZION.html",
+    "title": "Consentimiento Informado Drenaje de Chalazión",
+    "group": "A",
+    "category": "Consentimiento informado",
+    "hasControlPostop": false,
+    "varCount": 2,
+    "preview": "Información sobre drenaje y curetaje / resección de chalazión bajo anestesia local.",
+    "webUrl": "web/CONSENTIMIENTO_CHALAZION.html"
   },
   {
     "filename": "RECOMENDACIONES_CATARATA.html",
     "title": "Recomendaciones Postoperatorias de Catarata",
     "group": "B",
-    "groupLabel": "B · Datos básicos (sin almacenar)",
-    "category": "Recomendaciones Postquirúrgicas",
+    "category": "Entrega al paciente / Fórmula",
     "hasControlPostop": true,
-    "workflow": "📋 HC + 🖨️ Impresión Verum",
     "varCount": 5,
-    "preview": "Estimado/a {{nombres_apellidos}}. Estas son las recomendaciones posteriores a la extracción de cristalino con implante de lente intraocular {{ojo_intervenido}} 1. TR...",
-    "webUrl": "web/RECOMENDACIONES_CATARATA.html",
-    "editorUrl": "RECOMENDACIONES_CATARATA.html"
+    "preview": "Hoja de entrega al paciente con cuidados postoperatorios y fecha/sede de control.",
+    "webUrl": "web/RECOMENDACIONES_CATARATA.html"
+  },
+  {
+    "filename": "Prequirurgico.html",
+    "title": "Indicaciones Prequirúrgicas de Catarata",
+    "group": "B",
+    "category": "Entrega al paciente / Fórmula",
+    "hasControlPostop": false,
+    "varCount": 14,
+    "preview": "Orientación prequirúrgica y recomendaciones previas a cirugía de catarata.",
+    "webUrl": "web/Prequirurgico.html"
+  },
+  {
+    "filename": "Descripcion_Recomendaciones_Formula.html",
+    "title": "Descripción Quirúrgica, Recomendaciones y Fórmula Tórica",
+    "group": "B",
+    "category": "Entrega al paciente / Fórmula",
+    "hasControlPostop": true,
+    "varCount": 14,
+    "preview": "Paquete combinado de descripción quirúrgica, recomendaciones postoperatorias y fórmula médica.",
+    "webUrl": "web/Descripcion_Recomendaciones_Formula.html"
   }
 ]
 </script>
@@ -476,14 +555,14 @@
       return matchGroup && matchSub && matchQ;
     });
     if (filtered.length === 0) {
-      grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">No hay plantillas en esta combinación de filtros todavía. Usa <strong>template-agent</strong> para crearlas.</div>';
+      grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">No hay plantillas en esta combinación de filtros.</div>';
       return;
     }
     filtered.forEach(it => {
       const card = document.createElement('div');
       card.className = 'card';
       const groupBadge = it.group === 'B'
-        ? '<span class="badge" style="background:#fef3c7;color:#92400e;">👤 B · Datos básicos (sin almacenar)</span>'
+        ? '<span class="badge" style="background:#fef3c7;color:#92400e;">👤 B · Datos efímeros</span>'
         : '<span class="badge" style="background:#dcfce7;color:#166534;">🔒 A · Sin datos personales</span>';
       const postopBadge = it.hasControlPostop
         ? '<span class="badge" style="background:#e0f2fe;color:#075985;">🗓️ Control Postop</span>'
@@ -499,11 +578,11 @@
             ${postopBadge}
           </div>
           <h2>${it.title}</h2>
-          <div style="font-size:0.74rem; color:var(--muted); margin-bottom:0.5rem;">📄 ${it.filename}</div>
+          <div style="font-size:0.74rem; color:var(--muted); margin-bottom:0.45rem;">📄 ${it.filename}</div>
           <div class="preview">${it.preview}</div>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="${it.webUrl}">🌐 Abrir Plantilla (2 Columnas)</a>
+          <a class="btn btn-primary" href="${it.webUrl}">🌐 Abrir Plantilla</a>
         </div>
       `;
       grid.appendChild(card);

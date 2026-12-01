@@ -4,9 +4,9 @@ description: Generador de Plantillas de Texto HTML Autocontenidas para documenta
 ---
 
 ## Estado Actual (snapshot)
-- **Fase**: produccion (piloto modular v13 activo)
+- **Fase**: produccion (AutoText v13 Compositor Modular publicado)
 - **Ultimo cambio**: 2026-11-30
-- **Proximo paso**: Usar md_convert sobre Google Sites (patologia, convenios, medicamentos, recomendaciones) y construir Compositor Modular v13 con 3 flujos (EHR, Entrega Externa con selectores de procedimiento y patología, y Descripción Quirúrgica)
+- **Proximo paso**: Actualizar TEMPLATE_AGENT.md para que OpenClaw (qwen2.5:14b) edite solo .md/.json (<2 KB) y migrar plantillas clásicas restantes a componentes vivos
 - **Bloqueadores**: ninguno
 - **Conversacion activa**: [bb9af906](conversation://bb9af906-393d-4dad-b815-43d0038a35e0)
 

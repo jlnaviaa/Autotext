@@ -18,6 +18,27 @@
       "variableCount": 53,
       "dataUrl": "data/ADULTO_PLANTILLA.json",
       "viewerUrl": "viewer.html?tpl=ADULTO_PLANTILLA"
+    },
+    {
+      "id": "DESCRIPCION_QUIRURGICA",
+      "title": "Descripción Quirúrgica y Láser",
+      "category": "A",
+      "components": [],
+      "variableCount": 2,
+      "dataUrl": "data/DESCRIPCION_QUIRURGICA.json",
+      "viewerUrl": "viewer.html?tpl=DESCRIPCION_QUIRURGICA"
+    },
+    {
+      "id": "ENTREGA_PACIENTE",
+      "title": "Entrega al Paciente (Prescripción y Recomendaciones)",
+      "category": "B",
+      "components": [
+        "datos_paciente_efimeros",
+        "control_postoperatorio"
+      ],
+      "variableCount": 6,
+      "dataUrl": "data/ENTREGA_PACIENTE.json",
+      "viewerUrl": "viewer.html?tpl=ENTREGA_PACIENTE"
     }
   ]
 }

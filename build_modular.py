@@ -197,6 +197,8 @@ def compile_page(page_path: Path, components: dict[str, dict[str, Any]]) -> dict
         "id": page_id,
         "title": title,
         "category": category,
+        "mode": str(meta.get("mode") or "ehr"),
+        "addons": meta.get("addons") or [],
         "components": components_used,
         "variables": assembled_vars,
         "templateText": template_text,
@@ -308,16 +310,183 @@ def build_universal_viewer() -> str:
     )
     html = html.replace("            <div>\n            </div>\n        </header>", f"            {switcher_html}\n        </header>", 1)
 
-    # 3. Convertir DOMContentLoaded a async e inyectar carga dinámica de web/data/<tpl>.json
+    # 2b. Inyectar contenedor de módulos componibles encima del formulario dinámico
+    addons_bar_html = (
+        '<div id="modular-addons-panel" style="display:none; margin-bottom:12px; padding:10px; '
+        'border:1px solid var(--border-color); border-radius:8px; background:rgba(79,70,229,0.04);">\n'
+        '                    <div style="font-size:0.8rem; font-weight:700; color:var(--primary-color); margin-bottom:8px;">'
+        '🧩 Módulos Inyectables (se concatenan al texto con variables sincronizadas)</div>\n'
+        '                    <div id="modular-addons-controls" style="display:flex; flex-direction:column; gap:8px;"></div>\n'
+        '                    <div id="modular-addons-active" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"></div>\n'
+        '                </div>\n'
+        '                <div class="dynamic-form-grid" id="dynamic-form">'
+    )
+    html = html.replace('<div class="dynamic-form-grid" id="dynamic-form">', addons_bar_html, 1)
+
+    # 3. Convertir DOMContentLoaded a async e inyectar carga dinámica de web/data/<tpl>.json + addons
     old_loader = """        // Inicialización
         document.addEventListener('DOMContentLoaded', () => {"""
-    new_loader = """        // Carga modular JSON (AutoText Universal v13)
+    new_loader = """        // Carga modular JSON + Compositor de Módulos Inyectables (AutoText Universal v13)
+        let modularBaseTemplateText = '';
+        let modularInjectedBlocks = [];
+
+        function rebuildModularTemplateText() {
+            const parts = [];
+            if (modularBaseTemplateText && modularBaseTemplateText.trim()) {
+                parts.push(modularBaseTemplateText.trim());
+            }
+            modularInjectedBlocks.forEach(b => {
+                if (b.text && b.text.trim()) parts.push(b.text.trim());
+            });
+            templateText = parts.join('\\n\\n');
+            if (elements.templateTextData) elements.templateTextData.textContent = templateText;
+            if (elements.templateText) elements.templateText.value = templateText;
+            renderModularActiveChips();
+            if (typeof generateResult === 'function') {
+                generateResult();
+            } else if (typeof renderForm === 'function') {
+                renderForm();
+            }
+        }
+
+        function renderModularActiveChips() {
+            const box = document.getElementById('modular-addons-active');
+            if (!box) return;
+            box.innerHTML = '';
+            modularInjectedBlocks.forEach((blk, idx) => {
+                const chip = document.createElement('span');
+                chip.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;font-size:0.74rem;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;';
+                const lbl = document.createElement('span');
+                lbl.textContent = blk.label;
+                const rm = document.createElement('button');
+                rm.type = 'button';
+                rm.textContent = '✕';
+                rm.title = 'Quitar módulo';
+                rm.style.cssText = 'border:none;background:transparent;color:#4338ca;cursor:pointer;font-weight:700;padding:0 2px;';
+                rm.addEventListener('click', () => {
+                    modularInjectedBlocks.splice(idx, 1);
+                    rebuildModularTemplateText();
+                });
+                chip.appendChild(lbl);
+                chip.appendChild(rm);
+                box.appendChild(chip);
+            });
+        }
+
+        function appendModularBlock(label, text) {
+            if (!text || !text.trim()) return;
+            modularInjectedBlocks.push({ label, text: text.trim() });
+            rebuildModularTemplateText();
+            if (typeof showToast === 'function') showToast(`➕ Módulo inyectado: ${label}`);
+        }
+
+        function populateGroupedSelect(sel, items, placeholder) {
+            sel.innerHTML = '';
+            const defOpt = document.createElement('option');
+            defOpt.value = '';
+            defOpt.textContent = placeholder;
+            sel.appendChild(defOpt);
+            const grouped = new Map();
+            items.forEach((it, idx) => {
+                const g = it.group || 'General';
+                if (!grouped.has(g)) grouped.set(g, []);
+                grouped.get(g).push({ it, idx });
+            });
+            grouped.forEach((arr, gName) => {
+                const parent = grouped.size > 1 ? document.createElement('optgroup') : sel;
+                if (grouped.size > 1) {
+                    parent.label = gName;
+                    sel.appendChild(parent);
+                }
+                arr.forEach(({ it, idx }) => {
+                    const opt = document.createElement('option');
+                    opt.value = String(idx);
+                    opt.textContent = it.label || it.id;
+                    parent.appendChild(opt);
+                });
+            });
+        }
+
+        async function setupModularAddons(addons) {
+            const panel = document.getElementById('modular-addons-panel');
+            const controls = document.getElementById('modular-addons-controls');
+            if (!panel || !controls || !Array.isArray(addons) || addons.length === 0) return;
+            panel.style.display = 'block';
+            controls.innerHTML = '';
+
+            const catalogMeta = {
+                patologias: { file: 'data/catalog_patologias.json', placeholder: '🩺 Seleccionar Patología (CIE-10)...', dual: true },
+                convenios: { file: 'data/catalog_convenios.json', placeholder: '🏥 Seleccionar Convenio / Referencia...', btn: '➕ Referencia' },
+                medicamentos: { file: 'data/catalog_medicamentos.json', placeholder: '💊 Seleccionar Medicamento / Esquema...', btn: '➕ Fórmula' },
+                recomendaciones: { file: 'data/catalog_recomendaciones.json', placeholder: '📋 Seleccionar Recomendaciones Pre/Post...', btn: '➕ Recomendación' },
+                procedimientos: { file: 'data/catalog_procedimientos.json', placeholder: '🔪 Seleccionar Descripción Quirúrgica / Láser...', btn: '➕ Cargar Descripción' }
+            };
+
+            for (const key of addons) {
+                const cfg = catalogMeta[key];
+                if (!cfg) continue;
+                try {
+                    const res = await fetch(cfg.file, { cache: 'no-store' });
+                    if (!res.ok) continue;
+                    const items = await res.json();
+                    const row = document.createElement('div');
+                    row.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;';
+                    const sel = document.createElement('select');
+                    sel.className = 'btn btn-sm';
+                    sel.style.cssText = 'flex:1;min-width:180px;text-align:left;';
+                    populateGroupedSelect(sel, items, cfg.placeholder);
+                    row.appendChild(sel);
+
+                    if (cfg.dual) {
+                        const btnAn = document.createElement('button');
+                        btnAn.type = 'button';
+                        btnAn.className = 'btn btn-sm';
+                        btnAn.textContent = '➕ Análisis / Rec.';
+                        btnAn.addEventListener('click', () => {
+                            if (sel.value === '') return;
+                            const it = items[Number(sel.value)];
+                            if (it && it.analisisText) appendModularBlock(it.id + ' Análisis', it.analisisText);
+                        });
+                        row.appendChild(btnAn);
+
+                        const btnPr = document.createElement('button');
+                        btnPr.type = 'button';
+                        btnPr.className = 'btn btn-sm';
+                        btnPr.textContent = '➕ Info Proc.';
+                        btnPr.addEventListener('click', () => {
+                            if (sel.value === '') return;
+                            const it = items[Number(sel.value)];
+                            if (it && it.procedimientoText) {
+                                appendModularBlock(it.id + ' Proc.', it.procedimientoText);
+                            } else if (typeof showToast === 'function') {
+                                showToast('ℹ️ Esta patología no tiene bloque quirúrgico adicional.');
+                            }
+                        });
+                        row.appendChild(btnPr);
+                    } else {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'btn btn-sm';
+                        btn.textContent = cfg.btn;
+                        btn.addEventListener('click', () => {
+                            if (sel.value === '') return;
+                            const it = items[Number(sel.value)];
+                            if (it && it.text) appendModularBlock(it.label, it.text);
+                        });
+                        row.appendChild(btn);
+                    }
+                    controls.appendChild(row);
+                } catch (e) {
+                    console.warn('No se pudo cargar catálogo:', key, e);
+                }
+            }
+        }
+
         async function loadModularTemplateJson() {
             const params = new URLSearchParams(window.location.search);
             const rawTpl = (params.get('tpl') || 'ADULTO_PLANTILLA').trim();
             const tplId = /^[A-Za-z0-9_-]+$/.test(rawTpl) ? rawTpl : 'ADULTO_PLANTILLA';
 
-            // Cargar selector del catálogo si está disponible
             const switcher = document.getElementById('modular-tpl-switcher');
             if (switcher) {
                 try {
@@ -348,17 +517,20 @@ def build_universal_viewer() -> str:
                 const res = await fetch(`data/${tplId}.json`, { cache: 'no-store' });
                 if (!res.ok) throw new Error(`HTTP ${res.status} al cargar data/${tplId}.json`);
                 const payload = await res.json();
+                modularBaseTemplateText = payload.templateText || '';
+                modularInjectedBlocks = [];
                 if (elements.variablesData) {
                     elements.variablesData.textContent = JSON.stringify(payload.variables || []);
                 }
                 if (elements.templateTextData) {
-                    elements.templateTextData.textContent = payload.templateText || '';
+                    elements.templateTextData.textContent = modularBaseTemplateText;
                 }
                 if (elements.templateTitle && payload.title) {
                     elements.templateTitle.value = payload.title;
                     elements.templateTitle.setAttribute('value', payload.title);
                     document.title = `Plantilla: ${payload.title}`;
                 }
+                await setupModularAddons(payload.addons || []);
                 return true;
             } catch (err) {
                 console.error('Error cargando JSON modular:', err);

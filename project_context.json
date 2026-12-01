@@ -42,8 +42,7 @@
     "STRAT-08: Offline Parity & GitHub Pages Dual Push"
   ],
   "next_steps": [
-    "Use md_convert to ingest Google Sites sources with low token cost: consulta/patologia (analysis, pathology recommendations & procedures), consulta/convenios (referrals/interconsultation), consulta/medicamentos (medical prescription), and recomendaciones (pre/post-procedure recommendations + surgical descriptions)",
-    "Upgrade build_modular.py + web/viewer.html with injectable live modules (unified output textarea + synchronized shared variables) supporting 3 clinical workflows: (1) EHR Category A (physical exam + pathology/procedure/consent/referral add-ons), (2) External Patient Delivery Category B+C (ephemeral patient data + prescription + procedure pre/post recommendations selector + pathology recommendations selector + postop control + 3cm print header), (3) Surgical Description Only (Category A)",
-    "Reorganize the 17 legacy HTML templates in index.html by clinical objective/category and later update OpenClaw TEMPLATE_AGENT.md to edit only .md/.txt/.json (<2 KB)"
+    "Update OpenClaw TEMPLATE_AGENT.md to edit only templates/components/*.md and templates/pages/*.md (<2 KB) and validate live edit via ollama/qwen2.5:14b",
+    "Migrate remaining legacy HTML templates (pediatrics, postop notes, consents) into live .md components under templates/ (keeping all editor text in sentence case; Alt+M for UPPERCASE copy)"
   ]
 }

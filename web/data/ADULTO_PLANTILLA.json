@@ -3,6 +3,11 @@
   "id": "ADULTO_PLANTILLA",
   "title": "Examen Oftalmológico Adulto",
   "category": "A",
+  "mode": "ehr",
+  "addons": [
+    "patologias",
+    "convenios"
+  ],
   "components": [
     "agudeza_visual",
     "autorrefraccion_queratometria",
