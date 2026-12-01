@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "13.0",
+  "templates": [
+    {
+      "id": "ADULTO_PLANTILLA",
+      "title": "Examen Oftalmológico Adulto",
+      "category": "A",
+      "components": [
+        "agudeza_visual",
+        "autorrefraccion_queratometria",
+        "movimientos_extraoculares",
+        "examen_externo",
+        "polo_anterior",
+        "gonioscopia",
+        "polo_posterior",
+        "pio"
+      ],
+      "variableCount": 53,
+      "dataUrl": "data/ADULTO_PLANTILLA.json",
+      "viewerUrl": "viewer.html?tpl=ADULTO_PLANTILLA"
+    }
+  ]
+}

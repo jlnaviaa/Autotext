@@ -1,0 +1,337 @@
+{
+  "schemaVersion": "13.0",
+  "id": "ADULTO_PLANTILLA",
+  "title": "Examen Oftalmológico Adulto",
+  "category": "A",
+  "components": [
+    "agudeza_visual",
+    "autorrefraccion_queratometria",
+    "movimientos_extraoculares",
+    "examen_externo",
+    "polo_anterior",
+    "gonioscopia",
+    "polo_posterior",
+    "pio"
+  ],
+  "variables": [
+    {
+      "id": "od_av_sc_lejos",
+      "label": "AV lejos SC OD",
+      "type": "text",
+      "defaultValue": "20/20"
+    },
+    {
+      "id": "oi_av_sc_lejos",
+      "label": "AV lejos SC OI",
+      "type": "text",
+      "defaultValue": "20/20"
+    },
+    {
+      "id": "od_av_cc_lejos",
+      "label": "AV lejos CC OD",
+      "type": "text",
+      "defaultValue": "20/20"
+    },
+    {
+      "id": "oi_av_cc_lejos",
+      "label": "AV lejos CC OI",
+      "type": "text",
+      "defaultValue": "20/20"
+    },
+    {
+      "id": "od_av_sc_cerca",
+      "label": "AV cerca SC OD",
+      "type": "text",
+      "defaultValue": "J1"
+    },
+    {
+      "id": "oi_av_sc_cerca",
+      "label": "AV cerca SC OI",
+      "type": "text",
+      "defaultValue": "J1"
+    },
+    {
+      "id": "od_av_cc_cerca",
+      "label": "AV cerca CC OD",
+      "type": "text",
+      "defaultValue": "J1"
+    },
+    {
+      "id": "oi_av_cc_cerca",
+      "label": "AV cerca CC OI",
+      "type": "text",
+      "defaultValue": "J1"
+    },
+    {
+      "id": "od_autorrefraccion_esfera",
+      "label": "Autorref esfera OD",
+      "type": "text",
+      "defaultValue": "0.00"
+    },
+    {
+      "id": "oi_autorrefraccion_esfera",
+      "label": "Autorref esfera OI",
+      "type": "text",
+      "defaultValue": "0.00"
+    },
+    {
+      "id": "od_autorrefraccion_cilindro",
+      "label": "Autorref cilindro OD",
+      "type": "text",
+      "defaultValue": "0.00"
+    },
+    {
+      "id": "oi_autorrefraccion_cilindro",
+      "label": "Autorref cilindro OI",
+      "type": "text",
+      "defaultValue": "0.00"
+    },
+    {
+      "id": "od_autorrefraccion_eje",
+      "label": "Autorref eje OD",
+      "type": "text",
+      "defaultValue": "0"
+    },
+    {
+      "id": "oi_autorrefraccion_eje",
+      "label": "Autorref eje OI",
+      "type": "text",
+      "defaultValue": "0"
+    },
+    {
+      "id": "od_queratometria_plano",
+      "label": "K plano OD",
+      "type": "text",
+      "defaultValue": "43.00"
+    },
+    {
+      "id": "oi_queratometria_plano",
+      "label": "K plano OI",
+      "type": "text",
+      "defaultValue": "43.00"
+    },
+    {
+      "id": "od_queratometria_curvo",
+      "label": "K curvo OD",
+      "type": "text",
+      "defaultValue": "43.50"
+    },
+    {
+      "id": "oi_queratometria_curvo",
+      "label": "K curvo OI",
+      "type": "text",
+      "defaultValue": "43.50"
+    },
+    {
+      "id": "od_queratometria_eje",
+      "label": "K eje OD",
+      "type": "text",
+      "defaultValue": "0"
+    },
+    {
+      "id": "oi_queratometria_eje",
+      "label": "K eje OI",
+      "type": "text",
+      "defaultValue": "0"
+    },
+    {
+      "id": "mov_ext",
+      "label": "Movimientos extraoculares",
+      "type": "text",
+      "defaultValue": "Hirschberg centrado. Ducciones normales. Cover test negativo."
+    },
+    {
+      "id": "meibomio_od",
+      "label": "Meibomio OD",
+      "type": "text",
+      "defaultValue": "Secreción y posición normal de las glándulas de Meibomio."
+    },
+    {
+      "id": "meibomio_oi",
+      "label": "Meibomio OI",
+      "type": "text",
+      "defaultValue": "Secreción y posición normal de las glándulas de Meibomio."
+    },
+    {
+      "id": "parpado_od",
+      "label": "Párpado OD",
+      "type": "text",
+      "defaultValue": "Bordes libres normales. Pestañas bien. Puntos lagrimales normales."
+    },
+    {
+      "id": "parpado_oi",
+      "label": "Párpado OI",
+      "type": "text",
+      "defaultValue": "Bordes libres normales. Pestañas bien. Puntos lagrimales normales."
+    },
+    {
+      "id": "but_od",
+      "label": "BUT OD (seg)",
+      "type": "text",
+      "defaultValue": "10"
+    },
+    {
+      "id": "but_oi",
+      "label": "BUT OI (seg)",
+      "type": "text",
+      "defaultValue": "10"
+    },
+    {
+      "id": "conjuntiva_od",
+      "label": "Conjuntiva OD",
+      "type": "text",
+      "defaultValue": "Conjuntiva sana."
+    },
+    {
+      "id": "conjuntiva_oi",
+      "label": "Conjuntiva OI",
+      "type": "text",
+      "defaultValue": "Conjuntiva sana."
+    },
+    {
+      "id": "epitelio_od",
+      "label": "Epitelio OD",
+      "type": "text",
+      "defaultValue": "Epitelio corneal intacto."
+    },
+    {
+      "id": "epitelio_oi",
+      "label": "Epitelio OI",
+      "type": "text",
+      "defaultValue": "Epitelio corneal intacto."
+    },
+    {
+      "id": "endotelio_od",
+      "label": "Endotelio OD",
+      "type": "text",
+      "defaultValue": "Endotelio con reflejo especular normal."
+    },
+    {
+      "id": "endotelio_oi",
+      "label": "Endotelio OI",
+      "type": "text",
+      "defaultValue": "Endotelio con reflejo especular normal."
+    },
+    {
+      "id": "cornea_od",
+      "label": "Córnea OD",
+      "type": "text",
+      "defaultValue": "Córnea transparente."
+    },
+    {
+      "id": "cornea_oi",
+      "label": "Córnea OI",
+      "type": "text",
+      "defaultValue": "Córnea transparente."
+    },
+    {
+      "id": "camara_od",
+      "label": "Cámara anterior OD",
+      "type": "text",
+      "defaultValue": "Cámara anterior amplia, limpia."
+    },
+    {
+      "id": "camara_oi",
+      "label": "Cámara anterior OI",
+      "type": "text",
+      "defaultValue": "Cámara anterior amplia, limpia."
+    },
+    {
+      "id": "iris_od",
+      "label": "Iris OD",
+      "type": "text",
+      "defaultValue": "Iris normal."
+    },
+    {
+      "id": "iris_oi",
+      "label": "Iris OI",
+      "type": "text",
+      "defaultValue": "Iris normal."
+    },
+    {
+      "id": "cristalino_od",
+      "label": "Cristalino OD",
+      "type": "text",
+      "defaultValue": "Cristalino N0C0P0 en posición anatómica."
+    },
+    {
+      "id": "cristalino_oi",
+      "label": "Cristalino OI",
+      "type": "text",
+      "defaultValue": "Cristalino N0C0P0 en posición anatómica."
+    },
+    {
+      "id": "vitreo_od",
+      "label": "Vítreo OD",
+      "type": "text",
+      "defaultValue": "Vítreo transparente."
+    },
+    {
+      "id": "vitreo_oi",
+      "label": "Vítreo OI",
+      "type": "text",
+      "defaultValue": "Vítreo transparente."
+    },
+    {
+      "id": "retina_od",
+      "label": "Retina OD",
+      "type": "text",
+      "defaultValue": "Retina adherida."
+    },
+    {
+      "id": "retina_oi",
+      "label": "Retina OI",
+      "type": "text",
+      "defaultValue": "Retina adherida."
+    },
+    {
+      "id": "vasculatura_od",
+      "label": "Vasculatura OD",
+      "type": "text",
+      "defaultValue": "Vasculatura de aspecto normal."
+    },
+    {
+      "id": "vasculatura_oi",
+      "label": "Vasculatura OI",
+      "type": "text",
+      "defaultValue": "Vasculatura de aspecto normal."
+    },
+    {
+      "id": "macula_od",
+      "label": "Mácula OD",
+      "type": "text",
+      "defaultValue": "Brillo foveal conservado."
+    },
+    {
+      "id": "macula_oi",
+      "label": "Mácula OI",
+      "type": "text",
+      "defaultValue": "Brillo foveal conservado."
+    },
+    {
+      "id": "excavacion_od",
+      "label": "Excavación OD",
+      "type": "text",
+      "defaultValue": "0.3"
+    },
+    {
+      "id": "excavacion_oi",
+      "label": "Excavación OI",
+      "type": "text",
+      "defaultValue": "0.3"
+    },
+    {
+      "id": "pio_od",
+      "label": "PIO OD (mmHg)",
+      "type": "text",
+      "defaultValue": "14"
+    },
+    {
+      "id": "pio_oi",
+      "label": "PIO OI (mmHg)",
+      "type": "text",
+      "defaultValue": "14"
+    }
+  ],
+  "templateText": "Agudeza visual lejos\nSin corrección   Ojo derecho {{od_av_sc_lejos}} Ojo izquierdo {{oi_av_sc_lejos}}\nCon corrección   Ojo derecho {{od_av_cc_lejos}} Ojo izquierdo {{oi_av_cc_lejos}}\n\nAgudeza visual cerca\nSin corrección   Ojo derecho {{od_av_sc_cerca}} Ojo izquierdo {{oi_av_sc_cerca}}\nCon corrección   Ojo derecho {{od_av_cc_cerca}} Ojo izquierdo {{oi_av_cc_cerca}}\n\nAutorrefracción  Ojo derecho {{od_autorrefraccion_esfera}} {{od_autorrefraccion_cilindro}} {{od_autorrefraccion_eje}}  Ojo izquierdo {{oi_autorrefraccion_esfera}} {{oi_autorrefraccion_cilindro}} {{oi_autorrefraccion_eje}}\n\nQueratometría  Ojo derecho {{od_queratometria_plano}}/{{od_queratometria_curvo}} @ {{od_queratometria_eje}}  Ojo izquierdo {{oi_queratometria_plano}}/{{oi_queratometria_curvo}} @ {{oi_queratometria_eje}}\n\nRefracción en uso  Ojo derecho  Ojo izquierdo\n\nMovimientos extraoculares\n{{mov_ext}}\n\nExamen externo\nOjo derecho. {{meibomio_od}} {{parpado_od}}\nOjo izquierdo. {{meibomio_oi}} {{parpado_oi}}\n\nPolo anterior\nOjo derecho. Tiempo de ruptura de la película lagrimal {{but_od}} segundos. {{conjuntiva_od}} {{epitelio_od}} {{endotelio_od}} {{cornea_od}} {{camara_od}} {{iris_od}} {{cristalino_od}}\nOjo izquierdo. Tiempo de ruptura de la película lagrimal {{but_oi}} segundos. {{conjuntiva_oi}} {{epitelio_oi}} {{endotelio_oi}} {{cornea_oi}} {{camara_oi}} {{iris_oi}} {{cristalino_oi}}\n\nGonioscopia\nOjo derecho. Sin hallazgos relevantes.\nOjo izquierdo. Sin hallazgos relevantes.\n\nPolo posterior\nOjo derecho. {{vitreo_od}} {{retina_od}} {{vasculatura_od}} {{macula_od}} Excavación {{excavacion_od}}\nOjo izquierdo. {{vitreo_oi}} {{retina_oi}} {{vasculatura_oi}} {{macula_oi}} Excavación {{excavacion_oi}}\n\nPresión intraocular\nOjo derecho {{pio_od}} mmHg       Ojo izquierdo {{pio_oi}} mmHg"
+}

@@ -1,0 +1,458 @@
+#!/usr/bin/env python3
+"""
+build_modular.py — Compilador Modular Tier 0 (0 tokens, 100% stdlib) para AutoText v13.
+
+Lee componentes vivos (`templates/components/*.md`) y recetas de plantillas
+(`templates/pages/*.md`), resuelve `use` + `overrides`, valida reglas clínicas A/B/C
+y genera:
+  - web/data/<ID>.json        (consumido por la plantilla universal web/viewer.html)
+  - web/data/catalog.json     (índice de plantillas modulares)
+  - Opcional (--sync-legacy): inyecta variables y texto en <ID>.html y web/<ID>.html
+    para mantener compatibilidad offline (file://) con el motor v12.
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT_DIR = Path(__file__).resolve().parent
+COMPONENTS_DIR = ROOT_DIR / "templates" / "components"
+PAGES_DIR = ROOT_DIR / "templates" / "pages"
+WEB_DATA_DIR = ROOT_DIR / "web" / "data"
+
+PERSONAL_DATA_RE = re.compile(
+    r"(^|[\s_\-])(nombres?|apellidos?|paciente|documento|c[eé]dula|identificaci[oó]n|"
+    r"fecha_actual|fecha_consulta|tel[eé]fono|celular|correo|direcci[oó]n|historia|\bhc\b)($|[\s_\-])",
+    re.IGNORECASE,
+)
+VAR_TOKEN_RE = re.compile(r"\{\{\s*([a-zA-Z0-9_]+)\s*\}\}")
+
+
+def parse_md_document(path: Path) -> tuple[dict[str, Any], str]:
+    """Parsea un archivo .md con frontmatter YAML compacto (sin dependencias externas)."""
+    raw = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    if not raw.startswith("---\n"):
+        raise ValueError(f"{path.name}: falta bloque frontmatter '---' al inicio.")
+
+    parts = raw.split("\n---\n", 1)
+    if len(parts) != 2:
+        if raw.endswith("\n---"):
+            fm_text = raw[4:-4]
+            body = ""
+        else:
+            raise ValueError(f"{path.name}: bloque frontmatter sin cierre '---'.")
+    else:
+        fm_text = parts[0][4:]
+        body = parts[1].strip()
+
+    meta: dict[str, Any] = {}
+    current_list_key: str | None = None
+
+    for lineno, line in enumerate(fm_text.splitlines(), start=2):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+
+        if stripped.startswith("- "):
+            if current_list_key is None:
+                raise ValueError(f"{path.name}:{lineno}: elemento de lista sin clave padre.")
+            item_raw = stripped[2:].strip()
+            if item_raw.startswith("{") or item_raw.startswith("[") or item_raw.startswith('"'):
+                try:
+                    item = json.loads(item_raw)
+                except json.JSONDecodeError as exc:
+                    raise ValueError(f"{path.name}:{lineno}: JSON inválido en lista: {exc}") from exc
+            else:
+                item = item_raw
+            meta[current_list_key].append(item)
+            continue
+
+        if ":" in stripped:
+            key, val = stripped.split(":", 1)
+            key = key.strip()
+            val = val.strip()
+            if val == "":
+                meta[key] = []
+                current_list_key = key
+            elif val == "[]":
+                meta[key] = []
+                current_list_key = None
+            elif val.startswith("{") or val.startswith("[") or val.startswith('"'):
+                meta[key] = json.loads(val)
+                current_list_key = None
+            else:
+                meta[key] = val
+                current_list_key = None
+        else:
+            raise ValueError(f"{path.name}:{lineno}: línea no reconocida en frontmatter: {line}")
+
+    return meta, body
+
+
+def load_components() -> dict[str, dict[str, Any]]:
+    """Carga todos los componentes vivos desde templates/components/*.md."""
+    components: dict[str, dict[str, Any]] = {}
+    if not COMPONENTS_DIR.exists():
+        return components
+
+    for md_file in sorted(COMPONENTS_DIR.glob("*.md")):
+        meta, body = parse_md_document(md_file)
+        comp_id = str(meta.get("id") or md_file.stem).strip()
+        components[comp_id] = {
+            "id": comp_id,
+            "title": str(meta.get("title") or comp_id),
+            "vars": meta.get("vars") or [],
+            "body": body,
+            "source": str(md_file.relative_to(ROOT_DIR)).replace("\\", "/"),
+        }
+    return components
+
+
+def compile_page(page_path: Path, components: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Ensambla una plantilla resolviendo componentes vivos + overrides."""
+    meta, extra_body = parse_md_document(page_path)
+    page_id = str(meta.get("id") or page_path.stem).strip()
+    title = str(meta.get("title") or page_id)
+    category = str(meta.get("category") or "A").upper()
+    sections = meta.get("sections") or []
+
+    assembled_vars: list[dict[str, Any]] = []
+    seen_var_ids: set[str] = set()
+    assembled_blocks: list[str] = []
+    components_used: list[str] = []
+
+    for sec in sections:
+        if isinstance(sec, str):
+            sec = {"use": sec}
+        comp_id = sec.get("use")
+        if not comp_id:
+            if "text" in sec:
+                assembled_blocks.append(str(sec["text"]).strip())
+            continue
+        if comp_id not in components:
+            raise KeyError(f"{page_path.name}: componente desconocido '{comp_id}'.")
+
+        comp = components[comp_id]
+        components_used.append(comp_id)
+        overrides: dict[str, dict[str, Any]] = sec.get("overrides") or {}
+        exclude_vars: set[str] = set(sec.get("exclude") or [])
+
+        for raw_var in comp["vars"]:
+            var_obj = copy.deepcopy(raw_var)
+            vid = var_obj["id"]
+            if vid in exclude_vars:
+                continue
+            if vid in overrides:
+                var_obj.update(overrides[vid])
+            if vid not in seen_var_ids:
+                seen_var_ids.add(vid)
+                assembled_vars.append(var_obj)
+            else:
+                # Si ya existía pero hay override puntual, actualizarla
+                if vid in overrides:
+                    for existing in assembled_vars:
+                        if existing["id"] == vid:
+                            existing.update(overrides[vid])
+                            break
+
+        block_text = str(sec.get("bodyOverride") or comp["body"]).strip()
+        if block_text:
+            assembled_blocks.append(block_text)
+
+    # Variables propias de la página (si se declararon en frontmatter)
+    for page_var in meta.get("vars") or []:
+        vid = page_var["id"]
+        if vid not in seen_var_ids:
+            seen_var_ids.add(vid)
+            assembled_vars.append(copy.deepcopy(page_var))
+
+    if extra_body:
+        assembled_blocks.append(extra_body)
+
+    template_text = "\n\n".join(assembled_blocks).strip()
+
+    # Validación determinista (0 tokens): Regla Categoría A sin datos personales
+    if category == "A":
+        for v in assembled_vars:
+            hay = f"{v.get('id', '')} {v.get('label', '')}"
+            if PERSONAL_DATA_RE.search(hay):
+                raise ValueError(
+                    f"{page_id} (Categoría A): variable prohibida de dato personal detectada -> {v.get('id')}"
+                )
+
+    # Validación determinista: todas las {{vars}} del texto deben existir en variables
+    referenced = set(VAR_TOKEN_RE.findall(template_text))
+    missing = sorted(referenced - seen_var_ids)
+    if missing:
+        raise ValueError(f"{page_id}: variables referenciadas sin definición -> {missing}")
+
+    return {
+        "schemaVersion": "13.0",
+        "id": page_id,
+        "title": title,
+        "category": category,
+        "components": components_used,
+        "variables": assembled_vars,
+        "templateText": template_text,
+    }
+
+
+def enforce_print_header_margin(html: str) -> str:
+    """Garantiza un encabezado libre real de 3 cm al imprimir (sin colapso de thead en Chromium)."""
+    html = re.sub(
+        r'\.print-header-space\s*\{[^}]*\}',
+        (
+            '.print-table thead { display: table-header-group !important; }\n'
+            '            .print-table tfoot { display: table-footer-group !important; }\n'
+            '            .print-header-space {\n'
+            '                display: block !important;\n'
+            '                height: 3cm !important;\n'
+            '                min-height: 3cm !important;\n'
+            '                line-height: 3cm !important;\n'
+            '                visibility: hidden;\n'
+            '            }'
+        ),
+        html,
+        count=1,
+        flags=re.DOTALL,
+    )
+    html = html.replace(
+        '<div class="print-header-space"></div>',
+        '<div class="print-header-space">&nbsp;</div>',
+    )
+    html = html.replace(
+        '<div class="print-footer-space"></div>',
+        '<div class="print-footer-space">&nbsp;</div>',
+    )
+    return html
+
+
+def sync_legacy_html(compiled: dict[str, Any]) -> list[str]:
+    """Inyecta variables y texto compilado en <ID>.html y web/<ID>.html si existen."""
+    updated: list[str] = []
+    vars_json = json.dumps(compiled["variables"], indent=2, ensure_ascii=False)
+    tpl_text = compiled["templateText"]
+
+    var_pattern = re.compile(
+        r'(<script id="variables-data" type="application/json">\s*)(.*?)(\s*</script>)',
+        re.DOTALL,
+    )
+    txt_pattern = re.compile(
+        r'(<script id="template-text-data" type="text/plain">\s*)(.*?)(\s*</script>)',
+        re.DOTALL,
+    )
+
+    for target in (ROOT_DIR / f"{compiled['id']}.html", ROOT_DIR / "web" / f"{compiled['id']}.html"):
+        if not target.exists():
+            continue
+        html = target.read_text(encoding="utf-8")
+        new_html, n1 = var_pattern.subn(lambda m: f"{m.group(1)}{vars_json}{m.group(3)}", html, count=1)
+        new_html, n2 = txt_pattern.subn(lambda m: f"{m.group(1)}{tpl_text}{m.group(3)}", new_html, count=1)
+        new_html = enforce_print_header_margin(new_html)
+        if n1 == 1 and n2 == 1:
+            target.write_text(new_html, encoding="utf-8")
+            updated.append(str(target.relative_to(ROOT_DIR)).replace("\\", "/"))
+    return updated
+
+
+def build_universal_viewer() -> str:
+    """Genera web/viewer.html (motor universal v13) que carga cualquier web/data/<ID>.json."""
+    shell_source = ROOT_DIR / "web" / "ADULTO_PLANTILLA.html"
+    if not shell_source.exists():
+        raise FileNotFoundError(f"No se encontró la plantilla base del motor v12: {shell_source}")
+
+    html = shell_source.read_text(encoding="utf-8")
+
+    # 1. Vaciar datos inyectados (el viewer universal carga JSON dinámicamente)
+    html = re.sub(
+        r'(<script id="variables-data" type="application/json">\s*)(.*?)(\s*</script>)',
+        r'\1[]\3',
+        html,
+        count=1,
+        flags=re.DOTALL,
+    )
+    html = re.sub(
+        r'(<script id="template-text-data" type="text/plain">\s*)(.*?)(\s*</script>)',
+        r'\1\3',
+        html,
+        count=1,
+        flags=re.DOTALL,
+    )
+
+    # 2. Título genérico inicial + selector modular en el header
+    html = re.sub(
+        r'<title>.*?</title>',
+        '<title>AutoText Universal v13</title>',
+        html,
+        count=1,
+        flags=re.DOTALL,
+    )
+    html = re.sub(
+        r'(<input type="text" id="template-title"[^>]*value=")[^"]*(")',
+        r'\1Cargando plantilla...\2',
+        html,
+        count=1,
+    )
+    switcher_html = (
+        '<div style="display: flex; align-items: center; gap: 6px;">\n'
+        '                <span style="font-size: 0.78rem; color: var(--text-muted);">🧩 Plantilla:</span>\n'
+        '                <select id="modular-tpl-switcher" class="btn btn-sm" style="max-width: 240px;" '
+        'title="Cambiar entre plantillas modulares JSON"></select>\n'
+        '            </div>'
+    )
+    html = html.replace("            <div>\n            </div>\n        </header>", f"            {switcher_html}\n        </header>", 1)
+
+    # 3. Convertir DOMContentLoaded a async e inyectar carga dinámica de web/data/<tpl>.json
+    old_loader = """        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {"""
+    new_loader = """        // Carga modular JSON (AutoText Universal v13)
+        async function loadModularTemplateJson() {
+            const params = new URLSearchParams(window.location.search);
+            const rawTpl = (params.get('tpl') || 'ADULTO_PLANTILLA').trim();
+            const tplId = /^[A-Za-z0-9_-]+$/.test(rawTpl) ? rawTpl : 'ADULTO_PLANTILLA';
+
+            // Cargar selector del catálogo si está disponible
+            const switcher = document.getElementById('modular-tpl-switcher');
+            if (switcher) {
+                try {
+                    const catRes = await fetch('data/catalog.json', { cache: 'no-store' });
+                    if (catRes.ok) {
+                        const cat = await catRes.json();
+                        switcher.innerHTML = '';
+                        (cat.templates || []).forEach(item => {
+                            const opt = document.createElement('option');
+                            opt.value = item.id;
+                            opt.textContent = item.title || item.id;
+                            if (item.id === tplId) opt.selected = true;
+                            switcher.appendChild(opt);
+                        });
+                        switcher.addEventListener('change', () => {
+                            const nextUrl = new URL(window.location.href);
+                            nextUrl.searchParams.set('tpl', switcher.value);
+                            nextUrl.hash = '';
+                            window.location.href = nextUrl.toString();
+                        });
+                    }
+                } catch (e) {
+                    console.warn('Catálogo modular no disponible:', e);
+                }
+            }
+
+            try {
+                const res = await fetch(`data/${tplId}.json`, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status} al cargar data/${tplId}.json`);
+                const payload = await res.json();
+                if (elements.variablesData) {
+                    elements.variablesData.textContent = JSON.stringify(payload.variables || []);
+                }
+                if (elements.templateTextData) {
+                    elements.templateTextData.textContent = payload.templateText || '';
+                }
+                if (elements.templateTitle && payload.title) {
+                    elements.templateTitle.value = payload.title;
+                    elements.templateTitle.setAttribute('value', payload.title);
+                    document.title = `Plantilla: ${payload.title}`;
+                }
+                return true;
+            } catch (err) {
+                console.error('Error cargando JSON modular:', err);
+                if (elements.templateTitle) {
+                    elements.templateTitle.value = `Error cargando ${tplId}`;
+                }
+                if (elements.resultText) {
+                    elements.resultText.textContent =
+                        `No se pudo cargar data/${tplId}.json.\\n` +
+                        `Si abriste viewer.html con doble clic (file://), el navegador bloquea fetch() por CORS.\\n` +
+                        `Ábrelo desde GitHub Pages o un servidor HTTP local (ej. python -m http.server), ` +
+                        `o usa la versión autocontenida web/${tplId}.html.`;
+                }
+                return false;
+            }
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadModularTemplateJson();"""
+
+    if old_loader not in html:
+        raise RuntimeError("No se encontró el marcador de inicialización DOMContentLoaded en la plantilla base.")
+    html = html.replace(old_loader, new_loader, 1)
+
+    html = enforce_print_header_margin(html)
+
+    viewer_path = ROOT_DIR / "web" / "viewer.html"
+    viewer_path.write_text(html, encoding="utf-8")
+    return str(viewer_path.relative_to(ROOT_DIR)).replace("\\", "/")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Compilador modular JSON para AutoText v13 (0 tokens).")
+    parser.add_argument("--page", help="Compilar solo una página específica (ej. ADULTO_PLANTILLA).")
+    parser.add_argument(
+        "--sync-legacy",
+        action="store_true",
+        help="Sincronizar también <ID>.html y web/<ID>.html para uso offline file://.",
+    )
+    parser.add_argument(
+        "--build-viewer",
+        action="store_true",
+        help="Generar/actualizar la plantilla universal web/viewer.html.",
+    )
+    args = parser.parse_args()
+
+    components = load_components()
+    if not components:
+        print("[ERROR] No se encontraron componentes en templates/components/", file=sys.stderr)
+        return 1
+
+    WEB_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    page_files = sorted(PAGES_DIR.glob("*.md"))
+    if args.page:
+        page_files = [p for p in page_files if p.stem == args.page]
+        if not page_files:
+            print(f"[ERROR] No se encontró la página: {args.page}", file=sys.stderr)
+            return 1
+
+    catalog_entries: list[dict[str, Any]] = []
+    for pf in page_files:
+        compiled = compile_page(pf, components)
+        out_path = WEB_DATA_DIR / f"{compiled['id']}.json"
+        out_path.write_text(json.dumps(compiled, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        catalog_entries.append(
+            {
+                "id": compiled["id"],
+                "title": compiled["title"],
+                "category": compiled["category"],
+                "components": compiled["components"],
+                "variableCount": len(compiled["variables"]),
+                "dataUrl": f"data/{compiled['id']}.json",
+                "viewerUrl": f"viewer.html?tpl={compiled['id']}",
+            }
+        )
+        msg = f"[OK] {compiled['id']} -> web/data/{compiled['id']}.json ({len(compiled['variables'])} vars, {len(compiled['components'])} componentes)"
+        if args.sync_legacy:
+            synced = sync_legacy_html(compiled)
+            if synced:
+                msg += f" | legacy synced: {', '.join(synced)}"
+        print(msg)
+
+    catalog_path = WEB_DATA_DIR / "catalog.json"
+    catalog_path.write_text(
+        json.dumps({"schemaVersion": "13.0", "templates": catalog_entries}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    print(f"[OK] Catálogo modular actualizado -> web/data/catalog.json ({len(catalog_entries)} plantilla(s))")
+    if args.build_viewer:
+        viewer_rel = build_universal_viewer()
+        print(f"[OK] Plantilla universal generada -> {viewer_rel}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

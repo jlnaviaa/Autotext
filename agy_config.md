@@ -4,11 +4,11 @@ description: Generador de Plantillas de Texto HTML Autocontenidas para documenta
 ---
 
 ## Estado Actual (snapshot)
-- **Fase**: produccion
-- **Ultimo cambio**: 2026-11-29
-- **Proximo paso**: Ejecutar construccion real con template_agent.py --select (CLI o OpenClaw WebUI) usando TUTORIAL_TEMPLATE_AGENT.md y publicar con checkpoint
+- **Fase**: produccion (piloto modular v13 activo)
+- **Ultimo cambio**: 2026-11-30
+- **Proximo paso**: Usar md_convert sobre Google Sites (patologia, convenios, medicamentos, recomendaciones) y construir Compositor Modular v13 con 3 flujos (EHR, Entrega Externa con selectores de procedimiento y patología, y Descripción Quirúrgica)
 - **Bloqueadores**: ninguno
-- **Conversacion activa**: [4311d118](conversation://4311d118-f4f5-47d4-bf36-0fcafccb5e00)
+- **Conversacion activa**: [bb9af906](conversation://bb9af906-393d-4dad-b815-43d0038a35e0)
 
 ## Flujo de Trabajo
 1. Usuario aporta borrador en `.txt` o edita en `Autotext_Final.html`.

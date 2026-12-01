@@ -3,8 +3,8 @@
   "context_language": "en",
   "project_name": "Autotext",
   "phase": "production",
-  "updated_at": "2026-11-29",
-  "active_conversation_id": "c32d08b5-232e-4e77-8e95-0533cbadfe93",
+  "updated_at": "2026-11-30",
+  "active_conversation_id": "bb9af906-393d-4dad-b815-43d0038a35e0",
   "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
   "purpose": "Self-contained HTML clinical template generator for ophthalmology (v12 engine, 17 active templates) with automated CLI compiler (build_autotext.py), self-learning local agent (template_assistant.py -> LEGION Ollama + OpenClaw), interactive template-agent (CLI + OpenClaw WebUI, personal-data policy), rich print formatting toolbar preserving 100% plain text on EHR copy, and index.html catalog for GitHub Pages.",
   "key_files": {
@@ -15,7 +15,18 @@
     "personal_data_policy": "web/politica_datos_personales.json",
     "portal_index": "index.html",
     "technical_context": "CONTEXT.md",
-    "validator_zero_token": "test-quality.ps1"
+    "validator_zero_token": "test-quality.ps1",
+    "modular_compiler": "build_modular.py",
+    "universal_viewer": "web/viewer.html",
+    "modular_components_dir": "templates/components",
+    "modular_pages_dir": "templates/pages"
+  },
+  "modular_v13_sources": {
+    "ingestion_tool": "md_convert (token-saving)",
+    "pathology_analysis_and_procedures": "https://sites.google.com/view/jlnaviaa-md/consulta/patologia",
+    "referrals_and_agreements": "https://sites.google.com/view/jlnaviaa-md/consulta/convenios",
+    "medical_prescription": "https://sites.google.com/view/jlnaviaa-md/consulta/medicamentos",
+    "pre_post_recommendations_and_surgical_desc": "https://sites.google.com/view/jlnaviaa-md/recomendaciones"
   },
   "canonical_commands": {
     "build_portal": "python .\\build_autotext.py",
@@ -31,6 +42,8 @@
     "STRAT-08: Offline Parity & GitHub Pages Dual Push"
   ],
   "next_steps": [
-    "Complete a real template build using template_agent.py --select (CLI or OpenClaw WebUI) following TUTORIAL_TEMPLATE_AGENT.md and publish via checkpoint skill"
+    "Use md_convert to ingest Google Sites sources with low token cost: consulta/patologia (analysis, pathology recommendations & procedures), consulta/convenios (referrals/interconsultation), consulta/medicamentos (medical prescription), and recomendaciones (pre/post-procedure recommendations + surgical descriptions)",
+    "Upgrade build_modular.py + web/viewer.html with injectable live modules (unified output textarea + synchronized shared variables) supporting 3 clinical workflows: (1) EHR Category A (physical exam + pathology/procedure/consent/referral add-ons), (2) External Patient Delivery Category B+C (ephemeral patient data + prescription + procedure pre/post recommendations selector + pathology recommendations selector + postop control + 3cm print header), (3) Surgical Description Only (Category A)",
+    "Reorganize the 17 legacy HTML templates in index.html by clinical objective/category and later update OpenClaw TEMPLATE_AGENT.md to edit only .md/.txt/.json (<2 KB)"
   ]
 }
