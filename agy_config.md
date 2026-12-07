@@ -4,11 +4,11 @@ description: Generador de Plantillas de Texto HTML Autocontenidas para documenta
 ---
 
 ## Estado Actual (snapshot)
-- **Fase**: produccion (AutoText v13 Compositor Modular publicado)
-- **Ultimo cambio**: 2026-11-30
-- **Proximo paso**: Actualizar TEMPLATE_AGENT.md para que OpenClaw (qwen2.5:14b) edite solo .md/.json (<2 KB) y migrar plantillas clásicas restantes a componentes vivos
+- **Fase**: produccion (v13 activo en main; plan v14 React+PWA aprobado para rama feature/react-v14)
+- **Ultimo cambio**: 2026-12-06
+- **Proximo paso**: Crear tag v13-stable, rama feature/react-v14 en C:\Desarrollo\Autotext-v14 y construir MVP React + CSS Modules + PWA Offline (GitHub Pages + S3)
 - **Bloqueadores**: ninguno
-- **Conversacion activa**: [bb9af906](conversation://bb9af906-393d-4dad-b815-43d0038a35e0)
+- **Conversacion activa**: [795daf54](conversation://795daf54-acbc-456c-9fdf-e979879e82fd)
 
 ## Flujo de Trabajo
 1. Usuario aporta borrador en `.txt` o edita en `Autotext_Final.html`.
