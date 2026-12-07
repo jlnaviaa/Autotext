@@ -42,8 +42,8 @@
     "STRAT-08: Offline Parity & GitHub Pages Dual Push"
   ],
   "next_steps": [
-    "AutoText v14 (approved plan): tag v13-stable on main (preserve live GitHub Pages), create branch feature/react-v14 on Gitea, and clone locally to C:\\Desarrollo\\Autotext-v14 (no node_modules on SMB)",
-    "AutoText v14: add --out-dir to build_modular.py and scaffold React + TypeScript + Vite + CSS Modules + PWA Offline (vite-plugin-pwa) with localStorage self-editing (excluding personal data), .md/.json export (local-only Git), and dual GitHub Pages + Amazon S3 deploy",
+    "AutoText v14 (branch feature/react-v14 in C:\\Desarrollo\\Autotext-v14): 2-column blank-canvas clinical composer driven by catalogs (ID, Age-stratified Physical Exam, Analysis/Procedures/IOL, Plan/Agreements, Parameterized Prescription), rich text canvas with font size, and Plantilla_Verum.svg print watermark",
+    "Validate AutoText v14 in clinical workflow (PWA offline + Amazon S3 / GitHub Pages staging) before merging feature/react-v14 into main (v13-stable preserved)",
     "Update OpenClaw TEMPLATE_AGENT.md to edit only templates/components/*.md and templates/pages/*.md (<2 KB) and validate live edit via ollama/qwen2.5:14b",
     "Migrate remaining legacy HTML templates (pediatrics, postop notes, consents) into live .md components under templates/ (keeping all editor text in sentence case; Alt+M for UPPERCASE copy)"
   ]

@@ -6,7 +6,7 @@ description: Generador de Plantillas de Texto HTML Autocontenidas para documenta
 ## Estado Actual (snapshot)
 - **Fase**: produccion (v13 activo en main; plan v14 React+PWA aprobado para rama feature/react-v14)
 - **Ultimo cambio**: 2026-12-06
-- **Proximo paso**: Crear tag v13-stable, rama feature/react-v14 en C:\Desarrollo\Autotext-v14 y construir MVP React + CSS Modules + PWA Offline (GitHub Pages + S3)
+- **Proximo paso**: Validar AutoText v14 (feature/react-v14, 2 columnas, lienzo en blanco + catálogos clínicos + Plantilla_Verum.svg) antes de merge a main
 - **Bloqueadores**: ninguno
 - **Conversacion activa**: [795daf54](conversation://795daf54-acbc-456c-9fdf-e979879e82fd)
 
