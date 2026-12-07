@@ -29,3 +29,11 @@
   - Se implementó `web/politica_datos_personales.json`: excluye nombre/ID/fecha de plantillas genéricas (`ADULTO`, `CONSENTIMIENTO`, `LACTANTE`, `NEONATO`, `PEDIATRICO`) y los restringe a plantillas con receta o recomendaciones.
   - Se eliminaron `nombre_paciente` y `documento_paciente` de `CONSENTIMIENTO_CATARATA`, `CONSENTIMIENTO_CHALAZION` y `CONSENTIMIENTO_PTERIGION` (raíz y `web/`).
   - Se añadió el paso `[6/6]` a `test-quality.ps1` para validar consistencia de `{{variables}}` y cumplimiento de la política de datos personales en `web/*.html`, y se verificó `python3` (`3.11.2`) en el NAS.
+
+
+### [2026-12-07] - Arquitectura AutoText v14 (React + Vite + CSS Modules + PWA Offline) en rama aislada `feature/react-v14`
+- **Conversación**: [795daf54](conversation://795daf54-acbc-456c-9fdf-e979879e82fd)
+- **Decisiones**:
+  - Se congeló `main` (GitHub Pages v13 en producción intacto) con tag `v13-stable` y se creó la rama aislada `feature/react-v14` clonada en SSD local (`C:\Desarrollo\Autotext-v14`) cumpliendo `STRAT-01` (cero `node_modules` sobre SMB).
+  - Se construyó el compositor de **2 columnas** (`50%/50%`) sobre lienzo en blanco + catálogos clínicos (`ID`, `Examen Físico` con 4 rangos de edad, `Análisis`, `Plan/Convenios`, `Prescripción parametrizada` y `Procedimientos/LIO`), sin autoedición ni exportación `.md`/`.json`, con Git estrictamente local-only, PWA Offline (`vite-plugin-pwa`) y despliegue dual GitHub Pages (`deploy-pages-v14.yml`) + Amazon S3 (`scripts/deploy-s3.ps1`).
+  - Se aprobó el plan de la próxima sesión para `feature/react-v14`: (1) corregir marca de agua `Plantilla_Verum.svg` al imprimir (`@page margin:0` + `background: transparent !important` + precarga SVG) y (2) separar el selector en **11 catálogos clínicos independientes** (incluyendo `lente_intraocular` combobox editable en cirugía de catarata, signos de alarma y catálogo `Paraclínicos` por construir).

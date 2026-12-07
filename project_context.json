@@ -3,7 +3,7 @@
   "context_language": "en",
   "project_name": "Autotext",
   "phase": "production",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "active_conversation_id": "795daf54-acbc-456c-9fdf-e979879e82fd",
   "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
   "purpose": "Self-contained HTML clinical template generator for ophthalmology (v12 engine, 17 active templates) with automated CLI compiler (build_autotext.py), self-learning local agent (template_assistant.py -> LEGION Ollama + OpenClaw), interactive template-agent (CLI + OpenClaw WebUI, personal-data policy), rich print formatting toolbar preserving 100% plain text on EHR copy, and index.html catalog for GitHub Pages.",
@@ -42,7 +42,8 @@
     "STRAT-08: Offline Parity & GitHub Pages Dual Push"
   ],
   "next_steps": [
-    "AutoText v14 (branch feature/react-v14 in C:\\Desarrollo\\Autotext-v14): 2-column blank-canvas clinical composer driven by catalogs (ID, Age-stratified Physical Exam, Analysis/Procedures/IOL, Plan/Agreements, Parameterized Prescription), rich text canvas with font size, and Plantilla_Verum.svg print watermark",
+    "AutoText v14 (feature/react-v14 in C:\\Desarrollo\\Autotext-v14): fix Plantilla_Verum.svg print watermark (print.css @page margin:0, background:transparent!important, z-index 0/1, SVG preload)",
+    "AutoText v14 (feature/react-v14): split catalog picker into 11 clinical catalogs (ID, Physical Exam, Analysis [consult/laser/cataract surgery with editable IOL combobox + alarm signs], Pathology Recommendations, Pre-procedure Recommendations, Procedure Description, Interconsult Agreements, Paraclinicals placeholder, Medical Prescription, Post-procedure Recommendations, Interconsult Referral/Follow-up)",
     "Validate AutoText v14 in clinical workflow (PWA offline + Amazon S3 / GitHub Pages staging) before merging feature/react-v14 into main (v13-stable preserved)",
     "Update OpenClaw TEMPLATE_AGENT.md to edit only templates/components/*.md and templates/pages/*.md (<2 KB) and validate live edit via ollama/qwen2.5:14b",
     "Migrate remaining legacy HTML templates (pediatrics, postop notes, consents) into live .md components under templates/ (keeping all editor text in sentence case; Alt+M for UPPERCASE copy)"
