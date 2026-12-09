@@ -50,10 +50,12 @@ def check_ollama_and_openclaw_activity(nas_ip: str = "192.168.0.21", port: int =
             ["netstat", "-an"],
             capture_output=True,
             text=True,
+            encoding="cp850",
+            errors="replace",
             timeout=4,
             check=False,
         )
-        for ln in proc.stdout.splitlines():
+        for ln in (proc.stdout or "").splitlines():
             if f":{port}" in ln and "ESTABLISHED" in ln and nas_ip in ln:
                 active_nas_inference = True
                 break
