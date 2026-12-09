@@ -171,13 +171,13 @@
     },
     {
       "id": "but_od",
-      "label": "BUT OD (seg)",
+      "label": "BUT OD",
       "type": "text",
       "defaultValue": "10"
     },
     {
       "id": "but_oi",
-      "label": "BUT OI (seg)",
+      "label": "BUT OI",
       "type": "text",
       "defaultValue": "10"
     },
@@ -209,13 +209,13 @@
       "id": "endotelio_od",
       "label": "Endotelio OD",
       "type": "text",
-      "defaultValue": "Endotelio con reflejo especular normal."
+      "defaultValue": "Endotelio con reflejo normal."
     },
     {
       "id": "endotelio_oi",
       "label": "Endotelio OI",
       "type": "text",
-      "defaultValue": "Endotelio con reflejo especular normal."
+      "defaultValue": "Endotelio con reflejo normal."
     },
     {
       "id": "cornea_od",
@@ -231,13 +231,13 @@
     },
     {
       "id": "camara_od",
-      "label": "Cámara anterior OD",
+      "label": "Cámara ant. OD",
       "type": "text",
       "defaultValue": "Cámara anterior amplia, limpia."
     },
     {
       "id": "camara_oi",
-      "label": "Cámara anterior OI",
+      "label": "Cámara ant. OI",
       "type": "text",
       "defaultValue": "Cámara anterior amplia, limpia."
     },
@@ -257,13 +257,13 @@
       "id": "cristalino_od",
       "label": "Cristalino OD",
       "type": "text",
-      "defaultValue": "Cristalino N0C0P0 en posición anatómica."
+      "defaultValue": "Cristalino N0C0P0 en posición."
     },
     {
       "id": "cristalino_oi",
       "label": "Cristalino OI",
       "type": "text",
-      "defaultValue": "Cristalino N0C0P0 en posición anatómica."
+      "defaultValue": "Cristalino N0C0P0 en posición."
     },
     {
       "id": "vitreo_od",

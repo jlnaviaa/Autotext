@@ -17,6 +17,7 @@ import argparse
 import copy
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -24,6 +25,7 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parent
 COMPONENTS_DIR = ROOT_DIR / "templates" / "components"
 PAGES_DIR = ROOT_DIR / "templates" / "pages"
+CATALOGS_V14_DIR = ROOT_DIR / "templates" / "catalogs"
 WEB_DATA_DIR = ROOT_DIR / "web" / "data"
 
 PERSONAL_DATA_RE = re.compile(
@@ -563,8 +565,106 @@ def build_universal_viewer() -> str:
     return str(viewer_path.relative_to(ROOT_DIR)).replace("\\", "/")
 
 
+def sync_from_openclaw_workspace() -> int:
+    """Sincroniza ficheros .md validados desde Agent/OpenClaw/catalogs hacia templates/catalogs."""
+    try:
+        from audit_catalogs_md import audit_file, generate_openclaw_index, resolve_openclaw_workspace
+    except Exception as exc:
+        print(f"[WARN] No se pudo cargar audit_catalogs_md ({exc}); usando catálogos locales.")
+        return 0
+
+    oc_ws = resolve_openclaw_workspace()
+    if not oc_ws or not (oc_ws / "catalogs").exists():
+        print("[OFFLINE] Workspace OpenClaw en NAS no disponible; compilando desde réplica local templates/catalogs.")
+        return 0
+
+    generate_openclaw_index(oc_ws)
+    synced_count = 0
+    blocked_count = 0
+
+    for md_src in sorted((oc_ws / "catalogs").rglob("*.md")):
+        if md_src.name.startswith("_"):
+            continue
+        res = audit_file(md_src, base_dir=oc_ws)
+        rel_sub = md_src.relative_to(oc_ws / "catalogs")
+        if not res["passed"]:
+            blocked_count += 1
+            print(f"[SUPERVISOR BLOCK] {rel_sub}: {len(res['violations'])} hallazgo(s) pendientes.")
+            continue
+
+        dest_file = CATALOGS_V14_DIR / rel_sub
+        dest_file.parent.mkdir(parents=True, exist_ok=True)
+        if not dest_file.exists() or dest_file.read_bytes() != md_src.read_bytes():
+            shutil.copy2(md_src, dest_file)
+            synced_count += 1
+
+    print(f"[OPENCLAW SYNC] Sincronizados: {synced_count} cambios nuevos | Bloqueados: {blocked_count}")
+    return 0
+
+
+def compile_v14_catalogs(out_dir: Path, compiled_pages: list[dict[str, Any]]) -> Path | None:
+    """Compila las 14 carpetas templates/catalogs/<01..14>_*/*.md en catalogs_v14.json."""
+    if not CATALOGS_V14_DIR.exists():
+        return None
+
+    catalogs_map: dict[str, list[dict[str, Any]]] = {}
+    total_items = 0
+
+    for cat_folder in sorted(p for p in CATALOGS_V14_DIR.iterdir() if p.is_dir()):
+        cat_id = cat_folder.name
+        items: list[dict[str, Any]] = []
+
+        # En 03_examen_fisico insertar primero la plantilla completa Adulto compilada desde recetas
+        if cat_id == "03_examen_fisico":
+            for cp in compiled_pages:
+                if cp.get("id") == "ADULTO_PLANTILLA":
+                    items.append(
+                        {
+                            "id": "ef_perfil_adulto_completo",
+                            "catalogType": cat_id,
+                            "category": "A",
+                            "group": "Perfiles por edad",
+                            "label": "Examen físico oftalmológico completo — Adulto",
+                            "body": cp.get("templateText") or "",
+                            "variables": cp.get("variables") or [],
+                            "renderer": "template",
+                        }
+                    )
+
+        for md_file in sorted(cat_folder.glob("*.md")):
+            if md_file.name.startswith("_"):
+                continue
+            meta, body = parse_md_document(md_file)
+            item_id = str(meta.get("id") or md_file.stem).strip()
+            items.append(
+                {
+                    "id": item_id,
+                    "catalogType": cat_id,
+                    "category": str(meta.get("category") or "A").upper(),
+                    "group": str(meta.get("group") or "").strip(),
+                    "label": str(meta.get("title") or item_id).strip(),
+                    "body": body,
+                    "variables": meta.get("vars") or [],
+                    "renderer": str(meta.get("renderer") or "template").strip(),
+                }
+            )
+
+        catalogs_map[cat_id] = items
+        total_items += len(items)
+
+    out_file = out_dir / "catalogs_v14.json"
+    payload = {
+        "schemaVersion": "14.1",
+        "catalogCount": len(catalogs_map),
+        "itemCount": total_items,
+        "catalogs": catalogs_map,
+    }
+    out_file.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return out_file
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Compilador modular JSON para AutoText v13 (0 tokens).")
+    parser = argparse.ArgumentParser(description="Compilador modular JSON para AutoText v13/v14 (0 tokens).")
     parser.add_argument("--page", help="Compilar solo una página específica (ej. ADULTO_PLANTILLA).")
     parser.add_argument(
         "--sync-legacy",
@@ -576,14 +676,28 @@ def main() -> int:
         action="store_true",
         help="Generar/actualizar la plantilla universal web/viewer.html.",
     )
+    parser.add_argument(
+        "--out-dir",
+        default=None,
+        help="Directorio de salida para JSON compilados y catálogos (por defecto: web/data).",
+    )
+    parser.add_argument(
+        "--sync-from-openclaw",
+        action="store_true",
+        help="Auditar y sincronizar cambios .md desde Agent/OpenClaw/catalogs antes de compilar.",
+    )
     args = parser.parse_args()
+
+    if args.sync_from_openclaw:
+        sync_from_openclaw_workspace()
 
     components = load_components()
     if not components:
         print("[ERROR] No se encontraron componentes en templates/components/", file=sys.stderr)
         return 1
 
-    WEB_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(args.out_dir).resolve() if args.out_dir else WEB_DATA_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
     page_files = sorted(PAGES_DIR.glob("*.md"))
     if args.page:
         page_files = [p for p in page_files if p.stem == args.page]
@@ -592,9 +706,11 @@ def main() -> int:
             return 1
 
     catalog_entries: list[dict[str, Any]] = []
+    compiled_pages_list: list[dict[str, Any]] = []
     for pf in page_files:
         compiled = compile_page(pf, components)
-        out_path = WEB_DATA_DIR / f"{compiled['id']}.json"
+        compiled_pages_list.append(compiled)
+        out_path = out_dir / f"{compiled['id']}.json"
         out_path.write_text(json.dumps(compiled, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         catalog_entries.append(
             {
@@ -607,19 +723,24 @@ def main() -> int:
                 "viewerUrl": f"viewer.html?tpl={compiled['id']}",
             }
         )
-        msg = f"[OK] {compiled['id']} -> web/data/{compiled['id']}.json ({len(compiled['variables'])} vars, {len(compiled['components'])} componentes)"
+        msg = f"[OK] {compiled['id']} -> {out_path} ({len(compiled['variables'])} vars, {len(compiled['components'])} componentes)"
         if args.sync_legacy:
             synced = sync_legacy_html(compiled)
             if synced:
                 msg += f" | legacy synced: {', '.join(synced)}"
         print(msg)
 
-    catalog_path = WEB_DATA_DIR / "catalog.json"
+    catalog_path = out_dir / "catalog.json"
     catalog_path.write_text(
-        json.dumps({"schemaVersion": "13.0", "templates": catalog_entries}, indent=2, ensure_ascii=False) + "\n",
+        json.dumps({"schemaVersion": "14.1", "templates": catalog_entries}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    print(f"[OK] Catálogo modular actualizado -> web/data/catalog.json ({len(catalog_entries)} plantilla(s))")
+    print(f"[OK] Catálogo modular actualizado -> {catalog_path} ({len(catalog_entries)} plantilla(s))")
+
+    v14_out = compile_v14_catalogs(out_dir, compiled_pages_list)
+    if v14_out:
+        print(f"[OK] 14 catálogos clínicos compilados -> {v14_out}")
+
     if args.build_viewer:
         viewer_rel = build_universal_viewer()
         print(f"[OK] Plantilla universal generada -> {viewer_rel}")

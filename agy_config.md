@@ -4,11 +4,11 @@ description: Generador de Plantillas de Texto HTML Autocontenidas para documenta
 ---
 
 ## Estado Actual (snapshot)
-- **Fase**: produccion (v13 en main/Pages intacto; v14 React+PWA 2-columnas en feature/react-v14)
-- **Ultimo cambio**: 2026-12-07
-- **Proximo paso**: Corregir marca de agua Plantilla_Verum.svg al imprimir y separar AutoText v14 en 11 catálogos clínicos (incl. LIO combobox editable y Paraclínicos)
+- **Fase**: produccion (v13 en main intacto; v14 con 14 catalogos + LIO editable + marca de agua OK en feature/react-v14)
+- **Ultimo cambio**: 2026-12-08
+- **Proximo paso**: Validar AutoText v14 en consulta real y ampliar fichas .md (<2 KB) curadas por OpenClaw (:18799 -> LEGION :11434)
 - **Bloqueadores**: ninguno
-- **Conversacion activa**: [795daf54](conversation://795daf54-acbc-456c-9fdf-e979879e82fd)
+- **Conversacion activa**: [c2a2c10a](conversation://c2a2c10a-1f9e-4d98-bbf4-f58bde8b9b87)
 
 ## Flujo de Trabajo
 1. Usuario aporta borrador en `.txt` o edita en `Autotext_Final.html`.
