@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-09",
+  "conversation_id": "383fab5a-15f1-425b-a14e-26f5815672ca",
+  "purpose": "Token-exhaustion-safe execution roadmap for MedText_Audit skill/agent and clinical text ingestion from https://sites.google.com/view/jlnaviaa-md/*",
+  "next_atomic_task": "COMPLETED — All 5 phases done (130/130 .md passing 5-gate audit, synced to OpenClaw & AutoText v14)",
+  "phases_status": {
+    "phase_0_session_init_guard": "done",
+    "phase_1_skill_and_openclaw_watcher": "done",
+    "phase_2_medtext_audit_project": "done",
+    "phase_3_google_sites_ingestion_and_curation": "done",
+    "phase_4_autotext_v14_sync_and_gitea_checkpoint": "done"
+  },
+  "discovered_google_sites_urls": [
+    "https://sites.google.com/view/jlnaviaa-md/autotext",
+    "https://sites.google.com/view/jlnaviaa-md/biometria",
+    "https://sites.google.com/view/jlnaviaa-md/consentimiento",
+    "https://sites.google.com/view/jlnaviaa-md/consentimiento/catarata",
+    "https://sites.google.com/view/jlnaviaa-md/consulta",
+    "https://sites.google.com/view/jlnaviaa-md/consulta/convenios",
+    "https://sites.google.com/view/jlnaviaa-md/consulta/medicamentos",
+    "https://sites.google.com/view/jlnaviaa-md/consulta/patologia",
+    "https://sites.google.com/view/jlnaviaa-md/consulta/plantillas",
+    "https://sites.google.com/view/jlnaviaa-md/consulta/postoperatorio",
+    "https://sites.google.com/view/jlnaviaa-md/consulta/prequirurgico",
+    "https://sites.google.com/view/jlnaviaa-md/inicio",
+    "https://sites.google.com/view/jlnaviaa-md/inicio/lente",
+    "https://sites.google.com/view/jlnaviaa-md/procedimientos",
+    "https://sites.google.com/view/jlnaviaa-md/procedimientos/castellana",
+    "https://sites.google.com/view/jlnaviaa-md/procedimientos/catarata",
+    "https://sites.google.com/view/jlnaviaa-md/procedimientos/estrabismo",
+    "https://sites.google.com/view/jlnaviaa-md/procedimientos/glaucoma",
+    "https://sites.google.com/view/jlnaviaa-md/procedimientos/laser",
+    "https://sites.google.com/view/jlnaviaa-md/procedimientos/parpados",
+    "https://sites.google.com/view/jlnaviaa-md/procedimientos/pterigion",
+    "https://sites.google.com/view/jlnaviaa-md/recomendaciones",
+    "https://sites.google.com/view/jlnaviaa-md/recomendaciones/blefaroplastia",
+    "https://sites.google.com/view/jlnaviaa-md/recomendaciones/catarata",
+    "https://sites.google.com/view/jlnaviaa-md/recomendaciones/chalazion",
+    "https://sites.google.com/view/jlnaviaa-md/recomendaciones/glaucoma",
+    "https://sites.google.com/view/jlnaviaa-md/recomendaciones/plantilla-catarata",
+    "https://sites.google.com/view/jlnaviaa-md/recomendaciones/previas",
+    "https://sites.google.com/view/jlnaviaa-md/recomendaciones/pterigion",
+    "https://sites.google.com/view/jlnaviaa-md/recomendaciones/refractiva",
+    "https://sites.google.com/view/jlnaviaa-md/referidos"
+  ],
+  "embedded_drive_pdfs": [
+    {
+      "section": "recomendaciones/blefaroplastia",
+      "drive_id": "1iQ00qKosg9yrLc58RoWtUNXjXoLVDu8S",
+      "filename": "RECOMENDACIONES_BLEFAROPLASTIA.pdf"
+    },
+    {
+      "section": "recomendaciones/glaucoma",
+      "drive_id": "10HvqcRHloI9lZP0kilUmQg9C6YSywkzb",
+      "filename": "RECOMENDACIONES_GLAUCOMA.pdf"
+    },
+    {
+      "section": "recomendaciones/pterigion",
+      "drive_id": "1U0ferkZMIeuxT4PQMbcx_vLwssYM-NEE",
+      "filename": "RECOMENDACIONES_PTERIGION.pdf"
+    },
+    {
+      "section": "recomendaciones/refractiva",
+      "drive_id": "1UpQFHb4eowsILvSSyVecs4mxkYx78hUo",
+      "filename": "RECOMENDACIONES_REFRACTIVA.pdf"
+    },
+    {
+      "section": "recomendaciones/previas",
+      "drive_id": "1e8uWHAR-8e7l0Gqkahp0CSmqIzAlnoXB",
+      "filename": "RECOMENDACIONES_PREVIAS.pdf"
+    }
+  ],
+  "target_new_catalog_files": [
+    "03_examen_fisico/ef_control_posoperatorio.md",
+    "05_analisis_diagnostico/dx_h020_entropion_triquiasis.md",
+    "05_analisis_diagnostico/dx_h021_ectropion.md",
+    "05_analisis_diagnostico/dx_h023_blefarochalasis.md",
+    "05_analisis_diagnostico/dx_h024_ptosis_palpebral.md",
+    "05_analisis_diagnostico/dx_h110_pterigion.md",
+    "05_analisis_diagnostico/dx_h250_catarata_evolutiva.md",
+    "05_analisis_diagnostico/dx_h264_catarata_residual.md",
+    "05_analisis_diagnostico/dx_h350_retinopatia_hipertensiva.md",
+    "05_analisis_diagnostico/dx_h354_degeneracion_periferica_retina.md",
+    "05_analisis_diagnostico/dx_h431_hemorragia_vitrea.md",
+    "05_analisis_diagnostico/analisis_posop_catarata_lio.md",
+    "05_analisis_diagnostico/analisis_posop_pterigion.md",
+    "05_analisis_diagnostico/analisis_preconsulta_lio_premium.md",
+    "06_consentimiento_informado/consentimiento_catarata_1_intervencion.md",
+    "06_consentimiento_informado/consentimiento_catarata_2_riesgos.md",
+    "06_consentimiento_informado/consentimiento_catarata_3_declaracion.md",
+    "06_consentimiento_informado/consentimiento_cirugia_filtrante_glaucoma.md",
+    "07_descripcion_procedimiento/proc_faco_lio_castellana.md",
+    "07_descripcion_procedimiento/proc_trabeculectomia_filtrante.md",
+    "07_descripcion_procedimiento/proc_facotrabeculectomia_lio.md",
+    "07_descripcion_procedimiento/proc_estrabismo_endotropia.md",
+    "07_descripcion_procedimiento/proc_estrabismo_exotropia.md",
+    "07_descripcion_procedimiento/proc_iridoplastia_laser.md",
+    "07_descripcion_procedimiento/proc_blefaroplastia.md",
+    "07_descripcion_procedimiento/proc_ptosis_aponeurosis.md",
+    "07_descripcion_procedimiento/proc_entropion_ectropion.md",
+    "08_formulacion_medica/rx_higiene_espuma_palpebral.md"
+  ]
+}

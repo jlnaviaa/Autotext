@@ -1,7 +1,7 @@
 {
   "schemaVersion": "14.1",
   "catalogCount": 14,
-  "itemCount": 90,
+  "itemCount": 118,
   "catalogs": {
     "01_identificacion": [
       {
@@ -715,6 +715,55 @@
         "renderer": "template"
       },
       {
+        "id": "ef_control_posoperatorio",
+        "catalogType": "03_examen_fisico",
+        "category": "A",
+        "group": "Posoperatorio",
+        "label": "Examen físico — Control posoperatorio oftalmológico",
+        "body": "Examen oftalmológico en {{ojo}}:\n- Agudeza visual (AV): {{av_control}}.\n- Biomicroscopía: conjuntiva tranquila, córnea transparente, cámara anterior amplia y limpia, iris normal; {{hallazgo_segmento}}.\n- Fondo de ojo: retina adherida y vítreo transparente; sin otros detalles valorables por miosis.\n- {{nota_pio}}",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo evaluado",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "av_control",
+            "label": "AV de control",
+            "type": "text",
+            "defaultValue": "20/25"
+          },
+          {
+            "id": "hallazgo_segmento",
+            "label": "Hallazgo principal en biomicroscopía",
+            "type": "select",
+            "defaultValue": "LIO en cámara posterior centrado, sin células en cámara anterior",
+            "options": [
+              "LIO en cámara posterior centrado, sin células en cámara anterior",
+              "injerto conjuntival adherido y lecho donante normal",
+              "ampolla filtrante formada, cámara anterior amplia y limpia"
+            ]
+          },
+          {
+            "id": "nota_pio",
+            "label": "Registro de PIO",
+            "type": "select",
+            "defaultValue": "No se toma PIO por posoperatorio mediato.",
+            "options": [
+              "No se toma PIO por posoperatorio mediato.",
+              "PIO normal a la tonometría de control."
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
         "id": "ef_examen_externo",
         "catalogType": "03_examen_fisico",
         "category": "A",
@@ -1382,6 +1431,118 @@
         "renderer": "template"
       },
       {
+        "id": "analisis_posop_catarata_lio",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Posoperatorio",
+        "label": "Análisis — Control posoperatorio de catarata con implante de LIO",
+        "body": "Análisis clínico: Paciente en posoperatorio de cirugía de catarata con implante de LIO en {{ojo}}, con evolución clínica satisfactoria, mejoría visual subjetiva y ausencia de dolor. Continúa esquema posoperatorio ya indicado y recomendaciones entregadas; se orienta valoración por optometría en {{tiempo_optometria}}.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo operado",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "tiempo_optometria",
+            "label": "Control por optometría",
+            "type": "select",
+            "defaultValue": "3 meses",
+            "options": [
+              "1 mes",
+              "2 meses",
+              "3 meses"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "analisis_posop_pterigion",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Posoperatorio",
+        "label": "Análisis — Control posoperatorio de resección de pterigión con autoinjerto",
+        "body": "Análisis clínico: Paciente en posoperatorio de resección de pterigión con autoinjerto de conjuntiva en {{ojo}}, con evolución satisfactoria e injerto adecuadamente adherido. {{suturas}} Continúa el esquema posoperatorio ya prescrito y se programa control por oftalmología en {{control_oft}}.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo operado",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "suturas",
+            "label": "Estado de suturas",
+            "type": "select",
+            "defaultValue": "Se retiran suturas conjuntivales sin complicaciones.",
+            "options": [
+              "Se retiran suturas conjuntivales sin complicaciones.",
+              "Suturas conjuntivales íntegras; se difiere retiro para próximo control.",
+              "Autoinjerto fijado con adhesivo tisular, sin suturas."
+            ]
+          },
+          {
+            "id": "control_oft",
+            "label": "Control por oftalmología",
+            "type": "select",
+            "defaultValue": "2 meses",
+            "options": [
+              "1 mes",
+              "2 meses",
+              "3 meses"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "analisis_preconsulta_lio_premium",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Cristalino",
+        "label": "Análisis — Preconsulta de LIO convencional vs. premium",
+        "body": "Análisis clínico: Paciente con catarata significativa en {{ojo}} candidato a facoemulsificación con implante de LIO. Se explica la diferencia entre el LIO convencional cubierto por la EPS y los lentes premium de diseño avanzado, aclarando que ningún LIO excluye por completo la posibilidad de requerir corrección óptica posoperatoria, ya que el resultado visual depende también del estado integral de las demás estructuras oculares. Tras evaluar ocupación y expectativas visuales, se recomienda LIO {{lio_recomendado}}. Se informa además que un eventual recambio de LIO solo se contempla bajo condiciones excepcionales y de común acuerdo médico.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo a intervenir",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "lio_recomendado",
+            "label": "Tipo de LIO recomendado",
+            "type": "combobox",
+            "defaultValue": "monofocal asférica con filtros (visión lejana)",
+            "options": [
+              "monofocal asférica con filtros (visión lejana)",
+              "de rango extendido EDOF (visión lejana e intermedia)",
+              "multifocal (visión lejana y cercana)",
+              "trifocal (visión lejana, intermedia y cercana)",
+              "monofocal tórica para corrección de astigmatismo"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
         "id": "analisis_procedimiento_laser",
         "catalogType": "05_analisis_diagnostico",
         "category": "A",
@@ -1493,6 +1654,134 @@
         "renderer": "template"
       },
       {
+        "id": "dx_h020_entropion_triquiasis",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Párpados",
+        "label": "Diagnóstico y análisis — H020 Entropión y triquiasis palpebral",
+        "body": "Impresión diagnóstica: H020 Entropión y triquiasis palpebral en {{ojo}}.\nAnálisis clínico: Paciente con entropión sintomático en párpado inferior; {{conducta}}. Se explica que el procedimiento quirúrgico busca corregir la malposición palpebral, puede requerir intervenciones adicionales y conlleva riesgos principales de hemorragia e infección palpebral.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ambos ojos",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "conducta",
+            "label": "Conducta clínica",
+            "type": "select",
+            "defaultValue": "se retiran pestañas triquiásicas en consultorio y se remite a oculoplastia para manejo integral",
+            "options": [
+              "se retiran pestañas triquiásicas en consultorio y se remite a oculoplastia para manejo integral",
+              "se indica corrección quirúrgica de entropión mediante resección de fascia capsulopalpebral"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "dx_h021_ectropion",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Párpados",
+        "label": "Diagnóstico y análisis — H021 Ectropión palpebral",
+        "body": "Impresión diagnóstica: H021 Ectropión palpebral sintomático en {{ojo}}.\nAnálisis clínico: Paciente con malposición eversiva del párpado inferior que genera exposición de la superficie ocular; {{conducta}}. Se explica que la cirugía no se realiza sobre el globo ocular y conlleva riesgos de infección, hemorragia y necesidad de reintervención.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "conducta",
+            "label": "Conducta clínica",
+            "type": "select",
+            "defaultValue": "se solicita valoración y manejo integral por oculoplastia",
+            "options": [
+              "se solicita valoración y manejo integral por oculoplastia",
+              "se indica corrección quirúrgica mediante fortalecimiento horizontal con bandeleta tarsal"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "dx_h023_blefarochalasis",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Párpados",
+        "label": "Diagnóstico y análisis — H023 Blefarochalasis / dermatochalasis",
+        "body": "Impresión diagnóstica: H023 Blefarochalasis / dermatochalasis en {{ojo}}.\nAnálisis clínico: Paciente con dermatochalasis {{compromiso}}. En caso de indicación quirúrgica, se explica que el procedimiento no se realiza sobre el globo ocular y presenta riesgos de infección, hemorragia y necesidad de reintervención.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ambos ojos",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "compromiso",
+            "label": "Compromiso del eje visual",
+            "type": "select",
+            "defaultValue": "sin compromiso del eje visual, por lo cual no se indica corrección quirúrgica",
+            "options": [
+              "sin compromiso del eje visual, por lo cual no se indica corrección quirúrgica",
+              "severa con compromiso del eje visual, por lo cual se indica blefaroplastia funcional superior"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "dx_h024_ptosis_palpebral",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Párpados",
+        "label": "Diagnóstico y análisis — H024 Ptosis palpebral",
+        "body": "Impresión diagnóstica: H024 Ptosis palpebral en {{ojo}}.\nAnálisis clínico: Paciente con blefaroptosis {{severidad}}. En caso de cirugía, se explica que busca corregir la altura del párpado superior sin intervenir el globo ocular, con riesgos de infección, hemorragia y necesidad de reintervención.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "severidad",
+            "label": "Grado y conducta",
+            "type": "select",
+            "defaultValue": "leve a moderada sin compromiso del eje visual; se indica observación clínica sin intervención quirúrgica",
+            "options": [
+              "leve a moderada sin compromiso del eje visual; se indica observación clínica sin intervención quirúrgica",
+              "severa con compromiso del eje visual; se indica corrección quirúrgica mediante resección o reinserción de la aponeurosis del músculo elevador"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
         "id": "dx_h100_conjuntivitis",
         "catalogType": "05_analisis_diagnostico",
         "category": "A",
@@ -1509,6 +1798,38 @@
               "ojo derecho",
               "ojo izquierdo",
               "ambos ojos"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "dx_h110_pterigion",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Conjuntiva",
+        "label": "Diagnóstico y análisis — H110 Pterigión",
+        "body": "Impresión diagnóstica: H110 Pterigión sintomático en {{ojo}}.\nAnálisis clínico: Paciente con degeneración fibrovascular conjuntival sintomática; {{conducta}}. Cuando se indica cirugía, se explica que consiste en resecar la lesión y reconstruir la superficie ocular (con o sin agentes antimitóticos para reducir la recidiva), con riesgos de infección, hemorragia, recurrencia y compromiso imprevisto de la visión o estructuras oculares.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "conducta",
+            "label": "Conducta clínica",
+            "type": "select",
+            "defaultValue": "se indica manejo médico conservador y protección frente a factores ambientales",
+            "options": [
+              "se indica manejo médico conservador y protección frente a factores ambientales",
+              "se indica resección quirúrgica de pterigión con autoinjerto conjuntival"
             ]
           }
         ],
@@ -1559,6 +1880,93 @@
         "renderer": "template"
       },
       {
+        "id": "dx_h250_catarata_evolutiva",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Cristalino",
+        "label": "Diagnóstico y análisis — H250 Catarata evolutiva",
+        "body": "Impresión diagnóstica: H250 Catarata evolutiva en {{ojo}}.\nAnálisis clínico: Paciente con opacidad incipiente del cristalino sin compromiso significativo de la AV; utiliza corrección óptica con adecuada mejoría visual. No requiere intervención quirúrgica en el momento actual y continúa en seguimiento oftalmológico en {{seguimiento}}.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ambos ojos",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "seguimiento",
+            "label": "Tiempo de seguimiento",
+            "type": "select",
+            "defaultValue": "6 meses",
+            "options": [
+              "3 meses",
+              "6 meses",
+              "1 año"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "dx_h264_catarata_residual",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Cristalino",
+        "label": "Diagnóstico y análisis — H264 Catarata residual (opacidad capsular posterior)",
+        "body": "Impresión diagnóstica: H264 Catarata residual (opacidad de cápsula posterior) en {{ojo}} pseudofáquico.\nAnálisis clínico: Paciente con opacidad significativa de la cápsula posterior que compromete la AV; se indica capsulotomía posterior asistida con láser YAG. Se explica que es un procedimiento sin incisiones que fotodisrumpe la cápsula opaca para mejorar el paso de la luz, no suele generar dolor ni hemorragia, y puede presentar de forma infrecuente desplazamiento del LIO, inflamación intraocular, edema macular, miodesopsias transitorias o necesidad de una segunda sesión.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "dx_h350_retinopatia_hipertensiva",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Retina",
+        "label": "Diagnóstico y análisis — H350 Retinopatía hipertensiva",
+        "body": "Impresión diagnóstica: H350 Tamizaje / retinopatía hipertensiva en {{ojo}}.\nAnálisis clínico: Paciente con antecedente de HTA en tratamiento, {{hallazgo}}. Se enfatiza el control estricto y permanente de la presión arterial con medicina interna y seguimiento oftalmológico anual.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ambos ojos",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "hallazgo",
+            "label": "Estado retiniano",
+            "type": "select",
+            "defaultValue": "sin signos de retinopatía hipertensiva en el examen actual",
+            "options": [
+              "sin signos de retinopatía hipertensiva en el examen actual",
+              "con cambios microvasculares leves compatibles con retinopatía hipertensiva"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
         "id": "dx_h353_dmre",
         "catalogType": "05_analisis_diagnostico",
         "category": "A",
@@ -1568,6 +1976,28 @@
         "variables": [
           {
             "id": "lateralidad",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ambos ojos",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "dx_h354_degeneracion_periferica_retina",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Retina",
+        "label": "Diagnóstico y análisis — H354 Degeneración periférica de la retina",
+        "body": "Impresión diagnóstica: H354 Degeneración periférica de la retina en {{ojo}}.\nAnálisis clínico: Paciente con hallazgos degenerativos en la retina periférica que ameritan evaluación especializada; se remite de carácter prioritario a retinología para valoración y manejo integral.",
+        "variables": [
+          {
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -1647,6 +2077,39 @@
         "renderer": "template"
       },
       {
+        "id": "dx_h431_hemorragia_vitrea",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Vítreo",
+        "label": "Diagnóstico y análisis — H431 Hemorragia vítrea",
+        "body": "Impresión diagnóstica: H431 Hemorragia vítrea en {{ojo}}.\nAnálisis clínico: Paciente con opacidad hemática en cavidad vítrea {{etiologia}}, que limita la visualización del polo posterior y compromete la AV. Se solicita ecografía ocular modo B cuando está indicada y se remite de carácter prioritario a retinología para valoración y manejo integral.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "etiologia",
+            "label": "Sospecha etiológica",
+            "type": "select",
+            "defaultValue": "secundaria a retinopatía diabética proliferativa",
+            "options": [
+              "secundaria a retinopatía diabética proliferativa",
+              "secundaria a desgarro retiniano o desprendimiento de vítreo posterior",
+              "de etiología por definir"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
         "id": "dx_h438_dvp",
         "catalogType": "05_analisis_diagnostico",
         "category": "A",
@@ -1693,6 +2156,72 @@
         "renderer": "template"
       },
       {
+        "id": "consentimiento_catarata_1_intervencion",
+        "catalogType": "06_consentimiento_informado",
+        "category": "A",
+        "group": "Catarata",
+        "label": "Consentimiento informado de catarata (1/3) — Intervención y beneficios",
+        "body": "Información sobre la intervención (catarata en {{ojo}}):\nLa catarata es la opacificación del cristalino, el lente natural del ojo que enfoca las imágenes sobre la retina. Su pérdida de transparencia produce disminución progresiva de la AV, visión borrosa o deslumbramiento.\n\nLa cirugía consiste en retirar el cristalino opaco y reemplazarlo por un LIO artificial transparente. Generalmente se implanta detrás de la pupila, aunque en casos seleccionados puede requerirse un diseño alternativo o un implante en un segundo tiempo quirúrgico. El procedimiento suele realizarse de forma unilateral, salvo excepciones acordadas previamente en consulta.\n\nBeneficios y expectativas:\nEl objetivo principal es eliminar la opacidad del cristalino para mejorar la cantidad y calidad visual. El uso de un LIO convencional o de tecnología avanzada no excluye la posibilidad de requerir corrección óptica con gafas tras la cirugía, ya que el resultado visual final depende también del estado integral de las demás estructuras oculares.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo a intervenir",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "consentimiento_catarata_2_riesgos",
+        "catalogType": "06_consentimiento_informado",
+        "category": "A",
+        "group": "Catarata",
+        "label": "Consentimiento informado de catarata (2/3) — Riesgos y anestesia",
+        "body": "Riesgos de la cirugía de catarata en {{ojo}}:\nNinguna cirugía está exenta de riesgos y no es posible garantizar un éxito absoluto. Aunque la mayoría de procedimientos cursan sin incidentes, pueden presentarse complicaciones leves, moderadas o graves, incluso en cirugías técnicamente adecuadas. El riesgo más grave, aunque muy infrecuente, es la pérdida definitiva de la visión (funcional) con o sin pérdida anatómica del globo ocular.\n\n- Riesgos intraoperatorios: ruptura de la cápsula posterior (que puede impedir la colocación inmediata del LIO), luxación del cristalino al vítreo, descompensación corneal, hemorragia supracoroidea expulsiva y complicaciones vitreorretinales.\n- Riesgos posoperatorios: infección, inflamación, cierre defectuoso de heridas, sangrado, hernia de iris, desplazamiento del LIO, defecto refractivo residual, edema macular, aumento de la PIO (glaucoma) y desprendimiento de retina. Puede presentarse opacificación capsular posterior que requiera capsulotomía con láser YAG.\n- Comorbilidades y anestesia: otras patologías ocultas por la catarata (DMRE, retinopatía diabética, glaucoma, neuropatía óptica o ambliopía) pueden limitar la recuperación visual. La anestesia local o general conlleva riesgos propios, incluida reacción alérgica o hematoma periorbitario.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo a intervenir",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "consentimiento_catarata_3_declaracion",
+        "catalogType": "06_consentimiento_informado",
+        "category": "A",
+        "group": "Catarata",
+        "label": "Consentimiento informado de catarata (3/3) — Declaración y autorización",
+        "body": "Declaración de consentimiento informado (cirugía de catarata en {{ojo}}):\n- Declaro que he leído y comprendido la información escrita y verbal sobre la naturaleza, beneficios, alternativas y riesgos del procedimiento propuesto, y que todas mis dudas fueron aclaradas de forma satisfactoria antes de autorizar la cirugía.\n- Entiendo que durante la intervención pueden presentarse situaciones imprevistas que requieran procedimientos adicionales, los cuales autorizo si el equipo quirúrgico lo considera médicamente necesario.\n- Declaro no haber omitido ni alterado información relevante sobre mi estado de salud, alergias o antecedentes personales.\n- Reconozco mi derecho a rechazar el tratamiento o revocar este consentimiento en cualquier momento previo al procedimiento.\n- Con base en lo anterior, otorgo mi consentimiento libre e informado para la realización de la cirugía de catarata con implante de LIO en {{ojo}} por el especialista en oftalmología tratante.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo a intervenir",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
         "id": "consentimiento_chalazion_parpados",
         "catalogType": "06_consentimiento_informado",
         "category": "A",
@@ -1703,6 +2232,28 @@
           {
             "id": "ojo_intervenido",
             "label": "Ojo",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "consentimiento_cirugia_filtrante_glaucoma",
+        "catalogType": "06_consentimiento_informado",
+        "category": "A",
+        "group": "Glaucoma",
+        "label": "Consentimiento informado — Cirugía filtrante de glaucoma",
+        "body": "Información y consentimiento informado — Cirugía filtrante de glaucoma en {{ojo}}:\nEl glaucoma es una neuropatía óptica progresiva asociada al aumento sostenido de la PIO que produce pérdida irreversible del campo visual. Cuando el tratamiento médico o láser no alcanza la PIO meta, se indica cirugía filtrante (penetrante o no penetrante, con posible uso intraoperatorio de agentes citostáticos para modular la cicatrización) con el objetivo de crear una vía alterna de drenaje del humor acuoso, preservar la visión residual y disminuir la dependencia de colirios.\n\nRiesgos principales:\nNo es posible garantizar éxito absoluto. El riesgo más grave, aunque infrecuente, es la pérdida definitiva de la visión con o sin pérdida anatómica ocular.\n- Intraoperatorios: hifema, lesión conjuntival, escleral o iridiana, toxicidad por citostáticos, descompensación corneal y hemorragia supracoroidea expulsiva.\n- Posoperatorios: infección, inflamación, filtración excesiva con hipotonía ocular o atalamia, falla de la ampolla con aumento de PIO, bloqueo ciliar, edema macular, desprendimiento coroideo o de retina y necesidad de reintervenciones.\n- Anestesia: riesgos inherentes a anestesia regional o general, incluyendo hematoma o reacción alérgica.\n\nSe autoriza la intervención y procedimientos adicionales imprevistos necesarios, reconociendo el derecho a revocar el consentimiento antes de la cirugía.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo a intervenir",
             "type": "select",
             "defaultValue": "ojo derecho",
             "options": [
@@ -1804,6 +2355,39 @@
     ],
     "07_descripcion_procedimiento": [
       {
+        "id": "proc_blefaroplastia",
+        "catalogType": "07_descripcion_procedimiento",
+        "category": "A",
+        "group": "Párpados",
+        "label": "Descripción quirúrgica — Blefaroplastia palpebral",
+        "body": "Descripción quirúrgica — Blefaroplastia {{modalidad}}:\n1. Marcación cutánea preoperatoria, lavado de manos quirúrgico, asepsia, antisepsia y colocación de campos estériles.\n2. {{pasos_especificos}}\n3. Se realiza procedimiento simétrico en ambos ojos, con aplicación de ungüento oftálmico intraoperatorio. Procedimiento sin complicaciones.",
+        "variables": [
+          {
+            "id": "modalidad",
+            "label": "Tipo de blefaroplastia",
+            "type": "select",
+            "defaultValue": "superior bilateral",
+            "options": [
+              "superior bilateral",
+              "inferior bilateral",
+              "superior e inferior bilateral"
+            ]
+          },
+          {
+            "id": "pasos_especificos",
+            "label": "Técnica quirúrgica",
+            "type": "select",
+            "defaultValue": "Infiltración de anestesia local en párpados superiores, incisión cutánea con bisturí n.° 15, resección de piel y músculo redundante, resección de bolsas grasas central y medial, hemostasia con electrocauterio y sutura cutánea intradérmica continua con Prolene 6-0.",
+            "options": [
+              "Infiltración de anestesia local en párpados superiores, incisión cutánea con bisturí n.° 15, resección de piel y músculo redundante, resección de bolsas grasas central y medial, hemostasia con electrocauterio y sutura cutánea intradérmica continua con Prolene 6-0.",
+              "Infiltración de anestesia local en párpados inferiores, abordaje en fondo de saco inferior, resección de bolsas grasas central y medial y hemostasia con electrocauterio.",
+              "Blefaroplastia superior (incisión con bisturí n.° 15, resección de piel/músculo y bolsas grasas, cierre intradérmico con Prolene 6-0) combinada con abordaje inferior (resección de bolsas grasas y hemostasia con electrocauterio)."
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
         "id": "proc_capsulotomia_iridotomia_laser",
         "catalogType": "07_descripcion_procedimiento",
         "category": "A",
@@ -1893,6 +2477,144 @@
         "renderer": "template"
       },
       {
+        "id": "proc_entropion_ectropion",
+        "catalogType": "07_descripcion_procedimiento",
+        "category": "A",
+        "group": "Párpados",
+        "label": "Descripción quirúrgica — Corrección de entropión o ectropión palpebral",
+        "body": "Descripción quirúrgica — {{patologia}} en {{ojo}}:\n1. Anestesia tópica, asepsia y antisepsia con yodopovidona e infiltración de anestésico local en {{ojo}}.\n2. {{tecnica}}\n3. Cierre cutáneo continuo con Prolene 6-0, aplicación de ungüento oftálmico intraoperatorio y oclusión compresiva. Procedimiento sin complicaciones.",
+        "variables": [
+          {
+            "id": "patologia",
+            "label": "Procedimiento",
+            "type": "select",
+            "defaultValue": "corrección de entropión palpebral inferior",
+            "options": [
+              "corrección de entropión palpebral inferior",
+              "corrección de ectropión palpebral inferior mediante bandeleta tarsal"
+            ]
+          },
+          {
+            "id": "ojo",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "tecnica",
+            "label": "Pasos técnicos",
+            "type": "select",
+            "defaultValue": "Marcación de pliegue palpebral, incisión cutánea, disección hasta fascia capsulopalpebral y lamelas anterior y posterior, resección controlada hasta grasa orbitaria y fijación de retractores al tarso con Vicryl 7-0 en tres puntos separados.",
+            "options": [
+              "Marcación de pliegue palpebral, incisión cutánea, disección hasta fascia capsulopalpebral y lamelas anterior y posterior, resección controlada hasta grasa orbitaria y fijación de retractores al tarso con Vicryl 7-0 en tres puntos separados.",
+              "Cantotomía y cantólisis inferior, diseño de bandeleta tarsal, hemostasia, desepitelización de conjuntiva tarsal, disección roma hasta periostio de reborde orbitario lateral y fijación de bandeleta tarsal al periostio por encima del nivel del canto interno con Vicryl 6-0."
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "proc_estrabismo_endotropia",
+        "catalogType": "07_descripcion_procedimiento",
+        "category": "A",
+        "group": "Estrabismo",
+        "label": "Descripción quirúrgica — Corrección de estrabismo (endotropía)",
+        "body": "Descripción quirúrgica — Corrección de endotropía en {{ojo}}:\n1. Bajo {{anestesia}}, asepsia, antisepsia y colocación de campos estériles.\n2. Colocación de blefaróstato en {{ojo}} y reparo de globo ocular con Vicryl 7-0.\n3. Peritomía nasal, aislamiento y reparo de músculo recto medio con Vicryl 6-0.\n4. Retroinserción de recto medio a {{mm_retro_rm}} mm de su inserción original.\n5. {{paso_rl}}\n6. Cierre conjuntival con Vicryl 7-0 en puntos separados, retiro de reparo ocular y aplicación de ungüento oftálmico intraoperatorio. Procedimiento sin complicaciones.",
+        "variables": [
+          {
+            "id": "anestesia",
+            "label": "Tipo de anestesia",
+            "type": "select",
+            "defaultValue": "anestesia general",
+            "options": [
+              "anestesia general",
+              "anestesia regional"
+            ]
+          },
+          {
+            "id": "ojo",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ambos ojos",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "mm_retro_rm",
+            "label": "Retroinserción recto medio (mm)",
+            "type": "text",
+            "defaultValue": "5.0"
+          },
+          {
+            "id": "paso_rl",
+            "label": "Resección de recto lateral (si unilateral)",
+            "type": "select",
+            "defaultValue": "Sin intervención sobre recto lateral (cirugía simétrica bilateral).",
+            "options": [
+              "Sin intervención sobre recto lateral (cirugía simétrica bilateral).",
+              "Peritomía temporal, reparo de recto lateral con Vicryl 6-0, resección y reinserción a su inserción original."
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "proc_estrabismo_exotropia",
+        "catalogType": "07_descripcion_procedimiento",
+        "category": "A",
+        "group": "Estrabismo",
+        "label": "Descripción quirúrgica — Corrección de estrabismo (exotropía)",
+        "body": "Descripción quirúrgica — Corrección de exotropía en {{ojo}}:\n1. Bajo {{anestesia}}, asepsia, antisepsia y colocación de campos estériles.\n2. Colocación de blefaróstato en {{ojo}} y reparo de globo ocular con Vicryl 7-0.\n3. Peritomía temporal, aislamiento y reparo de músculo recto lateral con Vicryl 6-0.\n4. Retroinserción de recto lateral a {{mm_retro_rl}} mm de su inserción original.\n5. {{paso_rm}}\n6. Cierre conjuntival con Vicryl 7-0 en puntos separados, retiro de reparo ocular y aplicación de ungüento oftálmico intraoperatorio. Procedimiento sin complicaciones.",
+        "variables": [
+          {
+            "id": "anestesia",
+            "label": "Tipo de anestesia",
+            "type": "select",
+            "defaultValue": "anestesia general",
+            "options": [
+              "anestesia general",
+              "anestesia regional"
+            ]
+          },
+          {
+            "id": "ojo",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ambos ojos",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "mm_retro_rl",
+            "label": "Retroinserción recto lateral (mm)",
+            "type": "text",
+            "defaultValue": "7.0"
+          },
+          {
+            "id": "paso_rm",
+            "label": "Resección de recto medio (si unilateral)",
+            "type": "select",
+            "defaultValue": "Sin intervención sobre recto medio (cirugía simétrica bilateral).",
+            "options": [
+              "Sin intervención sobre recto medio (cirugía simétrica bilateral).",
+              "Peritomía nasal, reparo de recto medio con Vicryl 6-0, resección y reinserción a su inserción original."
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
         "id": "proc_faco_lio",
         "catalogType": "07_descripcion_procedimiento",
         "category": "A",
@@ -1943,6 +2665,130 @@
             "label": "Poder y constante A",
             "type": "text",
             "defaultValue": "+21.0 D (constante A 119.0)"
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "proc_faco_lio_castellana",
+        "catalogType": "07_descripcion_procedimiento",
+        "category": "A",
+        "group": "Catarata",
+        "label": "Descripción quirúrgica — Facoemulsificación con implante de LIO (Castellana)",
+        "body": "Descripción quirúrgica — Facoemulsificación de cristalino con implante de LIO en {{ojo}}:\n1. Lavado de manos quirúrgico y bloqueo anestésico.\n2. Asepsia y antisepsia tópicas con yodopovidona al 5 %, aislamiento de pestañas y colocación de campos estériles.\n3. Colocación de blefaróstato en {{ojo}} e incisión de paracentesis.\n4. Aplicación de viscoelástico en cámara anterior y capsulorrexis circular continua con quistótomo.\n5. Incisión principal con cuchillete de {{cuchillete}}, hidrodisección e hidrodelineación.\n6. Emulsificación del núcleo del cristalino con ultrasonido, extracción de epinúcleo e irrigación-aspiración cortical con cánulas bimanuales.\n7. Aplicación de viscoelástico en cámara anterior e implante de LIO {{lio}} en saco capsular.\n8. Lavado completo de viscoelástico con cánulas bimanuales, hidratación de incisiones y verificación de hermeticidad.\n9. Instilación intraoperatoria y protección ocular. Procedimiento sin complicaciones.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo operado",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo"
+            ]
+          },
+          {
+            "id": "cuchillete",
+            "label": "Incisión principal (mm)",
+            "type": "select",
+            "defaultValue": "2.75 mm",
+            "options": [
+              "2.2 mm",
+              "2.4 mm",
+              "2.75 mm"
+            ]
+          },
+          {
+            "id": "lio",
+            "label": "LIO implantado",
+            "type": "combobox",
+            "defaultValue": "plegable monofocal de una pieza",
+            "options": [
+              "plegable monofocal de una pieza",
+              "plegable monofocal asférico",
+              "plegable tórico",
+              "plegable de rango extendido EDOF",
+              "plegable trifocal"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "proc_facotrabeculectomia_lio",
+        "catalogType": "07_descripcion_procedimiento",
+        "category": "A",
+        "group": "Glaucoma",
+        "label": "Descripción quirúrgica — Facotrabeculectomía con implante de LIO",
+        "body": "Descripción quirúrgica — Cirugía filtrante combinada con facoemulsificación e implante de LIO en {{ojo}}:\n1. Lavado de manos, asepsia y antisepsia con yodopovidona al 5 %, aislamiento de pestañas, campos estériles y blefaróstato en {{ojo}}.\n2. Peritomía base fórnix superior, hemostasia, diseño de tapete escleral y aplicación intraoperatoria de mitomicina C al 0.04 % durante 90 segundos con lavado abundante.\n3. Disección escleral profunda, sinusotomía, trabeculectomía ab externo y cierre de tapete escleral y conjuntiva con nylon 10-0 en puntos separados.\n4. Paracentesis en meridianos 3 y 9, viscoelástico en cámara anterior, capsulorrexis circular continua con quistótomo e incisión principal con cuchillete de 2.75 mm en meridiano 12.\n5. Hidrodisección, hidrodelineación, facoemulsificación por técnica quick chop, extracción de epinúcleo e irrigación-aspiración bimanual.\n6. Implante en saco capsular de LIO plegable de una pieza (constante A: {{constante_a}}, poder: {{poder_lio}}), lavado de viscoelástico, hidratación de incisiones y verificación de hermeticidad.\n7. Instilación intraoperatoria y protección ocular. Procedimiento sin complicaciones.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo operado",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo"
+            ]
+          },
+          {
+            "id": "constante_a",
+            "label": "Constante A del LIO",
+            "type": "text",
+            "defaultValue": "118.4"
+          },
+          {
+            "id": "poder_lio",
+            "label": "Poder del LIO (D)",
+            "type": "text",
+            "defaultValue": "+21.0 D"
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "proc_iridoplastia_laser",
+        "catalogType": "07_descripcion_procedimiento",
+        "category": "A",
+        "group": "Láser",
+        "label": "Descripción de procedimiento — Iridoplastia periférica con láser",
+        "body": "Descripción de procedimiento — Iridoplastia periférica láser en {{ojo}}:\n1. Instilación de anestesia tópica y colocación de lente de contacto para iridoplastia.\n2. Parámetros láser aplicados en la periferia iridiana: tamaño {{tamano_micras}}, tiempo {{tiempo_seg}}, potencia {{poder_mw}}, cantidad de disparos {{disparos}}.\n3. Se observa contracción efectiva del estroma periférico del iris con apertura del ángulo camerular en los cuadrantes tratados.\n4. Retiro de lente de contacto. Procedimiento ambulatorio bien tolerado y sin complicaciones.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo tratado",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "tamano_micras",
+            "label": "Tamaño del disparo",
+            "type": "text",
+            "defaultValue": "500 micras"
+          },
+          {
+            "id": "tiempo_seg",
+            "label": "Duración del pulso",
+            "type": "text",
+            "defaultValue": "0.2 segundos"
+          },
+          {
+            "id": "poder_mw",
+            "label": "Potencia (mW)",
+            "type": "text",
+            "defaultValue": "300 mW"
+          },
+          {
+            "id": "disparos",
+            "label": "Cantidad de disparos",
+            "type": "text",
+            "defaultValue": "24"
           }
         ],
         "renderer": "template"
@@ -2030,6 +2876,60 @@
               "puntos separados de nylon 10-0",
               "adhesivo tisular de fibrina",
               "sutura continua de poliglactina 8-0"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "proc_ptosis_aponeurosis",
+        "catalogType": "07_descripcion_procedimiento",
+        "category": "A",
+        "group": "Párpados",
+        "label": "Descripción quirúrgica — Corrección de ptosis palpebral (aponeurosis del elevador)",
+        "body": "Descripción quirúrgica — Corrección de ptosis palpebral por resección externa de la aponeurosis en {{ojo}}:\n1. Marcación de pliegue palpebral superior, anestesia tópica, asepsia y antisepsia con yodopovidona e infiltración de anestésico local.\n2. Incisión cutánea en pliegue marcado y disección por planos hasta identificar la aponeurosis del músculo elevador del párpado superior.\n3. Disección de lamela anterior y posterior hasta la base de implantación de las pestañas y resección controlada de la aponeurosis hasta grasa orbitaria.\n4. Sutura de la aponeurosis del elevador al tarso con Vicryl 7-0 en tres puntos separados, verificando altura y contorno palpebral.\n5. Cierre de piel con Prolene 6-0 continuo, aplicación de ungüento oftálmico y oclusión compresiva. Procedimiento sin complicaciones.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Lateralidad",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "proc_trabeculectomia_filtrante",
+        "catalogType": "07_descripcion_procedimiento",
+        "category": "A",
+        "group": "Glaucoma",
+        "label": "Descripción quirúrgica — Cirugía filtrante de glaucoma (trabeculectomía)",
+        "body": "Descripción quirúrgica — Cirugía filtrante de glaucoma en {{ojo}}:\n1. Lavado de manos quirúrgico, asepsia y antisepsia con yodopovidona al 5 %, aislamiento de pestañas y colocación de campos estériles.\n2. Colocación de blefaróstato en {{ojo}}, peritomía conjuntival base fórnix superior y hemostasia cuidadosa.\n3. Diseño de tapete escleral superficial y aplicación intraoperatoria de mitomicina C al 0.04 % durante {{tiempo_mmc}} con lavado posterior abundante.\n4. Disección escleral profunda, sinusotomía y trabeculectomía ab externo.\n5. Verificación de filtración adecuada y cierre de tapete escleral y conjuntiva con nylon 10-0 en puntos separados.\n6. Instilación intraoperatoria y protección ocular. Procedimiento sin complicaciones.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo operado",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo"
+            ]
+          },
+          {
+            "id": "tiempo_mmc",
+            "label": "Tiempo de mitomicina C 0.04 %",
+            "type": "select",
+            "defaultValue": "90 segundos",
+            "options": [
+              "60 segundos",
+              "90 segundos",
+              "120 segundos"
             ]
           }
         ],
@@ -2298,6 +3198,60 @@
               "ojo derecho",
               "ojo izquierdo",
               "ambos ojos"
+            ]
+          }
+        ],
+        "renderer": "template"
+      },
+      {
+        "id": "rx_higiene_espuma_palpebral",
+        "catalogType": "08_formulacion_medica",
+        "category": "A",
+        "group": "Higiene palpebral",
+        "label": "Formulación — Higiene palpebral (espuma o gel oftálmico)",
+        "body": "- {{producto}}. Lavar suavemente párpados y pestañas de {{ojo}} {{frecuencia}}, enjuagando según indicación del producto. Cantidad: {{cantidad}}.",
+        "variables": [
+          {
+            "id": "producto",
+            "label": "Limpiador palpebral",
+            "type": "select",
+            "defaultValue": "Frex-Clean espuma limpiadora palpebral",
+            "options": [
+              "Frex-Clean espuma limpiadora palpebral",
+              "Blephagel gel oftálmico limpiador",
+              "Sprainer espuma limpiadora palpebral"
+            ]
+          },
+          {
+            "id": "frecuencia",
+            "label": "Frecuencia de lavado",
+            "type": "select",
+            "defaultValue": "dos o tres veces a la semana",
+            "options": [
+              "una vez al día en la noche",
+              "dos veces al día (mañana y noche)",
+              "dos o tres veces a la semana"
+            ]
+          },
+          {
+            "id": "ojo",
+            "label": "Área de aplicación",
+            "type": "select",
+            "defaultValue": "ambos ojos",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          },
+          {
+            "id": "cantidad",
+            "label": "Cantidad formulada",
+            "type": "select",
+            "defaultValue": "un (1) frasco / tubo",
+            "options": [
+              "un (1) frasco / tubo",
+              "dos (2) frascos / tubos"
             ]
           }
         ],
