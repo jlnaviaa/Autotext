@@ -7,6 +7,8 @@ group: "Glaucoma"
 vars:
   - {"id":"ojo","label":"Ojo operado","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo"]}
   - {"id":"tiempo_mmc","label":"Tiempo de mitomicina C 0.04 %","type":"select","defaultValue":"90 segundos","options":["60 segundos","90 segundos","120 segundos"]}
+siteSection: procedimientos
+source: google_sites
 ---
 Descripción quirúrgica — Cirugía filtrante de glaucoma en {{ojo}}:
 1. Lavado de manos quirúrgico, asepsia y antisepsia con yodopovidona al 5 %, aislamiento de pestañas y colocación de campos estériles.

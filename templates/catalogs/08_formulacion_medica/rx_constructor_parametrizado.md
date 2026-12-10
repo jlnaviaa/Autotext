@@ -17,5 +17,7 @@ vars:
   - {"id":"via_ojo","label":"Vía / ojo","type":"select","defaultValue":"en ambos ojos","options":["en ambos ojos","en ojo derecho","en ojo izquierdo","en ojo operado","vía oral"]}
   - {"id":"duracion","label":"Duración","type":"combobox","defaultValue":"durante 3 meses","options":["durante 7 días","durante 15 días","durante 1 mes","durante 3 meses"]}
   - {"id":"nota_uso","label":"Nota","type":"text","defaultValue":"Espaciar 10 minutos si coinciden colirios."}
+siteSection: consulta_medicamentos
+source: google_sites
 ---
 {{nombre_medicamento}} {{concentracion}}, {{forma_farmaceutica}}, {{presentacion}}, cantidad {{cantidad}}. {{dosis}} cada {{frecuencia}} {{tipo_frecuencia}} {{via_ojo}} {{duracion}}. {{nota_uso}}

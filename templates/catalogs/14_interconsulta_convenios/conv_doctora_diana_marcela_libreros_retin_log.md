@@ -5,6 +5,8 @@ title: "Convenio — Doctora Diana Marcela Libreros, Retinóloga"
 category: A
 group: "Especialistas aliados"
 vars: []
+siteSection: consulta_convenios
+source: google_sites
 ---
 Convenio / direccionamiento — Doctora Diana Marcela Libreros, Retinóloga:
 - Horarios de atención: lunes a viernes: 8:00 a.m. – 6:00 p.m.

@@ -10,6 +10,8 @@ vars:
   - {"id":"tiempo_seg","label":"Duración del pulso","type":"text","defaultValue":"0.2 segundos"}
   - {"id":"poder_mw","label":"Potencia (mW)","type":"text","defaultValue":"300 mW"}
   - {"id":"disparos","label":"Cantidad de disparos","type":"text","defaultValue":"24"}
+siteSection: procedimientos
+source: google_sites
 ---
 Descripción de procedimiento — Iridoplastia periférica láser en {{ojo}}:
 1. Instilación de anestesia tópica y colocación de lente de contacto para iridoplastia.

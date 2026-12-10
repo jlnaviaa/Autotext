@@ -6,6 +6,8 @@ category: B
 group: "Postoperatorias refractiva"
 vars:
   - {"id":"ojo_intervenido","label":"Ojo","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+siteSection: recomendaciones
+source: google_sites
 ---
 Recomendaciones posteriores a cirugía refractiva LASIK y PRK en {{ojo_intervenido}}
 No frotar los párpados ni presionar la córnea de OD ni OI durante treinta (30) días; utilice siempre pañuelos desechables secos y no pañuelos de tela.

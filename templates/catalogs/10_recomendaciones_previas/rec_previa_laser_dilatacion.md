@@ -6,6 +6,8 @@ category: B
 group: "Pre-procedimiento láser"
 vars:
   - {"id":"ojo_intervenido","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+siteSection: recomendaciones
+source: google_sites
 ---
 Recomendaciones previas al procedimiento láser ({{ojo_intervenido}}):
 - No requiere ayuno; puede ingerir sus alimentos habituales antes de la cita.

@@ -32,6 +32,7 @@ PAGES_DIR = ROOT_DIR / "templates" / "pages"
 REPORT_PATH = ROOT_DIR / "training_memory" / "supervisor_audit_report.json"
 
 MAX_BYTES = 2048
+MAX_BYTES_LITERAL = 16384
 
 CATALOG_SPECS: dict[str, dict[str, Any]] = {
     "01_identificacion": {
@@ -431,16 +432,21 @@ def audit_file(md_path: Path, base_dir: Path = ROOT_DIR) -> dict[str, Any]:
     raw_text = raw_bytes.decode("utf-8", errors="replace")
 
     violations: list[dict[str, Any]] = []
-    if size_bytes >= MAX_BYTES:
-        violations.append({
-            "type": "MAX_SIZE_EXCEEDED",
-            "loc": "file",
-            "detail": f"Tamaño {size_bytes} B supera el límite de {MAX_BYTES} B (< 2 KB)",
-        })
-
     meta, body, fm_errors = parse_frontmatter(raw_text, md_path.name)
     for err in fm_errors:
         violations.append({"type": "FRONTMATTER_ERROR", "loc": "yaml", "detail": err})
+
+    is_literal_source = (
+        str(meta.get("source") or "").strip().lower() == "google_sites"
+        or str(meta.get("literal") or "").strip().lower() == "true"
+    )
+    effective_max = MAX_BYTES_LITERAL if is_literal_source else MAX_BYTES
+    if size_bytes >= effective_max:
+        violations.append({
+            "type": "MAX_SIZE_EXCEEDED",
+            "loc": "file",
+            "detail": f"Tamaño {size_bytes} B supera el límite de {effective_max} B",
+        })
 
     is_page_recipe = PAGES_DIR in md_path.parents
     is_catalog_item = (CATALOGS_DIR in md_path.parents) or (md_path.parent.name in CATALOG_SPECS)

@@ -9,6 +9,8 @@ vars:
   - {"id":"av_control","label":"AV de control","type":"text","defaultValue":"20/25"}
   - {"id":"hallazgo_segmento","label":"Hallazgo principal en biomicroscopía","type":"select","defaultValue":"LIO en cámara posterior centrado, sin células en cámara anterior","options":["LIO en cámara posterior centrado, sin células en cámara anterior","injerto conjuntival adherido y lecho donante normal","ampolla filtrante formada, cámara anterior amplia y limpia"]}
   - {"id":"nota_pio","label":"Registro de PIO","type":"select","defaultValue":"No se toma PIO por posoperatorio mediato.","options":["No se toma PIO por posoperatorio mediato.","PIO normal a la tonometría de control."]}
+siteSection: consulta_postoperatorio
+source: google_sites
 ---
 Examen oftalmológico en {{ojo}}:
 - Agudeza visual (AV): {{av_control}}.

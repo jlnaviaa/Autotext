@@ -8,6 +8,8 @@ vars:
   - {"id":"ojo","label":"Ojo operado","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo"]}
   - {"id":"constante_a","label":"Constante A del LIO","type":"text","defaultValue":"118.4"}
   - {"id":"poder_lio","label":"Poder del LIO (D)","type":"text","defaultValue":"+21.0 D"}
+siteSection: procedimientos
+source: google_sites
 ---
 Descripción quirúrgica — Cirugía filtrante combinada con facoemulsificación e implante de LIO en {{ojo}}:
 1. Lavado de manos, asepsia y antisepsia con yodopovidona al 5 %, aislamiento de pestañas, campos estériles y blefaróstato en {{ojo}}.

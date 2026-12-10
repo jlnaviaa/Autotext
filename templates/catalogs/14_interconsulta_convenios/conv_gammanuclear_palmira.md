@@ -5,6 +5,8 @@ title: "Convenio — Gammanuclear - Palmira"
 category: A
 group: "Centros y líneas de atención"
 vars: []
+siteSection: consulta_convenios
+source: google_sites
 ---
 Convenio / direccionamiento — Gammanuclear - Palmira:
 - Dirección: Calle 44 #30-92

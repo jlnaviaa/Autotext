@@ -6,6 +6,8 @@ category: A
 group: "Superficie ocular"
 vars:
   - {"id":"lateralidad","label":"Lateralidad","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+siteSection: consulta_patologia
+source: google_sites
 ---
 Impresión diagnóstica: H118 Disfunción de la película lagrimal en {{lateralidad}}.
 Análisis clínico: Deficiencia acuosa/evaporativa con tiempo de ruptura lagrimal reducido y epiteliopatía punteada leve; se indica soporte lubricante y ajuste ergonómico.

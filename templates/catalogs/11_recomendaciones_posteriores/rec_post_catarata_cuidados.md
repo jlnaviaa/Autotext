@@ -6,6 +6,8 @@ category: B
 group: "Postoperatorias catarata"
 vars:
   - {"id":"ojo_intervenido","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+siteSection: recomendaciones
+source: google_sites
 ---
 Recomendaciones posteriores a cirugía de catarata ({{ojo_intervenido}}):
 - Traer al control posoperatorio los documentos entregados el día de la cirugía y asegurarse de que todo colirio que inicie sea nuevo (sin abrir previamente), previo lavado estricto de manos.

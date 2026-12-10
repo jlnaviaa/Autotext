@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-09",
+  "conversation_id": "383fab5a-15f1-425b-a14e-26f5815672ca",
+  "purpose": "Micro-tareas atómicas (M1..M5) para eliminar duplicados en AutoText v14, restaurar la fidelidad literal completa de los textos cotidianos de https://sites.google.com/view/jlnaviaa-md (sin truncar por tamaño) y añadir filtro rápido por secciones cotidianas en CatalogPickerPane.tsx. Siempre disponible en session-init.",
+  "protected_do_not_modify": [
+    "templates/pages/ADULTO_PLANTILLA.md",
+    "templates/components/*",
+    "ef_perfil_adulto_completo"
+  ],
+  "next_atomic_task": "M3B: Extraer 5 PDFs de Recomendaciones (Drive) con parser PDF local / md_convert + LEGION :11434, o saltar directo a M4 (filtro rápido por secciones cotidianas de Google Sites en build_modular.py + CatalogPickerPane.tsx)",
+  "microtasks_status": {
+    "M1_roadmap_size_policy_and_dedup": "done",
+    "M2_literal_fidelity_consulta": "done",
+    "M3A_literal_consent_and_tag_proc_recs": "done",
+    "M3B_extract_5_drive_pdfs_local": "pending",
+    "M4_ui_google_sites_sections_filter": "pending",
+    "M5_build_pwa_audit_sync_and_push": "pending"
+  },
+  "removed_duplicates_m1": [
+    "05_analisis_diagnostico/analisis_cirugia_catarata_lio.md",
+    "05_analisis_diagnostico/analisis_cirugia_superficie_anexos.md",
+    "05_analisis_diagnostico/analisis_consulta_seguimiento.md",
+    "05_analisis_diagnostico/analisis_procedimiento_laser.md",
+    "06_consentimiento_informado/consentimiento_catarata.md",
+    "06_consentimiento_informado/consentimiento_glaucoma_estrabismo.md",
+    "08_formulacion_medica/rx_blefaritis_chalazion.md"
+  ],
+  "google_sites_sections_ui": [
+    "consulta_plantillas",
+    "consulta_patologia",
+    "consulta_postoperatorio",
+    "consulta_prequirurgico",
+    "consulta_medicamentos",
+    "consulta_convenios",
+    "procedimientos",
+    "consentimiento",
+    "recomendaciones"
+  ]
+}

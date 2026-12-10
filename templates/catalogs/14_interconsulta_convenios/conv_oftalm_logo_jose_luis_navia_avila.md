@@ -5,6 +5,8 @@ title: "Convenio — Oftalmólogo Jose Luis Navia Avila"
 category: A
 group: "Centros y líneas de atención"
 vars: []
+siteSection: consulta_convenios
+source: google_sites
 ---
 Convenio / direccionamiento — Oftalmólogo Jose Luis Navia Avila:
 - Servicio: Especialista en Oftalmología

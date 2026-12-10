@@ -1,17 +1,27 @@
 ---
 id: antecedentes_sistemicos_oftalmologicos
 catalog: 02_anamnesis_antecedentes
-title: "Antecedentes sistémicos y oftalmológicos relevantes"
+title: "Antecedentes (plantilla cotidiana)"
 category: A
-group: "Antecedentes"
+group: "Plantillas"
+siteSection: consulta_plantillas
+source: google_sites
 vars:
-  - {"id":"ant_sistemicos","label":"Patológicos sistémicos","type":"text","defaultValue":"Niega HTA, DM2, cardiopatías o enfermedades autoinmunes."}
-  - {"id":"ant_riesgo_quirurgico","label":"Fármacos sistémicos de riesgo ocular","type":"text","defaultValue":"Niega uso de anticoagulantes, antiagregantes o antagonistas alfa-1 (tamsulosina / riesgo de IFIS)."}
-  - {"id":"ant_alergicos","label":"Alérgicos","type":"text","defaultValue":"Niega alergias medicamentosas o alimentarias conocidas."}
-  - {"id":"ant_oculares","label":"Oftalmológicos y familiares","type":"text","defaultValue":"Niega cirugías oculares previas, procedimientos láser, trauma ocular o antecedente familiar de glaucoma."}
+  - {"id":"patologicos","label":"Patológicos","type":"text","defaultValue":"Niega."}
+  - {"id":"ant_cx","label":"Quirúrgicos","type":"text","defaultValue":"Niega."}
+  - {"id":"oculares","label":"Oculares","type":"text","defaultValue":"Niega."}
+  - {"id":"refraccion_uso","label":"Refracción en uso","type":"text","defaultValue":"No usa."}
+  - {"id":"medicamentos_uso","label":"Medicamentos en uso","type":"text","defaultValue":"Niega."}
+  - {"id":"toxicos","label":"Tóxicos","type":"text","defaultValue":"Niega."}
+  - {"id":"alergicos","label":"Alérgicos","type":"text","defaultValue":"Niega."}
+  - {"id":"familiares","label":"Familiares","type":"text","defaultValue":"Niega."}
 ---
-Antecedentes personales y oculares:
-- Sistémicos: {{ant_sistemicos}}
-- Riesgo farmacológico quirúrgico: {{ant_riesgo_quirurgico}}
-- Alérgicos: {{ant_alergicos}}
-- Oftalmológicos y familiares: {{ant_oculares}}
+Antecedentes:
+- Patológicos: {{patologicos}}
+- Quirúrgicos: {{ant_cx}}
+- Oculares: {{oculares}}
+- Refracción en uso: {{refraccion_uso}}
+- Medicamentos en uso: {{medicamentos_uso}}
+- Tóxicos: {{toxicos}}
+- Alérgicos: {{alergicos}}
+- Familiares: {{familiares}}

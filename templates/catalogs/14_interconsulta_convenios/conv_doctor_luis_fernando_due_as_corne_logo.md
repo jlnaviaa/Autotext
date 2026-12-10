@@ -5,6 +5,8 @@ title: "Convenio — Doctor Luis Fernando Dueñas, Corneólogo"
 category: A
 group: "Especialistas aliados"
 vars: []
+siteSection: consulta_convenios
+source: google_sites
 ---
 Convenio / direccionamiento — Doctor Luis Fernando Dueñas, Corneólogo:
 - Horarios de atención: lunes a viernes: 8:00 a.m. – 6:00 p.m.

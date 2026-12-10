@@ -6,6 +6,8 @@ category: B
 group: "Postoperatorias superficie"
 vars:
   - {"id":"ojo_intervenido","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+siteSection: recomendaciones
+source: google_sites
 ---
 Recomendaciones posteriores a cirugía de pterigión ({{ojo_intervenido}}):
 - Mantener higiene estricta de manos antes de instilar su tratamiento tópico formulado, evitando que la punta del frasco toque las pestañas o los párpados.

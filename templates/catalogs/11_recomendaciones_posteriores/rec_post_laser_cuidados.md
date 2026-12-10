@@ -6,6 +6,8 @@ category: B
 group: "Postoperatorias láser"
 vars:
   - {"id":"ojo_intervenido","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+siteSection: recomendaciones
+source: google_sites
 ---
 Recomendaciones posteriores a procedimiento láser ({{ojo_intervenido}}):
 - Durante las primeras 24 a 48 horas puede notar visión levemente borrosa por deslumbramiento o pequeñas manchas móviles transitorias que disminuyen progresivamente.

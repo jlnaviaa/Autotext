@@ -5,6 +5,8 @@ title: "Convenio — Centro Médico Imbanaco"
 category: A
 group: "Centros y líneas de atención"
 vars: []
+siteSection: consulta_convenios
+source: google_sites
 ---
 Convenio / direccionamiento — Centro Médico Imbanaco:
 - Servicio: Unidad de Oftalmología

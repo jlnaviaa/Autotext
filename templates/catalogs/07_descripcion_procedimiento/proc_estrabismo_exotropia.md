@@ -9,6 +9,8 @@ vars:
   - {"id":"ojo","label":"Lateralidad","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
   - {"id":"mm_retro_rl","label":"Retroinserción recto lateral (mm)","type":"text","defaultValue":"7.0"}
   - {"id":"paso_rm","label":"Resección de recto medio (si unilateral)","type":"select","defaultValue":"Sin intervención sobre recto medio (cirugía simétrica bilateral).","options":["Sin intervención sobre recto medio (cirugía simétrica bilateral).","Peritomía nasal, reparo de recto medio con Vicryl 6-0, resección y reinserción a su inserción original."]}
+siteSection: procedimientos
+source: google_sites
 ---
 Descripción quirúrgica — Corrección de exotropía en {{ojo}}:
 1. Bajo {{anestesia}}, asepsia, antisepsia y colocación de campos estériles.

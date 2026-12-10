@@ -1,19 +1,29 @@
 ---
 id: ef_perfil_lactante
 catalog: 03_examen_fisico
-title: "Examen físico oftalmológico — Lactante (1 a 23 meses)"
+title: "Plantilla lactante — Examen oftalmológico"
 category: A
-group: "Perfiles por edad"
+group: "Plantillas por edad"
+siteSection: consulta_plantillas
+source: google_sites
 vars:
-  - {"id":"fijacion_lactante","label":"Fijación y seguimiento AO","type":"text","defaultValue":"Fija, centra y mantiene en ambos ojos; sigue objetos luminosos y rostros."}
-  - {"id":"hirschberg_lactante","label":"Balance muscular (Hirschberg)","type":"text","defaultValue":"Ortotropía con reflejo corneal centrado y MOE conservados."}
-  - {"id":"seg_ant_lactante","label":"Segmento anterior y anexos AO","type":"text","defaultValue":"Anexos sanos, menisco lagrimal normal, córneas transparentes y cristalinos claros."}
-  - {"id":"retinoscopia_lactante","label":"Retinoscopía bajo cicloplejía AO","type":"text","defaultValue":"OD +1.50 esfera / OI +1.50 esfera."}
-  - {"id":"fondo_lactante","label":"Fondo de ojo AO","type":"text","defaultValue":"Medios claros, papilas normales con excavación 0.2, máculas con brillo foveolar presente y retinas aplicadas."}
+  - {"id":"ext_od","label":"Examen externo OD","type":"text","defaultValue":"Sin alteraciones."}
+  - {"id":"ext_oi","label":"Examen externo OI","type":"text","defaultValue":"Sin alteraciones."}
+  - {"id":"cris_od","label":"Cristalino OD","type":"text","defaultValue":"Cristalino claro en posición anatómica."}
+  - {"id":"cris_oi","label":"Cristalino OI","type":"text","defaultValue":"Cristalino claro en posición anatómica."}
+  - {"id":"exc_od","label":"Excavación OD","type":"text","defaultValue":"0.2"}
+  - {"id":"exc_oi","label":"Excavación OI","type":"text","defaultValue":"0.2"}
 ---
-Examen oftalmológico del lactante:
-- Comportamiento visual: {{fijacion_lactante}}
-- Motilidad ocular: {{hirschberg_lactante}}
-- Segmento anterior: {{seg_ant_lactante}}
-- Retinoscopía: {{retinoscopia_lactante}}
-- Polo posterior: {{fondo_lactante}}
+Examen oftalmológico (plantilla lactante):
+- Agudeza visual lejos sin corrección (AVSC): fija, sigue y mantiene.
+- Examen externo AO: bordes palpebrales normales, puntos lagrimales bien, pestañas normales.
+  - OD: {{ext_od}}
+  - OI: {{ext_oi}}
+- Movimientos extraoculares (MOE): Hirschberg centrado. Cover test negativo.
+- Biomicroscopía AO: conjuntiva sana, córnea transparente, cámara anterior formada y amplia, iris normal.
+  - OD: {{cris_od}}
+  - OI: {{cris_oi}}
+- Fondo de ojo AO: vítreo transparente, retina adherida, disco de aspecto normal, vasculatura sana.
+  - OD excavación: {{exc_od}}
+  - OI excavación: {{exc_oi}}
+- Presión intraocular (PIO): no se toma por edad del paciente.

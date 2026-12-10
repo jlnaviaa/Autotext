@@ -5,6 +5,8 @@ title: "Medidas no farmacológicas — Hábitos saludables en glaucoma y miodeso
 category: A
 group: "Glaucoma y vítreo"
 vars: []
+siteSection: recomendaciones
+source: google_sites
 ---
 Recomendaciones generales de seguimiento crónico:
 - Mantener actividad física aeróbica moderada y regular, evitando maniobras de Valsalva prolongadas o posturas invertidas sostenidas.

@@ -5,6 +5,8 @@ title: "Medidas no farmacológicas — Blefaritis y disfunción de glándulas de
 category: A
 group: "Párpados y superficie"
 vars: []
+siteSection: recomendaciones
+source: google_sites
 ---
 Recomendaciones de autocuidado palpebral:
 - Aplicar compresas tibias limpias sobre los párpados cerrados durante 5 a 8 minutos para fluidificar la secreción meibomiana.

@@ -5,6 +5,8 @@ title: "Convenio — Tecnióptica Chipichape"
 category: A
 group: "Ópticas en convenio"
 vars: []
+siteSection: consulta_convenios
+source: google_sites
 ---
 Convenio / direccionamiento — Tecnióptica Chipichape:
 - Servicio: Optometría y Ortóptica

@@ -5,6 +5,8 @@ title: "Convenio — Óptica Gran Colombia"
 category: A
 group: "Ópticas en convenio"
 vars: []
+siteSection: consulta_convenios
+source: google_sites
 ---
 Convenio / direccionamiento — Óptica Gran Colombia:
 - Servicio: Optometría

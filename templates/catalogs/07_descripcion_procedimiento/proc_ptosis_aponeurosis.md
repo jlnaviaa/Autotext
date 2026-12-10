@@ -6,6 +6,8 @@ category: A
 group: "Párpados"
 vars:
   - {"id":"ojo","label":"Lateralidad","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+siteSection: procedimientos
+source: google_sites
 ---
 Descripción quirúrgica — Corrección de ptosis palpebral por resección externa de la aponeurosis en {{ojo}}:
 1. Marcación de pliegue palpebral superior, anestesia tópica, asepsia y antisepsia con yodopovidona e infiltración de anestésico local.

@@ -6,6 +6,8 @@ category: B
 group: "Prequirúrgicas"
 vars:
   - {"id":"ojo_intervenido","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+siteSection: recomendaciones
+source: google_sites
 ---
 Recomendaciones previas a su cirugía ocular ({{ojo_intervenido}}):
 - Asistir en ayuno completo según la indicación del servicio de anestesiología y presentarse con un adulto responsable disponible durante toda la jornada.

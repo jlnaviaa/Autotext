@@ -3,8 +3,8 @@
   "context_language": "en",
   "project_name": "Autotext",
   "phase": "production",
-  "updated_at": "2026-12-08",
-  "active_conversation_id": "c2a2c10a-1f9e-4d98-bbf4-f58bde8b9b87",
+  "updated_at": "2026-12-09",
+  "active_conversation_id": "383fab5a-15f1-425b-a14e-26f5815672ca",
   "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
   "purpose": "Self-contained HTML & React+PWA clinical template generator for ophthalmology: v13 stable on main, v14 2-column modular composer on feature/react-v14 with 14 independent clinical catalogs (<2 KB .md files), editable LIO combobox, Plantilla_Verum.svg print watermark, and OpenClaw (:18799 -> LEGION :11434) sentence-case & catalog-purity curator supervised by AGY via Tier 0 JSON reports.",
   "key_files": {

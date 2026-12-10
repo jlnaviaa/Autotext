@@ -9,6 +9,8 @@ vars:
   - {"id":"ojo","label":"Lateralidad","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
   - {"id":"mm_retro_rm","label":"Retroinserción recto medio (mm)","type":"text","defaultValue":"5.0"}
   - {"id":"paso_rl","label":"Resección de recto lateral (si unilateral)","type":"select","defaultValue":"Sin intervención sobre recto lateral (cirugía simétrica bilateral).","options":["Sin intervención sobre recto lateral (cirugía simétrica bilateral).","Peritomía temporal, reparo de recto lateral con Vicryl 6-0, resección y reinserción a su inserción original."]}
+siteSection: procedimientos
+source: google_sites
 ---
 Descripción quirúrgica — Corrección de endotropía en {{ojo}}:
 1. Bajo {{anestesia}}, asepsia, antisepsia y colocación de campos estériles.

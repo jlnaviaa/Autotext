@@ -5,6 +5,8 @@ title: "Medidas no farmacológicas — Ojo seco y ergonomía visual en pantallas
 category: A
 group: "Superficie ocular"
 vars: []
+siteSection: recomendaciones
+source: google_sites
 ---
 Recomendaciones de higiene visual y ambiental:
 - Aplicar la regla 20-20-20 durante el trabajo en pantallas: cada 20 minutos enfocar a 6 metros de distancia durante 20 segundos realizando parpadeo completo consciente.
