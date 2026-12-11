@@ -4,11 +4,11 @@ description: Generador de Plantillas de Texto HTML Autocontenidas para documenta
 ---
 
 ## Estado Actual (snapshot)
-- **Fase**: produccion (v13 en main intacto; v14 con 14 catalogos + LIO editable + marca de agua OK en feature/react-v14)
-- **Ultimo cambio**: 2026-12-08
-- **Proximo paso**: Validar AutoText v14 en consulta real y ampliar fichas .md (<2 KB) curadas por OpenClaw (:18799 -> LEGION :11434)
+- **Fase**: produccion (v13 en main intacto; v14 con 123/123 catalogos M1-M5 + 9 filtros Google Sites + OpenClaw sincronizado en feature/react-v14)
+- **Ultimo cambio**: 2026-12-10
+- **Proximo paso**: Desacoplar AutoText v14 en nuevo proyecto independiente autotext_component (dejando v13 congelado en maintenance) y validar v14 en consulta real
 - **Bloqueadores**: ninguno
-- **Conversacion activa**: [c2a2c10a](conversation://c2a2c10a-1f9e-4d98-bbf4-f58bde8b9b87)
+- **Conversacion activa**: [753d6112](conversation://753d6112-56df-4330-9c90-444efe48ef35)
 
 ## Flujo de Trabajo
 1. Usuario aporta borrador en `.txt` o edita en `Autotext_Final.html`.

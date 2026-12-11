@@ -3,8 +3,8 @@
   "context_language": "en",
   "project_name": "Autotext",
   "phase": "production",
-  "updated_at": "2026-12-09",
-  "active_conversation_id": "383fab5a-15f1-425b-a14e-26f5815672ca",
+  "updated_at": "2026-12-10",
+  "active_conversation_id": "753d6112-56df-4330-9c90-444efe48ef35",
   "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
   "purpose": "Self-contained HTML & React+PWA clinical template generator for ophthalmology: v13 stable on main, v14 2-column modular composer on feature/react-v14 with 14 independent clinical catalogs (<2 KB .md files), editable LIO combobox, Plantilla_Verum.svg print watermark, and OpenClaw (:18799 -> LEGION :11434) sentence-case & catalog-purity curator supervised by AGY via Tier 0 JSON reports.",
   "key_files": {
@@ -50,8 +50,8 @@
     "STRAT-08: Offline Parity & GitHub Pages Dual Push"
   ],
   "next_steps": [
-    "Validate AutoText v14 (14 clinical catalogs, editable LIO combobox, and Plantilla_Verum.svg print watermark) in real clinical consultation workflow",
-    "Expand additional <2 KB .md entries across templates/catalogs/01..14/ curated via OpenClaw (:18799 -> LEGION :11434) and supervised via supervisor_audit_report.json",
-    "Stage AutoText v14 PWA offline build before merging feature/react-v14 into main (v13-stable preserved)"
+    "Decouple AutoText v14 (feature/react-v14) into standalone project autotext_component (clean main, sole owner of 14 catalogs + OpenClaw) and freeze Autotext v13 in maintenance mode",
+    "Validate AutoText v14 (123/123 literal M1-M5 catalogs, 9 Google Sites quick-filter pills, editable LIO combobox, and Plantilla_Verum.svg print watermark) in real clinical consultation workflow",
+    "Edit and expand catalog .md files via OpenClaw (:18799 -> LEGION :11434) using updated OPENCLAW_PROMPT_CURADOR.md"
   ]
 }
