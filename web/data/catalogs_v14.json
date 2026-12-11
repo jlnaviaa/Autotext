@@ -1,7 +1,7 @@
 {
   "schemaVersion": "14.1",
   "catalogCount": 14,
-  "itemCount": 118,
+  "itemCount": 111,
   "catalogs": {
     "01_identificacion": [
       {
@@ -98,36 +98,62 @@
         "id": "antecedentes_sistemicos_oftalmologicos",
         "catalogType": "02_anamnesis_antecedentes",
         "category": "A",
-        "group": "Antecedentes",
-        "label": "Antecedentes sistémicos y oftalmológicos relevantes",
-        "body": "Antecedentes personales y oculares:\n- Sistémicos: {{ant_sistemicos}}\n- Riesgo farmacológico quirúrgico: {{ant_riesgo_quirurgico}}\n- Alérgicos: {{ant_alergicos}}\n- Oftalmológicos y familiares: {{ant_oculares}}",
+        "group": "Plantillas",
+        "label": "Antecedentes (plantilla cotidiana)",
+        "body": "Antecedentes:\n- Patológicos: {{patologicos}}\n- Quirúrgicos: {{ant_cx}}\n- Oculares: {{oculares}}\n- Refracción en uso: {{refraccion_uso}}\n- Medicamentos en uso: {{medicamentos_uso}}\n- Tóxicos: {{toxicos}}\n- Alérgicos: {{alergicos}}\n- Familiares: {{familiares}}",
         "variables": [
           {
-            "id": "ant_sistemicos",
-            "label": "Patológicos sistémicos",
+            "id": "patologicos",
+            "label": "Patológicos",
             "type": "text",
-            "defaultValue": "Niega HTA, DM2, cardiopatías o enfermedades autoinmunes."
+            "defaultValue": "Niega."
           },
           {
-            "id": "ant_riesgo_quirurgico",
-            "label": "Fármacos sistémicos de riesgo ocular",
+            "id": "ant_cx",
+            "label": "Quirúrgicos",
             "type": "text",
-            "defaultValue": "Niega uso de anticoagulantes, antiagregantes o antagonistas alfa-1 (tamsulosina / riesgo de IFIS)."
+            "defaultValue": "Niega."
           },
           {
-            "id": "ant_alergicos",
+            "id": "oculares",
+            "label": "Oculares",
+            "type": "text",
+            "defaultValue": "Niega."
+          },
+          {
+            "id": "refraccion_uso",
+            "label": "Refracción en uso",
+            "type": "text",
+            "defaultValue": "No usa."
+          },
+          {
+            "id": "medicamentos_uso",
+            "label": "Medicamentos en uso",
+            "type": "text",
+            "defaultValue": "Niega."
+          },
+          {
+            "id": "toxicos",
+            "label": "Tóxicos",
+            "type": "text",
+            "defaultValue": "Niega."
+          },
+          {
+            "id": "alergicos",
             "label": "Alérgicos",
             "type": "text",
-            "defaultValue": "Niega alergias medicamentosas o alimentarias conocidas."
+            "defaultValue": "Niega."
           },
           {
-            "id": "ant_oculares",
-            "label": "Oftalmológicos y familiares",
+            "id": "familiares",
+            "label": "Familiares",
             "type": "text",
-            "defaultValue": "Niega cirugías oculares previas, procedimientos láser, trauma ocular o antecedente familiar de glaucoma."
+            "defaultValue": "Niega."
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_plantillas",
+        "source": "google_sites"
       },
       {
         "id": "motivo_enfermedad_actual",
@@ -513,7 +539,9 @@
             "defaultValue": "14"
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_plantillas",
+        "source": "google_sites"
       },
       {
         "id": "ef_agudeza_visual",
@@ -761,7 +789,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_postoperatorio",
+        "source": "google_sites"
       },
       {
         "id": "ef_examen_externo",
@@ -829,124 +859,160 @@
         "id": "ef_perfil_lactante",
         "catalogType": "03_examen_fisico",
         "category": "A",
-        "group": "Perfiles por edad",
-        "label": "Examen físico oftalmológico — Lactante (1 a 23 meses)",
-        "body": "Examen oftalmológico del lactante:\n- Comportamiento visual: {{fijacion_lactante}}\n- Motilidad ocular: {{hirschberg_lactante}}\n- Segmento anterior: {{seg_ant_lactante}}\n- Retinoscopía: {{retinoscopia_lactante}}\n- Polo posterior: {{fondo_lactante}}",
+        "group": "Plantillas por edad",
+        "label": "Plantilla lactante — Examen oftalmológico",
+        "body": "Examen oftalmológico (plantilla lactante):\n- Agudeza visual lejos sin corrección (AVSC): fija, sigue y mantiene.\n- Examen externo AO: bordes palpebrales normales, puntos lagrimales bien, pestañas normales.\n  - OD: {{ext_od}}\n  - OI: {{ext_oi}}\n- Movimientos extraoculares (MOE): Hirschberg centrado. Cover test negativo.\n- Biomicroscopía AO: conjuntiva sana, córnea transparente, cámara anterior formada y amplia, iris normal.\n  - OD: {{cris_od}}\n  - OI: {{cris_oi}}\n- Fondo de ojo AO: vítreo transparente, retina adherida, disco de aspecto normal, vasculatura sana.\n  - OD excavación: {{exc_od}}\n  - OI excavación: {{exc_oi}}\n- Presión intraocular (PIO): no se toma por edad del paciente.",
         "variables": [
           {
-            "id": "fijacion_lactante",
-            "label": "Fijación y seguimiento AO",
+            "id": "ext_od",
+            "label": "Examen externo OD",
             "type": "text",
-            "defaultValue": "Fija, centra y mantiene en ambos ojos; sigue objetos luminosos y rostros."
+            "defaultValue": "Sin alteraciones."
           },
           {
-            "id": "hirschberg_lactante",
-            "label": "Balance muscular (Hirschberg)",
+            "id": "ext_oi",
+            "label": "Examen externo OI",
             "type": "text",
-            "defaultValue": "Ortotropía con reflejo corneal centrado y MOE conservados."
+            "defaultValue": "Sin alteraciones."
           },
           {
-            "id": "seg_ant_lactante",
-            "label": "Segmento anterior y anexos AO",
+            "id": "cris_od",
+            "label": "Cristalino OD",
             "type": "text",
-            "defaultValue": "Anexos sanos, menisco lagrimal normal, córneas transparentes y cristalinos claros."
+            "defaultValue": "Cristalino claro en posición anatómica."
           },
           {
-            "id": "retinoscopia_lactante",
-            "label": "Retinoscopía bajo cicloplejía AO",
+            "id": "cris_oi",
+            "label": "Cristalino OI",
             "type": "text",
-            "defaultValue": "OD +1.50 esfera / OI +1.50 esfera."
+            "defaultValue": "Cristalino claro en posición anatómica."
           },
           {
-            "id": "fondo_lactante",
-            "label": "Fondo de ojo AO",
+            "id": "exc_od",
+            "label": "Excavación OD",
             "type": "text",
-            "defaultValue": "Medios claros, papilas normales con excavación 0.2, máculas con brillo foveolar presente y retinas aplicadas."
+            "defaultValue": "0.2"
+          },
+          {
+            "id": "exc_oi",
+            "label": "Excavación OI",
+            "type": "text",
+            "defaultValue": "0.2"
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_plantillas",
+        "source": "google_sites"
       },
       {
         "id": "ef_perfil_neonato",
         "catalogType": "03_examen_fisico",
         "category": "A",
-        "group": "Perfiles por edad",
-        "label": "Examen físico oftalmológico — Neonato (0 a 28 días)",
-        "body": "Examen oftalmológico neonatal:\n- Respuesta visual: {{reflejo_luz_ao}}\n- Anexos y vía lagrimal: {{anexos_neo}}\n- Biomicroscopía portátil: {{seg_ant_neo}}\n- Prueba de Bruckner: {{reflejo_rojo_ao}}\n- Fondo de ojo: {{fondo_neo}}",
+        "group": "Plantillas por edad",
+        "label": "Plantilla neonato — Examen oftalmológico",
+        "body": "Examen oftalmológico (plantilla neonato):\n- Agudeza visual AO: pupilas reactivas.\n- Examen externo AO: bordes palpebrales normales, puntos lagrimales bien, pestañas normales.\n  - OD: {{ext_od}}\n  - OI: {{ext_oi}}\n- Movimientos extraoculares (MOE): Hirschberg centrado.\n- Biomicroscopía AO: conjuntiva sana, córnea transparente, cámara anterior formada y amplia, iris con adecuada reactividad con midriasis farmacológica.\n  - OD: {{cris_od}}\n  - OI: {{cris_oi}}\n- Fondo de ojo AO (midriasis farmacológica con lente de 20 D e indirecto): vítreo transparente, retina adherida en toda su extensión, vascularizada hasta la periferia.\n  - OD excavación: {{exc_od}}\n  - OI excavación: {{exc_oi}}\n- Presión intraocular (PIO): no se toma por edad del paciente.",
         "variables": [
           {
-            "id": "reflejo_luz_ao",
-            "label": "Respuesta a la luz AO",
+            "id": "ext_od",
+            "label": "Examen externo OD",
             "type": "text",
-            "defaultValue": "Cierre palpebral reflejo simétrico ante estímulo luminoso."
+            "defaultValue": "Bordes palpebrales normales. Puntos lagrimales bien. Pestañas normales."
           },
           {
-            "id": "anexos_neo",
-            "label": "Párpados y vía lagrimal",
+            "id": "ext_oi",
+            "label": "Examen externo OI",
             "type": "text",
-            "defaultValue": "Párpados íntegros, sin secreción ni epífora; saco lagrimal sin reflujo."
+            "defaultValue": "Bordes palpebrales normales. Puntos lagrimales bien. Pestañas normales."
           },
           {
-            "id": "seg_ant_neo",
-            "label": "Segmento anterior AO",
+            "id": "cris_od",
+            "label": "Cristalino OD",
             "type": "text",
-            "defaultValue": "Córneas claras de diámetro normal, cámaras anteriores formadas, iris íntegros y cristalinos transparentes."
+            "defaultValue": "Cristalino claro en posición anatómica."
           },
           {
-            "id": "reflejo_rojo_ao",
-            "label": "Reflejo rojo (Bruckner) AO",
+            "id": "cris_oi",
+            "label": "Cristalino OI",
             "type": "text",
-            "defaultValue": "Reflejo rojo presente, simétrico y brillante en ambos ojos."
+            "defaultValue": "Cristalino claro en posición anatómica."
           },
           {
-            "id": "fondo_neo",
-            "label": "Fondo de ojo AO",
+            "id": "exc_od",
+            "label": "Excavación OD",
             "type": "text",
-            "defaultValue": "Discos ópticos rosados con bordes definidos, máculas en desarrollo normal y vascularización retiniana acorde a edad."
+            "defaultValue": "0.2"
+          },
+          {
+            "id": "exc_oi",
+            "label": "Excavación OI",
+            "type": "text",
+            "defaultValue": "0.2"
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_plantillas",
+        "source": "google_sites"
       },
       {
         "id": "ef_perfil_pediatrico",
         "catalogType": "03_examen_fisico",
         "category": "A",
-        "group": "Perfiles por edad",
-        "label": "Examen físico oftalmológico — Pediátrico / Escolar",
-        "body": "Examen oftalmológico pediátrico:\n- Agudeza visual: OD {{av_ped_od}}, OI {{av_ped_oi}}.\n- Alineación y motilidad: {{cover_test_ped}}\n- Refracción: {{cicloplejia_ped}}\n- Segmento anterior y fondo de ojo: {{bio_fondo_ped}}",
+        "group": "Plantillas por edad",
+        "label": "Plantilla niño — Examen oftalmológico",
+        "body": "Examen oftalmológico (plantilla niño):\n- Agudeza visual lejos sin corrección (AVSC): OD {{avsc_od}} | OI {{avsc_oi}}.\n- Agudeza visual lejos con corrección (AVCC): OD {{avcc_od}} | OI {{avcc_oi}}.\n- Refracción en uso: OD {{rx_od}} | OI {{rx_oi}}.\n- Examen externo AO: bordes palpebrales normales, puntos lagrimales bien, pestañas normales.\n- Movimientos extraoculares (MOE): Hirschberg centrado, ducciones normales, cover test negativo.\n- Biomicroscopía AO: conjuntiva sana, córnea transparente, cámara anterior formada y amplia, iris normal. Cristalino claro en posición anatómica en OD y OI.\n- Fondo de ojo AO: vítreo transparente, retina adherida, disco de aspecto normal, vasculatura sana.\n  - OD excavación: {{exc_od}} | OI excavación: {{exc_oi}}.\n- Presión intraocular (PIO): no se toma por edad del paciente.",
         "variables": [
           {
-            "id": "av_ped_od",
-            "label": "AV OD (optotipos)",
+            "id": "avsc_od",
+            "label": "AVSC OD",
             "type": "text",
             "defaultValue": "20/20"
           },
           {
-            "id": "av_ped_oi",
-            "label": "AV OI (optotipos)",
+            "id": "avsc_oi",
+            "label": "AVSC OI",
             "type": "text",
             "defaultValue": "20/20"
           },
           {
-            "id": "cover_test_ped",
-            "label": "Cover test lejos/cerca y estereopsis",
+            "id": "avcc_od",
+            "label": "AVCC OD",
             "type": "text",
-            "defaultValue": "Ortoforia lejos y cerca, MOE completos sin endotropía ni exotropía."
+            "defaultValue": "20/20"
           },
           {
-            "id": "cicloplejia_ped",
-            "label": "Refracción ciclopléjica OD / OI",
+            "id": "avcc_oi",
+            "label": "AVCC OI",
             "type": "text",
-            "defaultValue": "OD +0.75 esfera / OI +0.75 esfera."
+            "defaultValue": "20/20"
           },
           {
-            "id": "bio_fondo_ped",
-            "label": "Biomicroscopía y fondo de ojo AO",
+            "id": "rx_od",
+            "label": "Refracción en uso OD",
             "type": "text",
-            "defaultValue": "Segmento anterior sano, cristalinos transparentes, papilas excavación 0.2, máculas y periferia normales."
+            "defaultValue": "No usa"
+          },
+          {
+            "id": "rx_oi",
+            "label": "Refracción en uso OI",
+            "type": "text",
+            "defaultValue": "No usa"
+          },
+          {
+            "id": "exc_od",
+            "label": "Excavación OD",
+            "type": "text",
+            "defaultValue": "0.2"
+          },
+          {
+            "id": "exc_oi",
+            "label": "Excavación OI",
+            "type": "text",
+            "defaultValue": "0.2"
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_plantillas",
+        "source": "google_sites"
       },
       {
         "id": "ef_pio",
@@ -1282,161 +1348,12 @@
     ],
     "05_analisis_diagnostico": [
       {
-        "id": "analisis_cirugia_catarata_lio",
-        "catalogType": "05_analisis_diagnostico",
-        "category": "A",
-        "group": "Cirugía de catarata",
-        "label": "Análisis e indicación de cirugía de catarata (con LIO editable)",
-        "body": "Impresión diagnóstica: {{cie10_catarata}} en {{ojo_intervenido}}.\nAnálisis clínico: Paciente con opacidad cristaliniana sintomática que compromete la calidad visual funcional para sus actividades cotidianas. Se indica manejo quirúrgico mediante facoemulsificación de catarata más implante de lente intraocular (LIO) {{lente_intraocular}} en {{ojo_intervenido}}, con pronóstico visual {{pronostico_visual}}.",
-        "variables": [
-          {
-            "id": "cie10_catarata",
-            "label": "Diagnóstico CIE-10",
-            "type": "select",
-            "defaultValue": "H251 Catarata senil nuclear",
-            "options": [
-              "H251 Catarata senil nuclear",
-              "H250 Catarata senil incipiente / evolutiva",
-              "H259 Catarata senil no especificada",
-              "H269 Catarata no especificada"
-            ]
-          },
-          {
-            "id": "ojo_intervenido",
-            "label": "Ojo",
-            "type": "select",
-            "defaultValue": "ojo derecho",
-            "options": [
-              "ojo derecho",
-              "ojo izquierdo",
-              "ambos ojos"
-            ]
-          },
-          {
-            "id": "lente_intraocular",
-            "label": "Tipo o referencia de LIO (editable)",
-            "type": "combobox",
-            "defaultValue": "monofocal asférica plegable de una pieza",
-            "options": [
-              "monofocal asférica plegable de una pieza",
-              "monofocal tórica plegable",
-              "de rango extendido (EDOF)",
-              "de rango extendido (EDOF) tórica",
-              "trifocal difractiva",
-              "trifocal tórica",
-              "acrílica de tres piezas en surco ciliar",
-              "rígida de PMMA de tres piezas"
-            ]
-          },
-          {
-            "id": "pronostico_visual",
-            "label": "Pronóstico visual",
-            "type": "select",
-            "defaultValue": "favorable sujeto al estado macular y del nervio óptico",
-            "options": [
-              "favorable sujeto al estado macular y del nervio óptico",
-              "reservado por comorbilidad ocular asociada",
-              "reservado por densidad avanzada de catarata"
-            ]
-          }
-        ],
-        "renderer": "template"
-      },
-      {
-        "id": "analisis_cirugia_superficie_anexos",
-        "catalogType": "05_analisis_diagnostico",
-        "category": "A",
-        "group": "Cirugía de superficie y anexos",
-        "label": "Análisis e indicación quirúrgica de pterigión / párpados / chalazión",
-        "body": "Impresión diagnóstica: {{dx_superficie}} en {{ojo_intervenido}}.\nAnálisis clínico: Dada la persistencia sintomática y el compromiso anatómico o funcional, se indica manejo quirúrgico ambulatorio mediante {{cirugia_superficie}} en {{ojo_intervenido}}.",
-        "variables": [
-          {
-            "id": "dx_superficie",
-            "label": "Diagnóstico CIE-10",
-            "type": "select",
-            "defaultValue": "H110 Pterigión con compromiso del eje o inducción astigmática",
-            "options": [
-              "H110 Pterigión con compromiso del eje o inducción astigmática",
-              "H001 Chalazión persistente refractario a manejo conservador",
-              "H023 Dermatocalasia / blefarocalasia superior con compromiso funcional",
-              "H020 Entropión / ectropión involutivo sintomático"
-            ]
-          },
-          {
-            "id": "cirugia_superficie",
-            "label": "Cirugía indicada",
-            "type": "combobox",
-            "defaultValue": "resección de pterigión más plastia libre con autoinjerto conjuntival",
-            "options": [
-              "resección de pterigión más plastia libre con autoinjerto conjuntival",
-              "incisión, drenaje y curetaje de chalazión bajo anestesia local",
-              "blefaroplastia funcional superior",
-              "corrección quirúrgica de malposición palpebral"
-            ]
-          },
-          {
-            "id": "ojo_intervenido",
-            "label": "Ojo",
-            "type": "select",
-            "defaultValue": "ojo derecho",
-            "options": [
-              "ojo derecho",
-              "ojo izquierdo",
-              "ambos ojos"
-            ]
-          }
-        ],
-        "renderer": "template"
-      },
-      {
-        "id": "analisis_consulta_seguimiento",
-        "catalogType": "05_analisis_diagnostico",
-        "category": "A",
-        "group": "Consulta externa",
-        "label": "Análisis clínico general de consulta externa / seguimiento",
-        "body": "Impresión diagnóstica: {{diagnostico_principal}} en {{lateralidad}}.\nAnálisis clínico: {{conducta_clinica}}",
-        "variables": [
-          {
-            "id": "diagnostico_principal",
-            "label": "Impresión diagnóstica CIE-10",
-            "type": "combobox",
-            "defaultValue": "H401 Glaucoma primario de ángulo abierto",
-            "options": [
-              "H010 Blefaritis anterior y disfunción de glándulas de Meibomio",
-              "H110 Pterigión nasal",
-              "H118 Síndrome de disfunción lagrimal (ojo seco)",
-              "H401 Glaucoma primario de ángulo abierto",
-              "H353 Degeneración macular relacionada con la edad (DMRE)",
-              "H438 Desprendimiento de vítreo posterior sin desgarro"
-            ]
-          },
-          {
-            "id": "lateralidad",
-            "label": "Lateralidad",
-            "type": "select",
-            "defaultValue": "ambos ojos",
-            "options": [
-              "ojo derecho",
-              "ojo izquierdo",
-              "ambos ojos"
-            ]
-          },
-          {
-            "id": "conducta_clinica",
-            "label": "Juicio clínico y conducta",
-            "type": "textarea",
-            "defaultValue": "Cuadro clínico estable con adecuada respuesta al manejo instaurado y PIO dentro de meta terapéutica; se mantiene vigilancia periódica."
-          }
-        ],
-        "renderer": "template"
-      },
-      {
         "id": "analisis_posop_catarata_lio",
         "catalogType": "05_analisis_diagnostico",
         "category": "A",
-        "group": "Posoperatorio",
-        "label": "Análisis — Control posoperatorio de catarata con implante de LIO",
-        "body": "Análisis clínico: Paciente en posoperatorio de cirugía de catarata con implante de LIO en {{ojo}}, con evolución clínica satisfactoria, mejoría visual subjetiva y ausencia de dolor. Continúa esquema posoperatorio ya indicado y recomendaciones entregadas; se orienta valoración por optometría en {{tiempo_optometria}}.",
+        "group": "Postoperatorio",
+        "label": "Postoperatorio — Cirugía de catarata con implante de LIO",
+        "body": "Diagnóstico: Postoperatorio de cirugía de catarata con implante de LIO en {{ojo}}.\n\nSubjetivo: Manifiesta que no ha presentado dolor. Se aplica las gotas que le formularon. La visión le ha mejorado.\n\nObjetivo — Examen oftalmológico en {{ojo}}:\n- Agudeza visual (AV): {{av_posop}}.\n- Biomicroscopía: conjuntiva tranquila, córnea transparente, cámara anterior amplia y limpia, iris normal, LIO en cámara posterior centrado, sin evidencia de células en cámara anterior.\n- Fondo de ojo: retina adherida, vítreo transparente; sin otros detalles por miosis.\n- No se toma PIO por posoperatorio mediato.\n\nAnálisis: Paciente en postoperatorio inmediato de cirugía de catarata e implante de LIO en {{ojo}} con evolución satisfactoria. Debe continuar el tratamiento iniciado después de la cirugía; ya cuenta con recomendaciones entregadas.\n\nPlan: Valoración por optometría en {{control_optometria}}.",
         "variables": [
           {
             "id": "ojo",
@@ -1450,8 +1367,14 @@
             ]
           },
           {
-            "id": "tiempo_optometria",
-            "label": "Control por optometría",
+            "id": "av_posop",
+            "label": "Agudeza visual",
+            "type": "text",
+            "defaultValue": "20/25"
+          },
+          {
+            "id": "control_optometria",
+            "label": "Valoración por optometría",
             "type": "select",
             "defaultValue": "3 meses",
             "options": [
@@ -1461,15 +1384,17 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_postoperatorio",
+        "source": "google_sites"
       },
       {
         "id": "analisis_posop_pterigion",
         "catalogType": "05_analisis_diagnostico",
         "category": "A",
-        "group": "Posoperatorio",
-        "label": "Análisis — Control posoperatorio de resección de pterigión con autoinjerto",
-        "body": "Análisis clínico: Paciente en posoperatorio de resección de pterigión con autoinjerto de conjuntiva en {{ojo}}, con evolución satisfactoria e injerto adecuadamente adherido. {{suturas}} Continúa el esquema posoperatorio ya prescrito y se programa control por oftalmología en {{control_oft}}.",
+        "group": "Postoperatorio",
+        "label": "Postoperatorio — Resección de pterigión con injerto de conjuntiva",
+        "body": "Diagnóstico: Postoperatorio de resección de pterigión con injerto de conjuntiva en {{ojo}}.\n\nSubjetivo: Manifiesta que no ha presentado dolor. Se aplica las gotas que le formularon.\n\nObjetivo — Examen oftalmológico en {{ojo}}:\n- Biomicroscopía: conjuntiva tranquila, injerto adherido, lecho donante normal, córnea transparente, cámara anterior amplia, iris normal.\n- Fondo de ojo: retina adherida; sin otros detalles por miosis.\n\nAnálisis: Paciente en postoperatorio inmediato de cirugía de resección de pterigión con injerto de conjuntiva en {{ojo}} con evolución satisfactoria. Debe continuar el tratamiento iniciado después de la cirugía; ya cuenta con recomendaciones entregadas.\n\nPlan: {{suturas}} Valoración por oftalmología en {{control_oft}}.",
         "variables": [
           {
             "id": "ojo",
@@ -1484,18 +1409,18 @@
           },
           {
             "id": "suturas",
-            "label": "Estado de suturas",
+            "label": "Conducta de suturas",
             "type": "select",
-            "defaultValue": "Se retiran suturas conjuntivales sin complicaciones.",
+            "defaultValue": "Se retiran suturas sin complicaciones.",
             "options": [
-              "Se retiran suturas conjuntivales sin complicaciones.",
-              "Suturas conjuntivales íntegras; se difiere retiro para próximo control.",
+              "Se retiran suturas sin complicaciones.",
+              "Suturas íntegras; se difiere retiro para próximo control.",
               "Autoinjerto fijado con adhesivo tisular, sin suturas."
             ]
           },
           {
             "id": "control_oft",
-            "label": "Control por oftalmología",
+            "label": "Valoración por oftalmología",
             "type": "select",
             "defaultValue": "2 meses",
             "options": [
@@ -1505,15 +1430,17 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_postoperatorio",
+        "source": "google_sites"
       },
       {
         "id": "analisis_preconsulta_lio_premium",
         "catalogType": "05_analisis_diagnostico",
         "category": "A",
-        "group": "Cristalino",
-        "label": "Análisis — Preconsulta de LIO convencional vs. premium",
-        "body": "Análisis clínico: Paciente con catarata significativa en {{ojo}} candidato a facoemulsificación con implante de LIO. Se explica la diferencia entre el LIO convencional cubierto por la EPS y los lentes premium de diseño avanzado, aclarando que ningún LIO excluye por completo la posibilidad de requerir corrección óptica posoperatoria, ya que el resultado visual depende también del estado integral de las demás estructuras oculares. Tras evaluar ocupación y expectativas visuales, se recomienda LIO {{lio_recomendado}}. Se informa además que un eventual recambio de LIO solo se contempla bajo condiciones excepcionales y de común acuerdo médico.",
+        "group": "Prequirúrgico",
+        "label": "Prequirúrgico — Preconsulta de LIO convencional vs. premium",
+        "body": "Motivo de consulta: Tiene pendiente cirugía de catarata.\nEnfermedad actual: Paciente interesado en mayor información acerca de LIO premium. Tiene pendiente cirugía de catarata con implante de LIO en {{ojo}}.\n\nAnálisis:\nPaciente con catarata significativa que compromete la AV. Se indica procedimiento de extracción de cristalino asistida por facoemulsificación con implante de LIO en {{ojo}}.\n\nSe explica que durante el procedimiento se puede implantar un lente ofrecido por la EPS (convencional) o un lente que posee mejores características, diseño y materiales. El uso de estos LIO no excluye la posibilidad de requerir el uso de gafas (corrección óptica) después del procedimiento quirúrgico, teniendo en cuenta que el resultado visual final no solo depende del desarrollo de la cirugía, sino que es indispensable evaluar y examinar (incluso con exámenes paraclínicos adicionales) el resto de estructuras del globo ocular después de la intervención.\n\nDespués de haber interrogado al paciente sobre sus expectativas y ocupación se recomienda LIO {{lio_recomendado}} para implantar durante el procedimiento quirúrgico. También se le informa que el recambio del LIO es una opción, pero dicho procedimiento solo se realiza bajo condiciones excepcionales y de común acuerdo con el equipo médico a cargo de su caso.",
         "variables": [
           {
             "id": "ojo",
@@ -1528,64 +1455,21 @@
           },
           {
             "id": "lio_recomendado",
-            "label": "Tipo de LIO recomendado",
+            "label": "LIO recomendado",
             "type": "combobox",
-            "defaultValue": "monofocal asférica con filtros (visión lejana)",
+            "defaultValue": "con filtros (visión lejana)",
             "options": [
-              "monofocal asférica con filtros (visión lejana)",
-              "de rango extendido EDOF (visión lejana e intermedia)",
-              "multifocal (visión lejana y cercana)",
-              "trifocal (visión lejana, intermedia y cercana)",
-              "monofocal tórica para corrección de astigmatismo"
+              "con filtros (visión lejana)",
+              "de visión o rango extendido EDOF (visión lejana e intermedia)",
+              "multifocal (visión lejos y cerca)",
+              "trifocal (visión lejos, intermedia y cerca)",
+              "tórico para corrección de astigmatismo"
             ]
           }
         ],
-        "renderer": "template"
-      },
-      {
-        "id": "analisis_procedimiento_laser",
-        "catalogType": "05_analisis_diagnostico",
-        "category": "A",
-        "group": "Procedimientos láser",
-        "label": "Análisis e indicación de procedimiento láser oftalmológico",
-        "body": "Impresión diagnóstica: {{cie10_laser}} en {{ojo_intervenido}}.\nAnálisis clínico: Por correlación entre síntomas visuales y hallazgos biomicroscópicos, se indica realización ambulatoria de {{tipo_laser_indicado}} en {{ojo_intervenido}} para restablecer la transparencia del eje visual o la dinámica del humor acuoso.",
-        "variables": [
-          {
-            "id": "cie10_laser",
-            "label": "Diagnóstico CIE-10",
-            "type": "combobox",
-            "defaultValue": "H264 Opacidad de cápsula posterior (catarata secundaria)",
-            "options": [
-              "H264 Opacidad de cápsula posterior (catarata secundaria)",
-              "H402 Ángulo camerular estrecho / sospecha de cierre angular",
-              "H401 Glaucoma primario de ángulo abierto"
-            ]
-          },
-          {
-            "id": "tipo_laser_indicado",
-            "label": "Procedimiento láser",
-            "type": "combobox",
-            "defaultValue": "capsulotomía posterior con láser YAG",
-            "options": [
-              "capsulotomía posterior con láser YAG",
-              "iridotomía periférica con láser YAG",
-              "trabeculoplastia selectiva con láser (SLT)",
-              "iridoplastia periférica con láser"
-            ]
-          },
-          {
-            "id": "ojo_intervenido",
-            "label": "Ojo",
-            "type": "select",
-            "defaultValue": "ojo derecho",
-            "options": [
-              "ojo derecho",
-              "ojo izquierdo",
-              "ambos ojos"
-            ]
-          }
-        ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_prequirurgico",
+        "source": "google_sites"
       },
       {
         "id": "dx_h000_orzuelo",
@@ -1607,7 +1491,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h001_chalazion",
@@ -1629,7 +1515,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h010_blefaritis",
@@ -1651,7 +1539,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h020_entropion_triquiasis",
@@ -1683,7 +1573,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h021_ectropion",
@@ -1715,7 +1607,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h023_blefarochalasis",
@@ -1747,7 +1641,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h024_ptosis_palpebral",
@@ -1779,7 +1675,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h100_conjuntivitis",
@@ -1801,7 +1699,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h110_pterigion",
@@ -1833,7 +1733,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h113_hiposfagma",
@@ -1855,7 +1757,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h118_ojo_seco",
@@ -1877,7 +1781,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h250_catarata_evolutiva",
@@ -1910,7 +1816,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h264_catarata_residual",
@@ -1932,7 +1840,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h350_retinopatia_hipertensiva",
@@ -1964,7 +1874,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h353_dmre",
@@ -1986,7 +1898,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h354_degeneracion_periferica_retina",
@@ -2008,15 +1922,17 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h360_retinopatia",
         "catalogType": "05_analisis_diagnostico",
         "category": "A",
-        "group": "Retina y mácula",
-        "label": "Diagnóstico y análisis — H360 / H350 Retinopatía diabética o hipertensiva",
-        "body": "Impresión diagnóstica: Retinopatía vascular (H360 diabética / H350 hipertensiva) en {{lateralidad}}.\nAnálisis clínico: Microangiopatía retiniana secundaria a patología metabólica/vascular sistémica; se enfatiza control metabólico estricto multidisciplinario y seguimiento de fondo de ojo.",
+        "group": "Retina",
+        "label": "Diagnóstico y análisis — H360 Retinopatía diabética",
+        "body": "Impresión diagnóstica: H360 Retinopatía diabética en {{lateralidad}}.\nAnálisis clínico: Paciente en evaluación por DM2 con {{estado_rd}}.",
         "variables": [
           {
             "id": "lateralidad",
@@ -2028,9 +1944,21 @@
               "ojo izquierdo",
               "ambos ojos"
             ]
+          },
+          {
+            "id": "estado_rd",
+            "label": "Hallazgo clínico",
+            "type": "select",
+            "defaultValue": "tamizaje sin hallazgos de compromiso ocular por diabetes; se explica control permanente de glicemia para prevenir catarata y daño vascular, con cita de oftalmología en 1 año",
+            "options": [
+              "tamizaje sin hallazgos de compromiso ocular por diabetes; se explica control permanente de glicemia para prevenir catarata y daño vascular, con cita de oftalmología en 1 año",
+              "retinopatía diabética activa; se solicita angiografía de ambos ojos y valoración y manejo integral de carácter prioritario por retinología"
+            ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h401_gpaa",
@@ -2052,7 +1980,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h402_gpac",
@@ -2074,7 +2004,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h431_hemorragia_vitrea",
@@ -2107,7 +2039,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       },
       {
         "id": "dx_h438_dvp",
@@ -2129,39 +2063,19 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_patologia",
+        "source": "google_sites"
       }
     ],
     "06_consentimiento_informado": [
       {
-        "id": "consentimiento_catarata",
+        "id": "consentimiento_catarata_fiel",
         "catalogType": "06_consentimiento_informado",
         "category": "A",
         "group": "Catarata",
-        "label": "Información de riesgos y consentimiento — Cirugía de catarata",
-        "body": "Información de consentimiento informado (cirugía de catarata en {{ojo_intervenido}}): Se explica en lenguaje claro que el procedimiento consiste en extraer el cristalino opacificado mediante ultrasonido e implantar un lente intraocular. Se advierten riesgos potenciales aunque infrecuentes, incluyendo infección intraocular (endoftalmitis), inflamación, edema corneal, hipertensión ocular, ruptura capsular, desprendimiento de retina, sorpresa refractiva, necesidad de gafas complementarias para visión cercana o lejana y eventual opacidad de cápsula posterior tratable con láser YAG. El paciente manifiesta comprensión y aceptación.",
-        "variables": [
-          {
-            "id": "ojo_intervenido",
-            "label": "Ojo",
-            "type": "select",
-            "defaultValue": "ojo derecho",
-            "options": [
-              "ojo derecho",
-              "ojo izquierdo",
-              "ambos ojos"
-            ]
-          }
-        ],
-        "renderer": "template"
-      },
-      {
-        "id": "consentimiento_catarata_1_intervencion",
-        "catalogType": "06_consentimiento_informado",
-        "category": "A",
-        "group": "Catarata",
-        "label": "Consentimiento informado de catarata (1/3) — Intervención y beneficios",
-        "body": "Información sobre la intervención (catarata en {{ojo}}):\nLa catarata es la opacificación del cristalino, el lente natural del ojo que enfoca las imágenes sobre la retina. Su pérdida de transparencia produce disminución progresiva de la AV, visión borrosa o deslumbramiento.\n\nLa cirugía consiste en retirar el cristalino opaco y reemplazarlo por un LIO artificial transparente. Generalmente se implanta detrás de la pupila, aunque en casos seleccionados puede requerirse un diseño alternativo o un implante en un segundo tiempo quirúrgico. El procedimiento suele realizarse de forma unilateral, salvo excepciones acordadas previamente en consulta.\n\nBeneficios y expectativas:\nEl objetivo principal es eliminar la opacidad del cristalino para mejorar la cantidad y calidad visual. El uso de un LIO convencional o de tecnología avanzada no excluye la posibilidad de requerir corrección óptica con gafas tras la cirugía, ya que el resultado visual final depende también del estado integral de las demás estructuras oculares.",
+        "label": "Consentimiento informado completo — Cirugía de catarata",
+        "body": "He acudido a consulta de oftalmología, habiendo sido atendido, interrogado sobre antecedentes y examinado; mi diagnóstico es catarata en {{ojo}}.\n\nInformación importante:\nEn este documento usted encontrará información sobre la intervención que le ha propuesto el oftalmólogo, lo que le ayudará a entender mejor las explicaciones dadas en la consulta. Léalo atentamente; si requiere mayor información o que le sea aclarado algún punto, no dude en solicitarlo a nuestro equipo médico, el cual estará dispuesto a satisfacer sus requerimientos. De existir alguna duda, no deje de consultarnos antes de tomar la decisión de firmar el consentimiento y definir si desea o no que se le practique la cirugía ocular.\n\nEntiendo que en el curso de los procedimientos quirúrgicos pueden presentarse situaciones imprevistas que requieren procedimientos adicionales; por lo tanto, autorizo la realización de estos procedimientos si el médico tratante o sus asistentes lo juzgan necesario. Soy consciente de que no se me han garantizado los resultados que se esperan del procedimiento quirúrgico, advirtiendo que el cirujano realizará las intervenciones necesarias con la mayor diligencia y cuidado para el buen resultado de esta y queda autorizado para practicar los procedimientos adicionales que llegaran a ser necesarios.\n\nInformación sobre la intervención:\nLa catarata es la opacificación del cristalino, el cual es el lente natural del ojo que permite enfocar las imágenes de manera adecuada en la retina, tejido que interpreta la luz. Al perder la transparencia se provoca una disminución en la capacidad visual, las imágenes se tornan borrosas o la luz deslumbra, afectando la calidad y la cantidad de visión.\n\nLa cirugía consiste en retirar el cristalino opaco y reemplazarlo por un LIO artificial. En general, este lente se coloca detrás de la pupila donde estaba localizado el cristalino, pero en ciertos casos no es posible y se requiere colocar otro tipo de lente diseñado para ubicarse delante del iris y la pupila; este último puede requerir ser implantado en una segunda cirugía. El procedimiento de cirugía de catarata se realiza de forma unilateral y, salvo en ciertas condiciones especiales acordadas previamente en consulta, se indica en ambos ojos durante la misma intervención.\n\nLuego de retirar la catarata se implanta el LIO, que puede contar con distintas especificaciones en cuanto a materiales, diseño y costo. El uso de LIO más sofisticados no excluye la posibilidad de requerir gafas (corrección óptica) después del procedimiento quirúrgico, teniendo en cuenta que el resultado visual final no solo depende del desarrollo y evolución de la cirugía, sino que es indispensable evaluar y examinar (incluso con exámenes paraclínicos adicionales) el resto de estructuras del globo ocular después de la intervención.\n\nBeneficios:\nLa cirugía de catarata busca una mejoría en la función visual en cantidad y calidad al retirar del ojo el lente opaco y reemplazarlo por un lente artificial transparente. El objetivo de la cirugía es eliminar la opacidad del cristalino y no retirar el uso de gafas de corrección óptica.\n\nRiesgos:\nNo existe ninguna cirugía sin riesgos. Aunque debido al avance de la técnica la cirugía de catarata se desarrolla en un alto porcentaje de los casos sin complicación, pueden presentarse complicaciones leves, moderadas o graves incluso en cirugías técnicamente adecuadas. El riesgo más grave es la pérdida definitiva de la visión del ojo operado con o sin pérdida anatómica del globo ocular; este evento ocurre en muy pocos casos y se previene mediante el uso correcto de los medicamentos y el adecuado seguimiento de las indicaciones y recomendaciones entregadas por escrito el mismo día del procedimiento.\n\nEs importante recalcar que en cirugía no se puede garantizar un éxito absoluto. Las complicaciones durante la cirugía pueden incluir ruptura de la cápsula del cristalino (que en ocasiones impide la colocación inmediata del LIO), luxación del cristalino al vítreo, descompensación corneal (pérdida de transparencia de la córnea), sangrado masivo (hemorragia supracoroidea expulsiva) y complicaciones vitreorretinales. En el posoperatorio puede aparecer infección, inflamación, cierre defectuoso de la herida, sangrado, hernia de iris, desplazamiento del LIO, astigmatismo u otro defecto refractivo, edema macular, aumento de la PIO (glaucoma) y desprendimiento de retina (más frecuente en miopía); dichas complicaciones pueden requerir intervenciones quirúrgicas adicionales. Además, puede disminuir la visión a los 2 o 3 meses por opacificación de la cápsula posterior, lo que conlleva la necesidad de realizar una capsulotomía posterior con láser YAG. Otras patologías oculares ocultas por la catarata (DMRE, retinopatía diabética, membrana epirretiniana, neuropatía óptica, glaucoma, agujero macular, ambliopía o distrofia hereditaria) pueden limitar la recuperación visual.\n\nLa anestesia tampoco está exenta de riesgos. Con la anestesia local se reduce la posibilidad de complicaciones, pero no se evita una reacción alérgica que pueda amenazar la vida, ni un hematoma o bloqueo insuficiente que obligue a posponer la cirugía. En casos seleccionados (niños, discapacidad cognitiva o dificultad auditiva severa) puede requerirse anestesia general.\n\nDeclaración de consentimiento:\nYo, por mí mismo o en representación del paciente, certifico y declaro que he leído la información contenida en este documento relacionada con la cirugía de catarata, he comprendido la información verbal recibida y se me han aclarado todas mis dudas a cabalidad. Declaro no haber omitido ni alterado datos sobre mi estado de salud, alergias u otros riesgos personales. También se me ha informado de mi derecho a rechazar el tratamiento o revocar este consentimiento antes de la cirugía. Por lo tanto, doy mi consentimiento informado para que se me realice la cirugía propuesta en {{ojo}} por el especialista en oftalmología tratante.",
         "variables": [
           {
             "id": "ojo",
@@ -2175,51 +2089,9 @@
             ]
           }
         ],
-        "renderer": "template"
-      },
-      {
-        "id": "consentimiento_catarata_2_riesgos",
-        "catalogType": "06_consentimiento_informado",
-        "category": "A",
-        "group": "Catarata",
-        "label": "Consentimiento informado de catarata (2/3) — Riesgos y anestesia",
-        "body": "Riesgos de la cirugía de catarata en {{ojo}}:\nNinguna cirugía está exenta de riesgos y no es posible garantizar un éxito absoluto. Aunque la mayoría de procedimientos cursan sin incidentes, pueden presentarse complicaciones leves, moderadas o graves, incluso en cirugías técnicamente adecuadas. El riesgo más grave, aunque muy infrecuente, es la pérdida definitiva de la visión (funcional) con o sin pérdida anatómica del globo ocular.\n\n- Riesgos intraoperatorios: ruptura de la cápsula posterior (que puede impedir la colocación inmediata del LIO), luxación del cristalino al vítreo, descompensación corneal, hemorragia supracoroidea expulsiva y complicaciones vitreorretinales.\n- Riesgos posoperatorios: infección, inflamación, cierre defectuoso de heridas, sangrado, hernia de iris, desplazamiento del LIO, defecto refractivo residual, edema macular, aumento de la PIO (glaucoma) y desprendimiento de retina. Puede presentarse opacificación capsular posterior que requiera capsulotomía con láser YAG.\n- Comorbilidades y anestesia: otras patologías ocultas por la catarata (DMRE, retinopatía diabética, glaucoma, neuropatía óptica o ambliopía) pueden limitar la recuperación visual. La anestesia local o general conlleva riesgos propios, incluida reacción alérgica o hematoma periorbitario.",
-        "variables": [
-          {
-            "id": "ojo",
-            "label": "Ojo a intervenir",
-            "type": "select",
-            "defaultValue": "ojo derecho",
-            "options": [
-              "ojo derecho",
-              "ojo izquierdo",
-              "ambos ojos"
-            ]
-          }
-        ],
-        "renderer": "template"
-      },
-      {
-        "id": "consentimiento_catarata_3_declaracion",
-        "catalogType": "06_consentimiento_informado",
-        "category": "A",
-        "group": "Catarata",
-        "label": "Consentimiento informado de catarata (3/3) — Declaración y autorización",
-        "body": "Declaración de consentimiento informado (cirugía de catarata en {{ojo}}):\n- Declaro que he leído y comprendido la información escrita y verbal sobre la naturaleza, beneficios, alternativas y riesgos del procedimiento propuesto, y que todas mis dudas fueron aclaradas de forma satisfactoria antes de autorizar la cirugía.\n- Entiendo que durante la intervención pueden presentarse situaciones imprevistas que requieran procedimientos adicionales, los cuales autorizo si el equipo quirúrgico lo considera médicamente necesario.\n- Declaro no haber omitido ni alterado información relevante sobre mi estado de salud, alergias o antecedentes personales.\n- Reconozco mi derecho a rechazar el tratamiento o revocar este consentimiento en cualquier momento previo al procedimiento.\n- Con base en lo anterior, otorgo mi consentimiento libre e informado para la realización de la cirugía de catarata con implante de LIO en {{ojo}} por el especialista en oftalmología tratante.",
-        "variables": [
-          {
-            "id": "ojo",
-            "label": "Ojo a intervenir",
-            "type": "select",
-            "defaultValue": "ojo derecho",
-            "options": [
-              "ojo derecho",
-              "ojo izquierdo",
-              "ambos ojos"
-            ]
-          }
-        ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consentimiento",
+        "source": "google_sites"
       },
       {
         "id": "consentimiento_chalazion_parpados",
@@ -2241,7 +2113,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consentimiento",
+        "source": "google_sites"
       },
       {
         "id": "consentimiento_cirugia_filtrante_glaucoma",
@@ -2263,39 +2137,9 @@
             ]
           }
         ],
-        "renderer": "template"
-      },
-      {
-        "id": "consentimiento_glaucoma_estrabismo",
-        "catalogType": "06_consentimiento_informado",
-        "category": "A",
-        "group": "Subespecialidades quirúrgicas",
-        "label": "Información de riesgos y consentimiento — Cirugía de glaucoma o estrabismo",
-        "body": "Información de consentimiento informado ({{tipo_cirugia_sub}} en {{ojo_intervenido}}): Se explica que el objetivo funcional es controlar la PIO para frenar daño adicional del nervio óptico (sin recuperar campo visual ya perdido) o mejorar la alineación ocular, respectivamente. Se informan riesgos de hipotonía o hipertensión ocular, sangrado, infección, diplopía, hipocorrección o hipercorrección y posible requerimiento de reintervención. El paciente manifiesta comprensión y aceptación.",
-        "variables": [
-          {
-            "id": "tipo_cirugia_sub",
-            "label": "Intervención",
-            "type": "select",
-            "defaultValue": "cirugía filtrante / implante valvular de glaucoma",
-            "options": [
-              "cirugía filtrante / implante valvular de glaucoma",
-              "cirugía de músculos extraoculares para corrección de estrabismo"
-            ]
-          },
-          {
-            "id": "ojo_intervenido",
-            "label": "Ojo",
-            "type": "select",
-            "defaultValue": "ojo derecho",
-            "options": [
-              "ojo derecho",
-              "ojo izquierdo",
-              "ambos ojos"
-            ]
-          }
-        ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consentimiento",
+        "source": "google_sites"
       },
       {
         "id": "consentimiento_laser_oftalmico",
@@ -2328,7 +2172,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consentimiento",
+        "source": "google_sites"
       },
       {
         "id": "consentimiento_pterigion",
@@ -2350,7 +2196,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consentimiento",
+        "source": "google_sites"
       }
     ],
     "07_descripcion_procedimiento": [
@@ -2385,7 +2233,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       },
       {
         "id": "proc_capsulotomia_iridotomia_laser",
@@ -2441,7 +2291,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       },
       {
         "id": "proc_chalazion_parpados",
@@ -2474,7 +2326,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       },
       {
         "id": "proc_entropion_ectropion",
@@ -2516,7 +2370,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       },
       {
         "id": "proc_estrabismo_endotropia",
@@ -2564,7 +2420,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       },
       {
         "id": "proc_estrabismo_exotropia",
@@ -2612,7 +2470,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       },
       {
         "id": "proc_faco_lio",
@@ -2667,7 +2527,9 @@
             "defaultValue": "+21.0 D (constante A 119.0)"
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       },
       {
         "id": "proc_faco_lio_castellana",
@@ -2712,7 +2574,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       },
       {
         "id": "proc_facotrabeculectomia_lio",
@@ -2745,7 +2609,9 @@
             "defaultValue": "+21.0 D"
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       },
       {
         "id": "proc_iridoplastia_laser",
@@ -2791,7 +2657,9 @@
             "defaultValue": "24"
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       },
       {
         "id": "proc_msics_extracapsular",
@@ -2835,7 +2703,9 @@
             "defaultValue": "+21.0 D"
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       },
       {
         "id": "proc_pterigion_autoinjerto",
@@ -2879,7 +2749,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       },
       {
         "id": "proc_ptosis_aponeurosis",
@@ -2901,7 +2773,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       },
       {
         "id": "proc_trabeculectomia_filtrante",
@@ -2933,42 +2807,12 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
       }
     ],
     "08_formulacion_medica": [
-      {
-        "id": "rx_blefaritis_chalazion",
-        "catalogType": "08_formulacion_medica",
-        "category": "B",
-        "group": "Párpados y anexos",
-        "label": "Formulación — Ungüento antibiótico-esteroideo e higiene palpebral",
-        "body": "Fórmula médica:\n1. {{unguento_palpebral}}. Aplicar en la noche por vía tópica sobre el borde palpebral y base de las pestañas en ambos ojos durante 10 días.\n2. {{jabon_palpebral}}. Realizar lavado suave de párpados y pestañas de ambos ojos 2 a 3 veces por semana.",
-        "variables": [
-          {
-            "id": "unguento_palpebral",
-            "label": "Ungüento oftálmico",
-            "type": "select",
-            "defaultValue": "Gentamicina 0.3 % + dexametasona 0.1 % ungüento oftálmico, tubo #1",
-            "options": [
-              "Gentamicina 0.3 % + dexametasona 0.1 % ungüento oftálmico, tubo #1",
-              "Ciprofloxacino 0.3 % + dexametasona 0.1 % ungüento oftálmico, tubo #1",
-              "Tobramicina 0.3 % + dexametasona 0.1 % ungüento oftálmico, tubo #1"
-            ]
-          },
-          {
-            "id": "jabon_palpebral",
-            "label": "Limpiador palpebral",
-            "type": "combobox",
-            "defaultValue": "Espuma o gel limpiador palpebral oftálmico, frasco #1",
-            "options": [
-              "Espuma o gel limpiador palpebral oftálmico, frasco #1",
-              "Gel oftálmico limpiador hipoalergénico para párpados, tubo #1"
-            ]
-          }
-        ],
-        "renderer": "template"
-      },
       {
         "id": "rx_constructor_parametrizado",
         "catalogType": "08_formulacion_medica",
@@ -3091,7 +2935,9 @@
             "defaultValue": "Espaciar 10 minutos si coinciden colirios."
           }
         ],
-        "renderer": "prescription"
+        "renderer": "prescription",
+        "siteSection": "consulta_medicamentos",
+        "source": "google_sites"
       },
       {
         "id": "rx_esquema_poslaser",
@@ -3113,7 +2959,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_medicamentos",
+        "source": "google_sites"
       },
       {
         "id": "rx_esquema_posop_catarata_combinado",
@@ -3135,7 +2983,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_medicamentos",
+        "source": "google_sites"
       },
       {
         "id": "rx_esquema_posop_catarata_separado",
@@ -3157,7 +3007,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_medicamentos",
+        "source": "google_sites"
       },
       {
         "id": "rx_esquema_posop_parpados",
@@ -3179,7 +3031,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_medicamentos",
+        "source": "google_sites"
       },
       {
         "id": "rx_esquema_posop_pterigion",
@@ -3201,7 +3055,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_medicamentos",
+        "source": "google_sites"
       },
       {
         "id": "rx_higiene_espuma_palpebral",
@@ -3255,7 +3111,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_medicamentos",
+        "source": "google_sites"
       },
       {
         "id": "rx_hipotensores_glaucoma",
@@ -3296,7 +3154,9 @@
             "defaultValue": "3"
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_medicamentos",
+        "source": "google_sites"
       },
       {
         "id": "rx_lubricantes_superficie",
@@ -3331,7 +3191,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_medicamentos",
+        "source": "google_sites"
       }
     ],
     "09_recomendaciones_patologia": [
@@ -3343,7 +3205,9 @@
         "label": "Medidas no farmacológicas — Blefaritis y disfunción de glándulas de Meibomio",
         "body": "Recomendaciones de autocuidado palpebral:\n- Aplicar compresas tibias limpias sobre los párpados cerrados durante 5 a 8 minutos para fluidificar la secreción meibomiana.\n- Realizar masaje palpebral suave vertical hacia el borde libre de las pestañas e higiene de párpados de forma constante 2 a 3 veces por semana.\n- Evitar frotarse los ojos, retirar completamente cualquier cosmético ocular antes de dormir y renovar maquillaje de pestañas periódicamente.",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "recomendaciones",
+        "source": "google_sites"
       },
       {
         "id": "rec_pat_dmre_macula",
@@ -3353,7 +3217,9 @@
         "label": "Medidas no farmacológicas — Salud macular (DMRE) y rejilla de Amsler",
         "body": "Recomendaciones de cuidado macular:\n- Realizar autoevaluación semanal monocular (cubriendo primero un ojo y luego el otro con sus gafas de cerca) frente a la rejilla de Amsler en buena iluminación.\n- Mantener alimentación rica en vegetales de hoja verde oscura, frutas frescas y pescado azul, suspender por completo el hábito tabáquico y controlar estrictamente sus cifras de presión arterial.\n- Utilizar gafas de sol con protección UV certificada en ambientes exteriores.",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "recomendaciones",
+        "source": "google_sites"
       },
       {
         "id": "rec_pat_miodesopsias_glaucoma",
@@ -3363,7 +3229,9 @@
         "label": "Medidas no farmacológicas — Hábitos saludables en glaucoma y miodesopsias crónicas",
         "body": "Recomendaciones generales de seguimiento crónico:\n- Mantener actividad física aeróbica moderada y regular, evitando maniobras de Valsalva prolongadas o posturas invertidas sostenidas.\n- Conservar horarios fijos en su rutina diaria de cuidado ocular y asistir puntualmente a sus controles periódicos con estudios estructurales y funcionales comparativos.",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "recomendaciones",
+        "source": "google_sites"
       },
       {
         "id": "rec_pat_ojo_seco_ergonomia",
@@ -3373,7 +3241,9 @@
         "label": "Medidas no farmacológicas — Ojo seco y ergonomía visual en pantallas",
         "body": "Recomendaciones de higiene visual y ambiental:\n- Aplicar la regla 20-20-20 durante el trabajo en pantallas: cada 20 minutos enfocar a 6 metros de distancia durante 20 segundos realizando parpadeo completo consciente.\n- Ubicar el borde superior del monitor ligeramente por debajo del nivel horizontal de los ojos para disminuir la evaporación lagrimal.\n- Evitar corrientes directas de aire acondicionado o ventiladores hacia el rostro, mantener adecuada hidratación oral y usar gafas con filtro UV en exteriores.",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "recomendaciones",
+        "source": "google_sites"
       }
     ],
     "10_recomendaciones_previas": [
@@ -3382,8 +3252,8 @@
         "catalogType": "10_recomendaciones_previas",
         "category": "B",
         "group": "Prequirúrgicas",
-        "label": "Recomendaciones previas a cirugía oftalmológica ambulatoria",
-        "body": "Recomendaciones previas a su cirugía ocular ({{ojo_intervenido}}):\n- Asistir en ayuno completo según la indicación del servicio de anestesiología y presentarse con un adulto responsable disponible durante toda la jornada.\n- Tomar su medicación habitual para HTA o patología tiroidea con un sorbo mínimo de agua, salvo instrucción diferente de anestesiología o medicina interna.\n- Realizar baño corporal general el día del procedimiento; asistir con rostro completamente limpio sin maquillaje, cremas, lociones, pestañas postizas, joyas ni esmalte en uñas.\n- Traer documento de identidad, autorizaciones vigentes y estudios prequirúrgicos (incluyendo biometría ocular cuando aplique).",
+        "label": "Recomendaciones previas a la cirugía ocular y de párpados",
+        "body": "Recomendaciones previas a la cirugía ocular y de párpados ({{ojo_intervenido}}):\n\nAntes de su cirugía:\n1. Suspender los siguientes medicamentos o sustancias una (1) semana previa a la fecha de la programación de su cirugía:\n   - Aspirina como Dristan, Alka-Seltzer, Asawin.\n   - Ginkgo biloba, omega 3, EPA.\n   - Antiinflamatorios como Motrin, Advil, Feldene, ibuprofeno, diclofenaco, naproxeno, Voltaren, Indocid.\n2. Si toma medicamentos de control como heparina, warfarina, Coumadin, clopidogrel, Persantin, Liquemine, Ecotrin, Plavix, Clexane, Iscover o Fraxiparine, debe informar a su médico tratante en una cita previa a la fecha de programación de su cirugía para definir si requiere suspensión o reemplazo.\n3. No debe utilizar maquillaje una (1) semana previa a la fecha de programación de su cirugía.\n4. Si usted padece diabetes y se administra insulina y/o consume medicamentos orales debe informar al personal de la institución para hacer seguimiento a sus niveles de glucosa.\n5. Si usted es alérgico a medicamentos o algún tipo de sustancia, debe informarlo al personal asistencial de la institución.\n\nEl día de su cirugía:\n1. Lavar cara, cabeza y cuero cabelludo.\n2. No llevar maquillaje en cara y uñas de manos y pies. No aplicar cremas en su rostro.\n3. Presentarse 60 minutos antes de la hora programada para iniciar el proceso de preparación quirúrgica.\n4. Asista acompañado por una persona mayor de 18 años y no conducir.\n5. Asista con ropa cómoda (camisa de botones) de ser posible.\n6. Llevar la historia clínica y exámenes previos.\n7. Para cirugías en horas de la mañana (6 AM a 12 PM) asistir en ayunas y consumir sus medicamentos con poca cantidad de agua excepto metformina y aspirina. No aplicar insulina.\n8. Para cirugías en horas de la tarde (1 PM a 5 PM) tomar un desayuno compuesto por 3 galletas de soda y un jugo de mango en agua sin azúcar a las 7:00 AM. No tomar leche ni café la noche anterior.\n9. Debe contar con mínimo 3 horas para la realización del procedimiento. La hora de salida del procedimiento no es exacta.\n10. Entregue a su familiar pertenencias como prótesis dental, anteojos o lentes de contacto.\n11. Si su cirugía está programada con anestesia general el ayuno debe ser de ocho (8) horas para adultos y niños.\n\nRecuerde:\n1. Si en las últimas 2 semanas ha presentado o presenta síntomas respiratorios como gripa o tos, su cirugía deberá ser reprogramada.\n2. Si usted requiere incapacidad médica, solicítela el mismo día de la cirugía.\n3. Recuerde que de los cuidados posteriores a la cirugía depende el resultado favorable de su cirugía; por ello es importante asignar un presupuesto para la compra del tratamiento de gotas postquirúrgico y, además, debe seguir las indicaciones que se entregarán por escrito a usted y su familiar posterior al procedimiento.\n\nTu programación quirúrgica:\n- Día:\n- Hora:\n- Lugar:",
         "variables": [
           {
             "id": "ojo_intervenido",
@@ -3397,7 +3267,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "recomendaciones",
+        "source": "google_sites"
       },
       {
         "id": "rec_previa_laser_dilatacion",
@@ -3419,10 +3291,36 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "recomendaciones",
+        "source": "google_sites"
       }
     ],
     "11_recomendaciones_posteriores": [
+      {
+        "id": "rec_post_blefaroplastia_cuidados",
+        "catalogType": "11_recomendaciones_posteriores",
+        "category": "B",
+        "group": "Postoperatorias párpados",
+        "label": "Recomendaciones posteriores a blefaroplastia",
+        "body": "Recomendaciones posteriores a blefaroplastia ({{ojo_intervenido}}):\n1. Cuatro (4) horas después de su cirugía retire los adhesivos o parches que se encuentran sobre la herida en sentido horizontal.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de sus párpados. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa y aplique el ungüento sobre la herida.\n3. Si llega a presentar sangrado debe limpiarse con gasa estéril.\n4. Aplicar compresas de agua fría (no hielo) durante los dos (2) días posteriores a la cirugía y luego aplique compresas de agua tibia para reducir la inflamación y los hematomas que se hayan formado después de la cirugía.\n5. Usar gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n6. No use parche ocular. Utilice siempre pañuelos desechables secos, no pañuelos de tela ni húmedos para limpiar sus ojos o párpados.\n7. No debe bañar en río, piscina o mar por treinta (30) días.\n8. Si usted es fumador activo o usuario de sustancias recreativas debe suspender esta actividad. Igualmente debe suspender el consumo de bebidas alcohólicas.\n9. Puede ver televisión, leer, escribir, usar dispositivos electrónicos sin restricción.\n10. No se frote los ojos ni la herida.\n11. Debe suspender el maquillaje y tinturas en el cabello durante treinta (30) días.\n12. Lávese el cabello como si estuviera en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n13. Puede consumir cualquier alimento, no existe restricción.\n14. Si durante los siguientes treinta (30) días presenta dolor que no disminuye con la medicación, secreción de color verdosa (legañas), disminución de la agudeza visual, miodesopsias (moscas flotantes), fotopsias (luces o destellos), ojo rojo intenso y/o inflamación en los párpados o en la herida contáctese al número 316-449-9355.\n\nTu próximo control:\n- Día:\n- Hora:\n- Lugar:",
+        "variables": [
+          {
+            "id": "ojo_intervenido",
+            "label": "Ojo",
+            "type": "select",
+            "defaultValue": "ambos ojos",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          }
+        ],
+        "renderer": "template",
+        "siteSection": "recomendaciones",
+        "source": "google_sites"
+      },
       {
         "id": "rec_post_catarata_cuidados",
         "catalogType": "11_recomendaciones_posteriores",
@@ -3443,7 +3341,33 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "recomendaciones",
+        "source": "google_sites"
+      },
+      {
+        "id": "rec_post_glaucoma_cuidados",
+        "catalogType": "11_recomendaciones_posteriores",
+        "category": "B",
+        "group": "Postoperatorias glaucoma",
+        "label": "Recomendaciones posteriores a cirugía de glaucoma",
+        "body": "Recomendaciones posteriores a cirugía de glaucoma ({{ojo_intervenido}}):\n1. Al día siguiente de su cirugía retire la concha dura y el parche que se encuentra sobre el ojo.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de su ojo. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa e inicie el tratamiento con las gotas.\n3. No se frote los ojos.\n4. Use gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n5. La concha dura debe ser utilizada por quince (15) noches.\n6. No use parche ocular.\n7. Utilice siempre pañuelos desechables secos, no pañuelos de tela ni paños húmedos para limpiar sus ojos o sus párpados.\n8. Suspender por veinte (20) días actividades físicas como agacharse, amarrarse los zapatos, barrer, bailar, brincar, trotar, hacer ejercicio, cargar objetos pesados o deportes de contacto, al igual que las actividades sexuales.\n9. Conducir bicicleta, moto o carro puede realizarlo treinta (30) días después de su cirugía.\n10. Bañar en río, piscina o mar debe ser suspendido por noventa (90) días.\n11. Si usted es fumador activo, usuario de sustancias recreativas o bebedor frecuente de sustancias alcohólicas debe suspender estas actividades.\n12. Puede usar dispositivos electrónicos realizando pausas de cinco (5) a quince (15) minutos aproximadamente cada hora.\n13. Dormir boca arriba o del lado contrario al ojo operado durante quince (15) días.\n14. Lavar el cabello como en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n15. Debe suspender el maquillaje y tinturas en el cabello durante treinta (30) días.\n16. Puede consumir cualquier alimento, no existe restricción.\n17. Si durante los siguientes treinta (30) días presenta dolor que no disminuye con la medicación, secreción de color verdosa (legañas), disminución de la agudeza visual, miodesopsias (moscas flotantes), fotopsias (luces o destellos), ojo rojo intenso y/o inflamación en párpados contáctese al número 316-449-9355.\n\nTu próximo control:\n- Día:\n- Hora:\n- Lugar:",
+        "variables": [
+          {
+            "id": "ojo_intervenido",
+            "label": "Ojo",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ]
+          }
+        ],
+        "renderer": "template",
+        "siteSection": "recomendaciones",
+        "source": "google_sites"
       },
       {
         "id": "rec_post_laser_cuidados",
@@ -3465,7 +3389,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "recomendaciones",
+        "source": "google_sites"
       },
       {
         "id": "rec_post_parpados_chalazion",
@@ -3487,15 +3413,17 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "recomendaciones",
+        "source": "google_sites"
       },
       {
         "id": "rec_post_pterigion_cuidados",
         "catalogType": "11_recomendaciones_posteriores",
         "category": "B",
         "group": "Postoperatorias superficie",
-        "label": "Cuidados generales posteriores a cirugía de pterigión",
-        "body": "Recomendaciones posteriores a cirugía de pterigión ({{ojo_intervenido}}):\n- Mantener higiene estricta de manos antes de instilar su tratamiento tópico formulado, evitando que la punta del frasco toque las pestañas o los párpados.\n- Es esperable percibir sensación moderada de cuerpo extraño, lagrimeo o enrojecimiento localizado sobre la zona del autoinjerto durante los primeros días mientras cicatrizan los tejidos.\n- No frotar el ojo intervenido; utilizar gafas con filtro UV al salir a exteriores y evitar exposición directa a sol intenso, polvo, humo, viento, maquillaje periocular y baños en piscina o mar durante treinta (30) días.",
+        "label": "Recomendaciones posteriores a cirugía de pterigión",
+        "body": "Recomendaciones posteriores a cirugía de pterigión ({{ojo_intervenido}}):\n1. Retire el parche ocular al día siguiente de la cirugía.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de su ojo. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa e inicie el tratamiento con las gotas.\n3. No se frote los ojos.\n4. No requiere el uso de parche.\n5. Use gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n6. Utilice siempre pañuelos desechables secos, no pañuelos de tela para limpiar sus ojos o párpados.\n7. Suspender por siete (7) días actividades físicas como agacharse, amarrarse los zapatos, barrer, bailar, brincar, trotar, hacer ejercicio, cargar objetos pesados o deportes de contacto, al igual que las actividades sexuales.\n8. No debe bañar en río, piscina o mar por treinta (30) días.\n9. Conducir bicicleta, moto o carro puede realizarlo cinco (5) días después de su cirugía.\n10. Si usted es fumador activo o usuario de sustancias recreativas debe suspender esta actividad. Igualmente debe suspender el consumo de bebidas alcohólicas.\n11. No hay restricciones para ver televisión, leer, escribir o usar dispositivos electrónicos.\n12. Debe suspender el maquillaje y tinturas en el cabello durante quince (15) días.\n13. Lávese el cabello como si estuviera en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n14. Puede consumir cualquier alimento, no existe restricción.\n15. Si durante los siguientes treinta (30) días presenta dolor que no disminuye con la medicación, secreción de color verdosa (legañas), disminución de la agudeza visual, miodesopsias (moscas flotantes), fotopsias (luces o destellos), ojo rojo intenso y/o inflamación en párpados contáctese al número 316-449-9355.\n\nTu próximo control:\n- Día:\n- Hora:\n- Lugar:",
         "variables": [
           {
             "id": "ojo_intervenido",
@@ -3509,15 +3437,17 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "recomendaciones",
+        "source": "google_sites"
       },
       {
         "id": "rec_post_refractiva_cuidados",
         "catalogType": "11_recomendaciones_posteriores",
         "category": "B",
         "group": "Postoperatorias refractiva",
-        "label": "Cuidados generales posteriores a cirugía refractiva (LASIK / PRK)",
-        "body": "Recomendaciones posteriores a cirugía refractiva LASIK y PRK en {{ojo_intervenido}}\nNo frotar los párpados ni presionar la córnea de OD ni OI durante treinta (30) días; utilice siempre pañuelos desechables secos y no pañuelos de tela.\nUsar gafas oscuras con filtro UV al salir al exterior para disminuir el deslumbramiento y favorecer la cicatrización superficial sin alteraciones de la PIO.\nEvitar piscinas, mar, baños turcos, deportes de contacto y maquillaje en párpados durante treinta (30) días posteriores al procedimiento en {{ojo_intervenido}}.",
+        "label": "Recomendaciones posteriores a cirugía refractiva (LASIK / PRK)",
+        "body": "Recomendaciones posteriores a cirugía refractiva ({{ojo_intervenido}}):\n1. Cuatro (4) horas después de su cirugía retire la concha dura que se encuentra sobre el ojo.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de su ojo. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa e inicie el tratamiento con las gotas.\n3. No se frote los ojos.\n4. La concha dura debe ser utilizada por siete (7) noches.\n5. Usar gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n6. No use parche ocular.\n7. Utilice siempre pañuelos desechables secos, no pañuelos de tela ni húmedos para limpiar sus ojos o párpados.\n8. Suspender por siete (7) días actividades físicas como agacharse, amarrarse los zapatos, barrer, bailar, brincar, trotar, hacer ejercicio, cargar objetos pesados o deportes de contacto, al igual que las actividades sexuales.\n9. No debe bañar en río, piscina o mar por noventa (90) días.\n10. Conducir bicicleta, moto o carro puede realizarlo siete (7) días después de su cirugía.\n11. Si usted es fumador activo o usuario de sustancias recreativas debe suspender esta actividad. Igualmente debe suspender el consumo de bebidas alcohólicas.\n12. Puede ver televisión, leer, escribir y usar dispositivos electrónicos de manera progresiva realizando pausas de cinco (5) a quince (15) minutos aproximadamente cada hora.\n13. Debe suspender el maquillaje y tinturas en el cabello durante quince (15) días.\n14. Lávese el cabello como si estuviera en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n15. Puede consumir cualquier alimento, no existe restricción.\n16. Si durante los siguientes treinta (30) días presenta dolor que no disminuye con la medicación, secreción de color verdosa (legañas), disminución de la agudeza visual, miodesopsias (moscas flotantes), fotopsias (luces o destellos), ojo rojo intenso y/o inflamación en párpados contáctese al número 316-449-9355.\n\nTu próximo control:\n- Día:\n- Hora:\n- Lugar:",
         "variables": [
           {
             "id": "ojo_intervenido",
@@ -3531,7 +3461,9 @@
             ]
           }
         ],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "recomendaciones",
+        "source": "google_sites"
       }
     ],
     "12_signos_alarma": [
@@ -3687,7 +3619,9 @@
         "label": "Convenio — Call Center Optha",
         "body": "Convenio / direccionamiento — Call Center Optha:\n- Laboratorio optha\n- Horarios de atención: lunes a viernes: 7:30 a.m. – 5:30 p.m.\n- Celular: 317 3896023 – 316 7416736",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_call_center_sophia",
@@ -3697,7 +3631,9 @@
         "label": "Convenio — Call Center Sophia",
         "body": "Convenio / direccionamiento — Call Center Sophia:\n- Laboratorio sophia – nexus consulting group\n- Horarios de atención: lunes a viernes: 8:00 a.m. – 5:00 p.m.\n- Teléfono: 602 4862034",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_centro_m_dico_imbanaco",
@@ -3707,7 +3643,9 @@
         "label": "Convenio — Centro Médico Imbanaco",
         "body": "Convenio / direccionamiento — Centro Médico Imbanaco:\n- Servicio: Unidad de Oftalmología\n- Horarios de atención: Lunes a Viernes: 7:00 a.m. – 5:30 p.m. Jornada continua\n- Dirección: Carrera 38A # 5A-100, Torre B, 10 Piso.\n- Teléfono: (602) 5575032\n- Celular: 310 2171818\n- Correo electrónico: oftalmologia@imbanaco.com.co",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_doctor_alfonso_mondrag_n_retin_logo",
@@ -3717,7 +3655,9 @@
         "label": "Convenio — Doctor Alfonso Mondragón, Retinólogo",
         "body": "Convenio / direccionamiento — Doctor Alfonso Mondragón, Retinólogo:\n- Dirección: Cali, Buga y Tuluá\n- Celular: 312 843 0774",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_doctor_luis_fernando_due_as_corne_logo",
@@ -3727,7 +3667,9 @@
         "label": "Convenio — Doctor Luis Fernando Dueñas, Corneólogo",
         "body": "Convenio / direccionamiento — Doctor Luis Fernando Dueñas, Corneólogo:\n- Horarios de atención: lunes a viernes: 8:00 a.m. – 6:00 p.m.\n- Dirección: Edificio Vida calle 5D # 38a – 35 Torre 2 Consultorio 613\n- Celular: 311 7954978 – 317 4350614",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_doctora_diana_marcela_libreros_retin_log",
@@ -3737,7 +3679,9 @@
         "label": "Convenio — Doctora Diana Marcela Libreros, Retinóloga",
         "body": "Convenio / direccionamiento — Doctora Diana Marcela Libreros, Retinóloga:\n- Horarios de atención: lunes a viernes: 8:00 a.m. – 6:00 p.m.\n- Dirección: Centro Médico Imbanaco\n- Celular: 311 3906575\n- Correo electrónico: diana.libreros.asistente@imbanaco.com.co",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_gammanuclear_palmira",
@@ -3747,7 +3691,9 @@
         "label": "Convenio — Gammanuclear - Palmira",
         "body": "Convenio / direccionamiento — Gammanuclear - Palmira:\n- Dirección: Calle 44 #30-92\n- Teléfonos: (602) 2856141\n- WhatsApp: 3174040732\n- Horario de atención:\n- Lunes a Viernes: 7:00 AM - 6:00pm\n- Sábados: 7:00am - 1:00pm",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_oftalm_logo_jose_luis_navia_avila",
@@ -3757,7 +3703,9 @@
         "label": "Convenio — Oftalmólogo Jose Luis Navia Avila",
         "body": "Convenio / direccionamiento — Oftalmólogo Jose Luis Navia Avila:\n- Servicio: Especialista en Oftalmología\n- Dirección: Calle 31 # 31-63, Consultorio 104, Clínica Nuestra Señora del Palmar, Palmira\n- WhatsApp: (316) 4499355\n- Celular: 304 2502027\n- Correo electrónico: joseluisnaviamd@gmail.com",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_opticalia_dr_rubio",
@@ -3767,7 +3715,9 @@
         "label": "Convenio — Opticalia Dr. Rubio",
         "body": "Convenio / direccionamiento — Opticalia Dr. Rubio:\n- Servicio: Optometría y Ortóptica\n- Optometra adriana ruiz mondragon\n- Optometra andres rubio\n- Horarios de atención: lunes a sábado: 10:30 a.m. – 6:30 p.m.\n- Dirección: Centro Comercial Unicentro Calle 100 # 5-169 Pasillo 1 L 207, Cali\n- Celular: 300 8461070\n- Teléfono: (602) 3337994",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_ptica_eyes_and_glasses",
@@ -3777,7 +3727,9 @@
         "label": "Convenio — Óptica Eyes And Glasses",
         "body": "Convenio / direccionamiento — Óptica Eyes And Glasses:\n- Servicio: Optometría y ortóptica\n- Optometra angela patricia moreno\n- Dirección: Cl. 31 #30-76, Palmira\n- Celular: 318 6417492",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_ptica_gran_colombia",
@@ -3787,7 +3739,9 @@
         "label": "Convenio — Óptica Gran Colombia",
         "body": "Convenio / direccionamiento — Óptica Gran Colombia:\n- Servicio: Optometría\n- Optometra martha lucia rozo\n- Dirección: Carrera 11 # 5-23 Santander de Quilichao\n- Celular: 602 8296699",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_ptica_natural_visus",
@@ -3797,7 +3751,9 @@
         "label": "Convenio — Óptica Natural Visus",
         "body": "Convenio / direccionamiento — Óptica Natural Visus:\n- Servicio: Óptica y Consulta de optometría\n- Horarios de atención: Lunes a Viernes: 9:00 a.m. - 12:00 p.m. Y 2:00 p.m. - 6:00 p.m.\n- Sábado: 9:00 a.m. - 2:30 p.m.\n- Dirección: Calle 32 número 25-73, Palmira, Valle del Cauca\n- Celular: 316 658 5490\n- Correo electrónico: opticanaturalvisus@gmail.com",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_ptica_sentido_visual",
@@ -3807,7 +3763,9 @@
         "label": "Convenio — Óptica Sentido Visual",
         "body": "Convenio / direccionamiento — Óptica Sentido Visual:\n- Servicio: Optometría\n- Optometra raquel angélica pérez calderon\n- Dirección: Carrera 28 calle 34 esquina Centro Médico Popular, Consultorio 101, Palmira\n- Celular: 304 5484069",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_tecni_ptica_centro",
@@ -3817,7 +3775,9 @@
         "label": "Convenio — Tecnióptica Centro",
         "body": "Convenio / direccionamiento — Tecnióptica Centro:\n- Servicio: Optometría y Ortóptica\n- Horarios de atención: Lunes a Domingo: 08:30 a.m. – 6:30 p.m.\n- Dirección: Carrera 5 # 14 -56, Cali\n- Celular: 321 6096217",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_tecni_ptica_chipichape",
@@ -3827,7 +3787,9 @@
         "label": "Convenio — Tecnióptica Chipichape",
         "body": "Convenio / direccionamiento — Tecnióptica Chipichape:\n- Servicio: Optometría y Ortóptica\n- Horarios de atención: lunes a viernes: 9:00 a.m. – 2:00 p.m. Jornada continua\n- Dirección: Centro comercial Chipichape Local L9 – 109, Cali\n- Celular: 313 8683916",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       },
       {
         "id": "conv_visual_ser",
@@ -3837,7 +3799,9 @@
         "label": "Convenio — Visualáser",
         "body": "Convenio / direccionamiento — Visualáser:\n- Servicio: Visualáser – Unidad de Córnea y Cirugía Refractiva\n- Horarios de atención: lunes a viernes: 7:00 a.m. – 5:30 p.m. Jornada continua\n- Dirección: Carrera 38A # 5A-100, Torre A, 3 Piso, Unidad de Laser.\n- Celular: 320 5514162 – 315 8652821",
         "variables": [],
-        "renderer": "template"
+        "renderer": "template",
+        "siteSection": "consulta_convenios",
+        "source": "google_sites"
       }
     ]
   }

@@ -628,6 +628,8 @@ def compile_v14_catalogs(out_dir: Path, compiled_pages: list[dict[str, Any]]) ->
                             "body": cp.get("templateText") or "",
                             "variables": cp.get("variables") or [],
                             "renderer": "template",
+                            "siteSection": "consulta_plantillas",
+                            "source": "google_sites",
                         }
                     )
 
@@ -636,18 +638,23 @@ def compile_v14_catalogs(out_dir: Path, compiled_pages: list[dict[str, Any]]) ->
                 continue
             meta, body = parse_md_document(md_file)
             item_id = str(meta.get("id") or md_file.stem).strip()
-            items.append(
-                {
-                    "id": item_id,
-                    "catalogType": cat_id,
-                    "category": str(meta.get("category") or "A").upper(),
-                    "group": str(meta.get("group") or "").strip(),
-                    "label": str(meta.get("title") or item_id).strip(),
-                    "body": body,
-                    "variables": meta.get("vars") or [],
-                    "renderer": str(meta.get("renderer") or "template").strip(),
-                }
-            )
+            entry: dict[str, Any] = {
+                "id": item_id,
+                "catalogType": cat_id,
+                "category": str(meta.get("category") or "A").upper(),
+                "group": str(meta.get("group") or "").strip(),
+                "label": str(meta.get("title") or item_id).strip(),
+                "body": body,
+                "variables": meta.get("vars") or [],
+                "renderer": str(meta.get("renderer") or "template").strip(),
+            }
+            site_section = str(meta.get("siteSection") or "").strip()
+            if site_section:
+                entry["siteSection"] = site_section
+            source_val = str(meta.get("source") or "").strip()
+            if source_val:
+                entry["source"] = source_val
+            items.append(entry)
 
         catalogs_map[cat_id] = items
         total_items += len(items)

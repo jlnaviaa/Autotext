@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
   "created_at": "2026-12-09",
-  "conversation_id": "383fab5a-15f1-425b-a14e-26f5815672ca",
+  "conversation_id": "753d6112-56df-4330-9c90-444efe48ef35",
   "purpose": "Micro-tareas atómicas (M1..M5) para eliminar duplicados en AutoText v14, restaurar la fidelidad literal completa de los textos cotidianos de https://sites.google.com/view/jlnaviaa-md (sin truncar por tamaño) y añadir filtro rápido por secciones cotidianas en CatalogPickerPane.tsx. Siempre disponible en session-init.",
   "protected_do_not_modify": [
     "templates/pages/ADULTO_PLANTILLA.md",
     "templates/components/*",
     "ef_perfil_adulto_completo"
   ],
-  "next_atomic_task": "M3B: Extraer 5 PDFs de Recomendaciones (Drive) con parser PDF local / md_convert + LEGION :11434, o saltar directo a M4 (filtro rápido por secciones cotidianas de Google Sites en build_modular.py + CatalogPickerPane.tsx)",
+  "next_atomic_task": "COMPLETED — M1..M5 done (123/123 OK, PWA built, 9 Google Sites section filters active, synced to OpenClaw & pushed to Gitea)",
   "microtasks_status": {
     "M1_roadmap_size_policy_and_dedup": "done",
     "M2_literal_fidelity_consulta": "done",
     "M3A_literal_consent_and_tag_proc_recs": "done",
-    "M3B_extract_5_drive_pdfs_local": "pending",
-    "M4_ui_google_sites_sections_filter": "pending",
-    "M5_build_pwa_audit_sync_and_push": "pending"
+    "M3B_extract_5_drive_pdfs_local": "done",
+    "M4_ui_google_sites_sections_filter": "done",
+    "M5_build_pwa_audit_sync_and_push": "done"
   },
   "removed_duplicates_m1": [
     "05_analisis_diagnostico/analisis_cirugia_catarata_lio.md",
