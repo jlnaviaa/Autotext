@@ -1,4 +1,7 @@
-# AutoText v12 — Generador de Plantillas Clínicas y Quirúrgicas (HC + Impresión Membretada)
+# AutoText v12/v13 — Generador de Plantillas Clínicas y Quirúrgicas (HC + Impresión Membretada)
+
+> [!IMPORTANT]
+> **Repositorio en modo mantenimiento (`v13-stable` congelado):** El desarrollo activo de AutoText v14 (React 19 + PWA, 14 catálogos `.md`, HL7 FHIR R4, OpenClaw y MedGemma 2) vive exclusivamente en **`autotext_component`** (`https://jlnaviaa.github.io/autotext_component/`). No agregues nuevas funciones ni catálogos aquí.
 
 AutoText es una herramienta web **100% offline, autocontenida y sin dependencias externas**, diseñada para automatizar la documentación clínica oftalmológica con `{{variables}}` en dos flujos de trabajo simultáneos:
 
